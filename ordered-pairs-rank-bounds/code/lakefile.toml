@@ -1,0 +1,13 @@
+name = "RankBounds"
+version = "1.0.0"
+defaultTargets = ["RankBounds"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "RankBounds"
+srcDir = "Proofs"
+roots = ["Adaptive117", "Add117", "Arcs115", "Band114", "Bill114", "Bin117", "Bipartite114", "Calm114", "Cascade110", "Channel117", "Colours117", "Columns114", "Combine110", "Common110", "Connected104", "Count114", "Cover117", "Cuts106", "Drop112", "Dyadic117", "Errors117", "Exit104", "Finite110", "Finite114", "First117", "Frankl114", "Gaps114", "Groups117", "Holes106", "Inside114", "Interior117", "Labels114", "Ledger117", "Linear117", "Minimum106", "Moment115", "Motion117", "Ordered117", "Orders114", "Palette117", "Partition117", "Path110", "Payment110", "Peel117", "Plan114", "Prices114", "Radii110", "Rank110", "Rank114", "RankBounds", "Reach105", "Reach117", "Records117", "Regions117", "Restrict110", "Rows105", "Scale110", "Schedule110", "Selection110", "Series117", "Shared115", "Shell110", "Singles114", "Slack114", "Slice117", "Slots117", "Split110", "Star115", "Start114", "Suffix112", "Tail114", "Tangents114", "Thresholds114", "Total114", "Trace114", "Two117"]

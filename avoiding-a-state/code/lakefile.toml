@@ -1,0 +1,13 @@
+name = "AvoidingState"
+version = "1.0.0"
+defaultTargets = ["AvoidingState"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "AvoidingState"
+srcDir = "Proofs"
+roots = ["Account112", "AvoidingState", "Connected104", "Contest112", "Drop112", "Entry112", "Exit104", "General112", "Reach105", "Rows105", "Suffix112"]

@@ -1,0 +1,13 @@
+name = "MergingState"
+version = "1.0.0"
+defaultTargets = ["MergingState"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "MergingState"
+srcDir = "Proofs"
+roots = ["Avoid111", "Cascade110", "Collision111", "Common110", "Connected104", "Deadline105", "Eliminate113", "Exit104", "Expense111", "Far113", "Images111", "Marks113", "MergingState", "Offers113", "Path110", "Pieces113", "Plate113", "Plateau111", "Profit111", "Quadratic113", "Quarter113", "Radii110", "Reach105", "Redirect111", "Retire113", "Rows105", "Selection110", "Shell110", "Sources113", "Stars111", "Suffix112", "Third113", "Wallet113"]

@@ -1,0 +1,13 @@
+name = "CircularAutomata"
+version = "1.0.0"
+defaultTargets = ["CircularAutomata"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "CircularAutomata"
+srcDir = "Proofs"
+roots = ["Augmentation104", "Bound104", "CircularAutomata", "CircularBound104", "Colour104", "Commutant104", "ComponentCount104", "Connected104", "CyclicBlocks104", "Decision104", "Decomposition104", "Depth104", "DesignBounds104", "Doubling104", "EightDifference103", "EightIrreducible103", "EightRank103", "EightSpace103", "Exit104", "FixedColour102", "Hyperplane104", "IdealPair104", "Images104", "Intervals104", "Joining104", "LeastImage102", "LinearDesign104", "MinimumOrder104", "MinimumTests104", "Multiplicity104", "NaturalAction102", "NilReturn104", "OddAction104", "OddSimple104", "OddTable104", "OddWitness104", "Payment104", "Physical104", "Probe104", "ProperMonolith102", "QuotientTrace102", "RadicalPair104", "Regular104", "ReturnMap104", "Sandwich104", "Separation104", "SharpFive104", "SimpleTrace102", "SpanDepth104", "SquareZero104", "TestRadical104", "WordTests102"]
