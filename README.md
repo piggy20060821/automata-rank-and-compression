@@ -10,7 +10,9 @@ The general quadratic Černý conjecture remains open in this work. Each article
 
 A complete deterministic automaton on n states admits a word of minimum rank of length at most (12998/90000)n³ + O(n²), uniformly over alphabets. This improves the leading term for reset words. The proof has a large quadratic remainder.
 
-[PDF · 11 pages](ordered-pairs-rank-bounds/paper/ordered-pairs-rank-bounds.pdf) · [DOI 10.5281/zenodo.25242615](https://doi.org/10.5281/zenodo.25242615) · [Download source archive](https://zenodo.org/records/25242615/files/ordered-pairs-rank-bounds-lean-sources.zip?download=1) · [LaTeX](ordered-pairs-rank-bounds/paper/main.tex)
+[PDF · 11 pages](ordered-pairs-rank-bounds/paper/ordered-pairs-rank-bounds.pdf) · [DOI 10.5281/zenodo.25242615](https://doi.org/10.5281/zenodo.25242615) · [Download source archive](https://zenodo.org/records/25242615/files/ordered-pairs-rank-bounds-lean-sources.zip?download=1) · [Hexagon 2612.02394v1](https://hexagonmath.org/abs/2612.02394v1) · [LaTeX](ordered-pairs-rank-bounds/paper/main.tex)
+
+To compile the [Hexagon preprint](https://hexagonmath.org/pdf/2612.02394v1) locally, keep [profile.pdf](ordered-pairs-rank-bounds/paper/profile.pdf) and [regions.pdf](ordered-pairs-rank-bounds/paper/regions.pdf) beside `main.tex`. The [paper directory](ordered-pairs-rank-bounds/paper/) and the Zenodo source archive include both figures.
 
 [76 Lean modules](ordered-pairs-rank-bounds/code/Proofs/RankBounds.lean) · [Rank threshold](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L55) · [Reset words](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L84) · [Replay log](ordered-pairs-rank-bounds/verification/lean.log)
 
