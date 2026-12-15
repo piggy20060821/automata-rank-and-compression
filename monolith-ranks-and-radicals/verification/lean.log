@@ -1,0 +1,200 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Connected104
+Checking EightRank103
+'Cerny103.Eight.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny103.Eight.word_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny103.Eight.no_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sandwich104
+Checking SimpleTrace102
+'Cerny102.trace_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.sandwich_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ComponentCount104
+Checking EightSpace103
+'Cerny103.Eight.aug_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny103.Eight.push_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny103.Eight.rotate_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exit104
+Checking IdealPair104
+'Cerny104.Sandwich.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LinearDesign104
+Checking NaturalAction102
+'Cerny102.Action.aug_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.span_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Colour104
+Checking EightDifference103
+'Cerny103.Eight.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Joining104
+Checking RadicalPair104
+'Cerny104.Sandwich.radical_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WordTests102
+'Cerny102.Action.distinguishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.distinguish_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EightIrreducible103
+'Cerny103.Eight.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny103.Eight.venturi_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedColour102
+'Cerny102.Action.fixed_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Multiplicity104
+Checking Physical104
+Checking QuotientTrace102
+'Cerny102.Action.fixed_of_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.fixed_of_monolith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SquareZero104
+'Cerny104.Sandwich.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Sandwich.square_zero_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DesignBounds104
+Checking LeastImage102
+'Cerny102.Action.Least.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Payment104
+Checking Bound104
+'Cerny104.Family.rank_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Family.reset_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Family.rank_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProperMonolith102
+'Cerny102.Action.proper_monolith_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.quasi_simple_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.quasiDFA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Intervals104
+'Cerny104.interval_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Intervals.rank_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Augmentation104
+Checking Decision104
+'Cerny104.Test.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Test.rank_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Commutant104
+'Cerny104.Augmentation.simple_commuting_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Augmentation.simple_commuting_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddTable104
+Checking Decomposition104
+'Cerny104.Augmentation.decomposable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Augmentation.decomposable_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddSimple104
+Checking Probe104
+Checking Hyperplane104
+Checking Images104
+Checking OddAction104
+Checking MinimumOrder104
+'Cerny104.Augmentation.min_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MinimumTests104
+Checking OddWitness104
+'Cerny104.OddTable.odd_no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.OddTable.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation104
+Checking Doubling104
+Checking Regular104
+'Cerny104.Design.Former.generalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Design.Former.regularBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Design.Former.transitiveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReturnMap104
+Checking SharpFive104
+'Cerny104.sharp_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CyclicBlocks104
+Checking Depth104
+'Cerny104.Layers.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NilReturn104
+Checking CircularBound104
+'Cerny104.Design.Former.circularBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Design.Former.circularLetter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TestRadical104
+'Cerny104.Layers.Minimum.radical_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Layers.radical_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpanDepth104
+'Cerny104.Layers.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Layers.span_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CircularAutomata
+Cerny102.Action.proper_monolith_not_simple.{u_1} {Q : Type u_1} (M : Cerny102.Action Q) [Fintype Q] [DecidableEq Q]
+  (o : Q) {s : Q → Q → Prop} (hs : M.Monolith s) : ¬IsSimpleRing ↥(M.algebra o)
+Cerny102.Action.quasiDFA.{u_1, u_2} {Q : Type u_1} [Fintype Q] [DecidableEq Q] (o : Q) {A : Type u_2} (δ : A → Q → Q)
+  (hq : (Cerny102.Action.words δ).QuasiSimple) : ¬IsSimpleRing ↥((Cerny102.Action.words δ).algebra o)
+Cerny103.Eight.venturi_counterexample :
+  (∀ (x y : Cerny103.Eight.Q), ∃ k, Cerny103.Eight.run (List.replicate k Bool.false) x = y) ∧
+    Cerny103.Eight.rank [Bool.true, Bool.true] = 1 ∧
+      Cerny103.Eight.rank [Bool.true] = 3 ∧
+        Cerny103.Eight.rank [Bool.false] = 8 ∧
+          (∀ (W : Submodule ℂ Cerny103.Eight.Row), Cerny103.Eight.Invariant W → W = ⊥ ∨ W = Cerny103.Eight.aug) ∧
+            ∀ (w : List Bool), Cerny103.Eight.rank w ≠ 2
+Cerny104.Design.Former.generalBound.{u_1, u_2, u_3} {Q : Type u_1} {A : Type u_2} {K : Type u_3} [DecidableEq Q]
+  [Fintype Q] [Field K] {δ : A → Q → Q} {r : ℕ} (m : Cerny104.Design.Former δ r)
+  (irr : Cerny104.Augmentation.Irred K δ) : 2 * r ≤ Fintype.card Q + 1
+Cerny104.Design.Former.circularBound.{u_1, u_2, u_3} {Q : Type u_1} {A : Type u_2} {K : Type u_3} [DecidableEq Q]
+  [Fintype Q] [Field K] {δ : A → Q → Q} {r : ℕ} (m : Cerny104.Design.Former δ r) (irr : Cerny104.Augmentation.Irred K δ)
+  (cycle : ∃ w, Cerny104.Design.OrbitAll (Cerny104.run δ w)) : r * r ≤ Fintype.card Q + 1
+Cerny104.sharp_five.{u_1, u_2} :
+  (∀ {Q : Type u_1} {A : Type u_2} [inst : DecidableEq Q] [inst_1 : Fintype Q] [Nonempty Q] (δ : A → Q → Q),
+      Cerny104.Simple δ → ¬Cerny104.Augmentation.Irred ℂ δ → Cerny104.Augmentation.NoLine ℂ δ → 5 ≤ Fintype.card Q) ∧
+    Fintype.card (Cerny104.OddTable.Q 2) = 5 ∧
+      Cerny104.Simple (Cerny104.OddTable.δ 2) ∧
+        (∀ (x y : Cerny104.OddTable.Q 2), ∃ w, Cerny104.run (Cerny104.OddTable.δ 2) w x = y) ∧
+          Cerny104.rk (Cerny104.OddTable.δ 2) [Bool.false] = 5 ∧
+            Cerny104.rk (Cerny104.OddTable.δ 2) [Bool.true] = 3 ∧
+              (∀ (x y : Cerny104.OddTable.Q 2),
+                  Cerny104.run (Cerny104.OddTable.δ 2) [Bool.true, Bool.true] x =
+                    Cerny104.run (Cerny104.OddTable.δ 2) [Bool.true, Bool.true] y) ∧
+                ¬Cerny104.Augmentation.Irred ℂ (Cerny104.OddTable.δ 2) ∧
+                  Cerny104.Augmentation.NoLine ℂ (Cerny104.OddTable.δ 2)
+Cerny104.Layers.span_depth.{u_1, u_2, u_3} {Q : Type u_1} {A : Type u_2} {K : Type u_3} [DecidableEq Q] [Fintype Q]
+  [Field K] {δ : A → Q → Q} {r : ℕ} (m : Cerny104.Layers.Minimum δ r) (s : Cerny104.Simple δ)
+  (z : List (Module.End K (Cerny104.Augmentation.V Q K))) (ok : ∀ x ∈ z, x ∈ Cerny104.Layers.space δ K r)
+  (h : z.prod ≠ 0) : 1 + (2 ^ (z.length + 1) - 1) * (r - 1) ≤ Fintype.card Q
+'Cerny102.Action.proper_monolith_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny102.Action.quasiDFA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny103.Eight.venturi_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Design.Former.generalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Design.Former.circularBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.sharp_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny104.Layers.span_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+All local sources compiled with warnings fatal.
+replaying Bound104
+replaying Augmentation104
+replaying CircularBound104
+replaying CircularAutomata
+replaying Commutant104
+replaying Colour104
+replaying Connected104
+replaying ComponentCount104
+replaying Decision104
+replaying CyclicBlocks104
+replaying Depth104
+replaying Decomposition104
+replaying Doubling104
+replaying DesignBounds104
+replaying EightIrreducible103
+replaying EightDifference103
+replaying EightSpace103
+replaying EightRank103
+replaying FixedColour102
+replaying Exit104
+replaying IdealPair104
+replaying Hyperplane104
+replaying Intervals104
+replaying Images104
+replaying LeastImage102
+replaying Joining104
+replaying MinimumOrder104
+replaying LinearDesign104
+replaying Multiplicity104
+replaying MinimumTests104
+replaying NilReturn104
+replaying NaturalAction102
+replaying OddSimple104
+replaying OddAction104
+replaying OddWitness104
+replaying OddTable104
+replaying Physical104
+replaying Payment104
+replaying ProperMonolith102
+replaying Probe104
+replaying RadicalPair104
+replaying QuotientTrace102
+replaying ReturnMap104
+replaying Regular104
+replaying Separation104
+replaying Sandwich104
+replaying SimpleTrace102
+replaying SharpFive104
+replaying SquareZero104
+replaying SpanDepth104
+replaying WordTests102
+replaying TestRadical104
+Kernel replay complete for 52 local modules. Package dependencies from cache.

@@ -1,0 +1,14 @@
+n 3 quasi-simple binary tables with ranks 1,2 0 monoids up to relabelling 0 (dimension,row collision,column collision) []
+n 4 quasi-simple binary tables with ranks 1,2 3552 monoids up to relabelling 30 (dimension,row collision,column collision) [((2, False, False), 1056), ((2, False, True), 2496)]
+graph 2 2 cyclic states 4 quotient size 21 faithful degree 3
+graph 2 2 dihedral states 4 quotient size 25 faithful degree 3
+graph 3 2 cyclic states 6 quotient size 43 faithful degree 4
+graph 3 2 dihedral states 6 quotient size 49 faithful degree 4
+graph 4 2 cyclic states 8 quotient size 73 faithful degree 5
+graph 4 2 dihedral states 8 quotient size 81 faithful degree 5
+graph 2 3 cyclic states 6 quotient size 79 faithful degree 4
+graph 2 3 dihedral states 6 quotient size 85 faithful degree 4
+graph 3 3 cyclic states 9 quotient size 172 faithful degree 6
+graph 3 3 dihedral states 9 quotient size 181 faithful degree 6
+graph 2 4 cyclic states 8 quotient size 137 faithful degree 6
+graph 2 4 dihedral states 8 quotient size 145 faithful degree 6

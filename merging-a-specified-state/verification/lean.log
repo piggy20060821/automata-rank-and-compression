@@ -1,0 +1,95 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Connected104
+Checking Exit104
+Checking Reach105
+Checking Radii110
+Checking Rows105
+Checking Suffix112
+Checking Common110
+Checking Deadline105
+'Cerny105.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Redirect111
+Checking Shell110
+Checking Cascade110
+Checking Images111
+Checking Avoid111
+Checking Selection110
+Checking Collision111
+Checking Path110
+Checking Stars111
+Checking Plateau111
+Checking Profit111
+Checking Expense111
+'Cerny111.profit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny111.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny111.cwa' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Marks113
+'Cerny113.retire' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Retire113
+'Cerny113.from_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Offers113
+Checking Third113
+'Cerny113.two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny113.catch_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Eliminate113
+'Cerny113.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny113.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pieces113
+Checking Quadratic113
+'Cerny113.parameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny113.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Far113
+'Cerny113.far_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sources113
+Checking Plate113
+'Cerny113.plate_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wallet113
+'Cerny113.cover_catch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quarter113
+'Cerny113.quarter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny113.catch_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MergingState
+Cerny113.collision_bound.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {v : List A}
+  [Fintype Q] (sc : Cerny110.TransitiveAction δ) (sz : 2 ≤ Fintype.card Q) (small : (Cerny105.out δ v).card ≤ 1)
+  (p : Q) : ∃ y, y ≠ p ∧ ∃ w, ↑w.length ≤ Cerny113.estimate (Fintype.card Q) ∧ Cerny104.run δ w p = Cerny104.run δ w y
+Cerny113.catch_quarter.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {j : ℕ} {v : List A}
+  {n : ℕ} [Fintype Q] (sc : Cerny110.TransitiveAction δ) (sz : 2 ≤ Fintype.card Q) (small : (Cerny105.out δ v).card ≤ 1)
+  (p : Q) (eq : n = Fintype.card Q) (cube : n ≤ j * j * j) :
+  ∃ y, y ≠ p ∧ ∃ w, 4 * w.length ≤ n * n + (10 * j * j + 12 * j) * n ∧ Cerny104.run δ w p = Cerny104.run δ w y
+'Cerny113.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny113.catch_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+All local sources compiled with warnings fatal.
+replaying Cascade110
+replaying Avoid111
+replaying Common110
+replaying Collision111
+replaying Deadline105
+replaying Connected104
+replaying Exit104
+replaying Eliminate113
+replaying Far113
+replaying Expense111
+replaying Marks113
+replaying Images111
+replaying Offers113
+replaying MergingState
+replaying Pieces113
+replaying Path110
+replaying Plateau111
+replaying Plate113
+replaying Quadratic113
+replaying Profit111
+replaying Radii110
+replaying Quarter113
+replaying Redirect111
+replaying Reach105
+replaying Rows105
+replaying Retire113
+replaying Shell110
+replaying Selection110
+replaying Stars111
+replaying Sources113
+replaying Third113
+replaying Suffix112
+replaying Wallet113
+Kernel replay complete for 33 local modules. Package dependencies from cache.

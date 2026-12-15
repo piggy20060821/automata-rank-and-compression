@@ -1,0 +1,37 @@
+check_circular_spectra_su.py
+all maps at prime degrees [(3, 27), (5, 3125)]
+all divisor folds for 4<=n<=32: 56
+
+check_circular_all_alphabets_su.py
+2 suitable masks and number of their preserving maps [] with any intermediate-rank letter []
+3 suitable masks and number of their preserving maps [] with any intermediate-rank letter []
+4 suitable masks and number of their preserving maps [] with any intermediate-rank letter []
+5 suitable masks and number of their preserving maps [(6, 15), (9, 15)] with any intermediate-rank letter []
+
+round17_radical_check.py
+original six-state dihedral monoid 54 dimensions (algebra, rad, rad^2, rad^3) 19 6 0 0
+singleton cut n=4, h=2 monoid 24 dimensions (algebra, rad, rad^2, rad^3) 7 2 0 0
+singleton cut n=6, h=2 monoid 48 dimensions (algebra, rad, rad^2, rad^3) 17 6 0 0
+singleton cut n=9, h=3 monoid 180 dimensions (algebra, rad, rad^2, rad^3) 50 12 0 0
+nilpotence three, n=6 monoid 48 dimensions (algebra, rad, rad^2, rad^3) 15 8 2 0
+
+round17_two_blocks_check.py
+binary 2+3 monoid 41 dimensions (algebra, rad, rad^2, rad^3) 10 0 0 0
+ternary 2+3 monoid 51 dimensions (algebra, rad, rad^2, rad^3) 13 3 0 0
+binary 2+4 monoid 61 dimensions (algebra, rad, rad^2, rad^3) 17 0 0 0
+ternary 2+4 monoid 70 dimensions (algebra, rad, rad^2, rad^3) 21 4 0 0
+binary 3+3 monoid 85 dimensions (algebra, rad, rad^2, rad^3) 17 0 0 0
+ternary 3+3 monoid 81 dimensions (algebra, rad, rad^2, rad^3) 21 4 0 0
+binary 3+4 monoid 113 dimensions (algebra, rad, rad^2, rad^3) 26 0 0 0
+ternary 3+4 monoid 117 dimensions (algebra, rad, rad^2, rad^3) 31 5 0 0
+binary 2+5 monoid 85 dimensions (algebra, rad, rad^2, rad^3) 26 0 0 0
+ternary 2+5 monoid 101 dimensions (algebra, rad, rad^2, rad^3) 31 5 0 0
+binary 2+6 monoid 113 dimensions (algebra, rad, rad^2, rad^3) 37 0 0 0
+ternary 2+6 monoid 126 dimensions (algebra, rad, rad^2, rad^3) 43 6 0 0
+binary 3+5 monoid 145 dimensions (algebra, rad, rad^2, rad^3) 37 0 0 0
+ternary 3+5 monoid 151 dimensions (algebra, rad, rad^2, rad^3) 43 6 0 0
+binary 4+4 monoid 145 dimensions (algebra, rad, rad^2, rad^3) 37 0 0 0
+ternary 4+4 monoid 140 dimensions (algebra, rad, rad^2, rad^3) 43 6 0 0
+binary cyclic 6 square zero monoid 48 dimensions (algebra, rad, rad^2, rad^3) 17 6 0 0
+binary cyclic 6 index three monoid 48 dimensions (algebra, rad, rad^2, rad^3) 15 8 2 0
+

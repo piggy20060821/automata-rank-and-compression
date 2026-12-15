@@ -1,0 +1,10 @@
+Two intersecting images at orders 2r-1, 3 <= r <= 20, both thresholds
+Full augmentation matrix algebra certified modulo 1009 for the two versions through r=6
+Star action, rank 4 states 10 thresholds [2, 3, 4, 5, 6]
+Star action, rank 6 states 21 thresholds [2, 3, 4, 5, 6, 7, 8]
+Star action, rank 8 states 36 thresholds [2, 3, 4, 5, 6, 7, 8, 9, 10]
+Star action, rank 10 states 55 thresholds [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Star action, rank 12 states 78 thresholds [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+Star action, rank 14 states 105 thresholds [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+Star action, rank 16 states 136 thresholds [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+Full augmentation matrix algebra certified for all five star examples with rank four

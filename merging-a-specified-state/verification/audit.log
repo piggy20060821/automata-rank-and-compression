@@ -1,0 +1,5 @@
+n 2 tables 6 cumulative {'games': 12, 'points': 6, 'rank one': 6, 'resistant': 6, 's.c. sync': 3}
+n 3 tables 351 cumulative {'bulk': 105, 'collision': 45, 'games': 732, 'one path': 45, 'points': 366, 'rank one': 352, 'resistant': 335, 's.c. sync': 123}
+n 4 tables 32640 cumulative {'bulk': 15933, 'collision': 5903, 'games': 75324, 'one path': 5903, 'points': 37662, 'positive path horizons': 312, 'rank one': 35143, 'resistant': 34278, 's.c. sync': 9447}
+checkpoint 111 winners included {'bulk': 16109, 'collision': 6123, 'games': 75696, 'one path': 6131, 'points': 37786, 'positive path horizons': 542, 'rank one': 35150, 'resistant': 34423, 's.c. sync': 9463, 'two retired': 8}
+circular samples included {'bulk': 22856, 'collision': 10442, 'games': 81618, 'one path': 10480, 'points': 39760, 'positive path horizons': 542, 'rank one': 35527, 'resistant': 35649, 's.c. sync': 9627, 'two retired': 38}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint if you use these proofs."
+title: "Avoiding a state by counting suffix images"
+authors:
+  - family-names: Su
+    given-names: Xinping
+    orcid: "https://orcid.org/0009-0000-5308-3012"
+version: "1.0.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/piggy20060821/automata-rank-and-compression"
+url: "https://github.com/piggy20060821/automata-rank-and-compression/tree/main/avoiding-a-state"

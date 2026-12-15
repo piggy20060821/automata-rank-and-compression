@@ -1,0 +1,231 @@
+"""Exact product and faithfulness tests for the rank-two statements.
+Transitions are tuples. Matrices act on the right, with a fixed denominator h.
+No external dependencies are needed.
+"""
+from itertools import product, combinations
+from collections import deque, Counter
+from math import gcd
+from functools import cache
+
+def compose(a,b):
+    return tuple(b[x] for x in a)
+
+def words(gen):
+    idt=tuple(range(len(gen[0])))
+    words=[idt]
+    seen={idt}
+    for x in words:
+        for g in gen:
+            y=compose(x,g)
+            if y not in seen:
+                seen.add(y)
+                words.append(y)
+    return words
+
+def cuts_edges(L):
+    n=len(L[0])
+    cuts=set()
+    edges=set()
+    for t in L:
+        st=set(t)
+        if len(st)==2:
+            x,y=sorted(st)
+            edges.add((x,y))
+            edges.add((y,x))
+            cuts.add(tuple(int(j==t[0]) for j in t))
+    assert cuts
+    diff=[tuple(r[i]-r[j] for r in cuts) for i,j in edges]
+    return len(cuts),len(edges),len(set(diff))
+
+def rank(lines):
+    # Integer elimination using row contents.
+    piv={}
+    for v in lines:
+        v=list(v)
+        for i,c in enumerate(v):
+            if c:
+                if i not in piv:
+                    d=gcd(*v)
+                    piv[i]=tuple(x//d for x in v)
+                    break
+                w=piv[i]
+                v[:]=[w[i]*x-c*y for x,y in zip(v,w)]
+    return len(piv)
+
+def trace_quotient(L):
+    # On the augmentation, the trace is the number of fixed points minus one.
+    S=[x for x in L if len(set(x))!=1]
+    if len(S)<len(L):
+        S.append(next(x for x in L if len(set(x))==1))
+    test=[]
+    for x in S:
+        if len(set(x))==1:continue
+        row=[]
+        for y in S:
+            tr=sum(y[a]==i for i,a in enumerate(x))-1
+            row.append(tr)
+        test.append(tuple(row))
+    if len(S)>len(test):
+        test.append((0,)*len(S))
+    return len(S),len(set(test))
+
+def table(g,h,original):
+    n=g*h
+    cyc=tuple((i+1)%n for i in range(n))
+    trans=tuple(i+1 if i%g==0 else i-1 if i%g==1 else i for i in range(n))
+    cut=tuple(int(i>=g) for i in range(n))
+    if original:
+        assert (g,h)==(3,2)
+        trans=tuple((-i)%n for i in range(n))
+        cut=tuple(int(i not in [5,0,1]) for i in range(n))
+    return (cyc,trans,cut)
+
+def product_matrix(X,Y,h):
+    Z=tuple(tuple(sum(a*b for a,b in zip(x,y)) for y in zip(*Y)) for x in X)
+    assert not any(c%h for z in Z for c in z)
+    return tuple(tuple(c//h for c in z) for z in Z)
+
+def matrices(g,h,extra):
+    # Each block contributes h-1 independent coordinate vectors with the last
+    # state represented by minus their sum. The exceptional final coordinate
+    # is the sign of the induced permutation on three blocks.
+    n=g*h
+    d=n-g
+    def point(x):
+        i,t=x%g,x//g
+        return tuple((int(x==j) if t<h-1 else -int(j%g==i)) for j in range(d))
+    def sign(a,b):
+        assert a!=b
+        return 1 if (b-a)%3==1 else -1
+    def matrix(t):
+        r=len(set(t))
+        if r==n:
+            out=[tuple(h*b for b in point(t[j]))+(0,)*extra for j in range(d)]
+            if extra:
+                out.append((0,)*d+(h*sign(t[0]%g,t[1]%g),))
+            return tuple(out)
+        if r==1:
+            return ((0,)*(d+extra),)*(d+extra)
+        assert r==2
+        u,v=sorted(set(t))
+        assert u%g!=v%g
+        if t.count(u)!=g:u,v=v,u
+        assert {j%g for j,x in enumerate(t) if x==u}==set(range(g))
+        e=tuple(x-y for x,y in zip(point(u),point(v)))
+        if extra:e+=(sign(u%g,v%g),)
+        out=[tuple((h*int(t[j]==u)-1)*b for b in e) for j in range(d)]
+        if extra:out.append((0,)*(d+1))
+        return tuple(out)
+    return matrix
+
+def example(g,h,original=False):
+    gen=table(g,h,original)
+    L=words(gen)
+    n=g*h
+    counts=Counter(len(set(t)) for t in L)
+    assert set(counts)=={1,2,n} and counts[1]==n
+    c,e,diff=cuts_edges(L)
+    assert (diff==e)==(h>2)
+    if not original:
+        assert c==h**g//(2 if h==2 else 1)
+        assert e==g*(g-1)*h*h
+    assert rank({tuple(int(t[j]==t[0])-1 for j in range(1,n)) for t in L if len(set(t))==2})==n-g
+    size=len(L)-n+1
+    for extra in ([0,1] if g==3 and h==2 else [0]):
+        matrix=matrices(g,h,extra)
+        A={x:matrix(x) for x in L}
+        for x in L:
+            for a in gen:
+                assert product_matrix(A[x],A[a],h)==A[compose(x,a)]
+        m=len(set(A.values()))
+        if not extra:
+            if size<850:
+                assert trace_quotient(L)==(size,m)
+            assert (m==size)==(h>2)
+        else:
+            assert size==m
+        name='original 6' if original else f'g={g},h={h}'
+        print(name,'cuts',c,'ordered edges',e,'distinct differences',diff,'classes',m,'of',size,'dimension',n-g+extra)
+    return L
+
+def simple(gen):
+    n=len(gen[0])
+    for i,j in combinations(range(n),2):
+        # Close one pair under letters. Components of the orbit graph give
+        # the equivalence generated by that pair.
+        seen={(i,j)}
+        todo=[(i,j)]
+        leader=list(range(n))
+        for a,b in todo:
+            l,r=leader[a],leader[b]
+            if l!=r:
+                leader=[l if x==r else x for x in leader]
+            for f in gen:
+                e=min(f[a],f[b]),max(f[a],f[b])
+                if e[0]!=e[1] and e not in seen:
+                    todo.append(e);seen.add(e)
+        if len(set(leader))>1:return False
+    return True
+
+def ideal_pair(L):
+    n=len(L[0])
+    zero=(0,)*n
+    S={x if len(set(x))!=1 else zero for x in L}
+    def mul(x,y):
+        z=compose(x,y)
+        return zero if len(set(z))==1 else z
+    M={x:tuple(mul(x,y) for y in S) for x in S}
+    ideals={a:{t for x in S for t in M[mul(x,a)]} for a in S}
+    for a,b in combinations(S,2):
+        U=ideals[a]|ideals[b]
+        if all(mul(x,a)==mul(x,b) for x in U) or all(mul(a,x)==mul(b,x) for x in U):
+            return True
+    return False
+
+def exhaustive():
+    # All labelled ordered binary tables at n=3, including nonsimple ones.
+    seen=set()
+    for gen in product(product(range(3),repeat=3),repeat=2):
+        L=words(gen)
+        key=frozenset(L)
+        if key in seen:continue
+        seen.add(key)
+        n,m=trace_quotient(L)
+        assert (m<n)==ideal_pair(L)
+    print('n=3 binary tables 729, distinct monoids',len(seen),'trace vs multiplication check OK')
+    # At n=4, examine all complete binary tables. Compare signatures on
+    # the full trace quotient against the output-edge test for each monoid.
+    D={}
+    count=[0,0]
+    for gen in product(product(range(4),repeat=4),repeat=2):
+        if not simple(gen):continue
+        L=words(gen)
+        if not any(len(set(x))==2 for x in L):continue
+        key=frozenset(L)
+        if key not in D:
+            _,e,d=cuts_edges(L)
+            D[key]=(d<e)
+        count[int(D[key])]+=1
+    classes={}
+    for key,c in D.items():
+        # Conjugation preserves both tests. To avoid redundant work use one
+        # representative per state relabelling class.
+        if key in classes:continue
+        n,m=trace_quotient(list(key))
+        assert (m<n)==c
+        label=len(classes)
+        from itertools import permutations
+        for p in permutations(range(4)):
+            q=tuple(p.index(i) for i in range(4))
+            cls=frozenset(compose(q,compose(a,p)) for a in key)
+            assert cls in D and D[cls]==c
+            classes[cls]=label
+    assert len(classes)==len(D)
+    print('n=4 binary tables 65536, simple with rank two',sum(count),'including collisions',count[1],
+          'distinct monoids',len(D),'up to relabelling',len(set(classes.values())))
+if __name__=='__main__':
+    example(3,2,True)
+    for g,h in [(2,2),(3,2),(4,2),(2,3),(3,3),(2,4)]:
+        example(g,h)
+    exhaustive()
+

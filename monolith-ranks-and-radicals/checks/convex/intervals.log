@@ -1,0 +1,7 @@
+Two-letter tables 2 {'all': 10, 'sync': 7}
+Two-letter tables 3 {'all': 378, 'no_pair': 45, 'pass': 45, 'pass_sync': 24, 'sync': 279}
+Two-letter tables 4 {'all': 32896, 'no_pair': 2170, 'pass': 1810, 'pass_sync': 394, 'sync': 25792}
+All ranks sharp for the centre and group examples tested.
+Eight states        n= 8 gap=2 rank-set=[1, 3, 8] rt=2 image-tree=False fibre-tree=False
+Three blocks        n= 9 gap=3 rank-set=[1, 3, 6, 9] rt=3 image-tree=False fibre-tree=False
+All checks passed.

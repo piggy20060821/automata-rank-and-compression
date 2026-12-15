@@ -1,0 +1,6 @@
+prime2 h,m,n,letters 2 5 10 7 base powers [1] new powers [45, 24, 4]
+direct trace and saturation for 520 words as transformations [45, 24, 4]
+prime3 h,m,n,letters 3 7 21 12 base powers [4] new powers [260, 108, 12]
+simple4 h,m,n,letters 4 25 100 21 base powers [7, 2] new powers [6077, 3170, 1850, 648, 24]
+quasi4 h,m,n,letters 4 13 52 21 base powers [7, 2] new powers [1601, 866, 638, 336, 24]
+quasi6 h,m,n,letters 6 77 462 45 base powers [15, 8, 2] new powers [117737, 77224, 70460, 35722, 23562, 11856, 152]

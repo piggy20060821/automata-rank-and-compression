@@ -1,0 +1,11 @@
+original 6 cuts 3 ordered edges 12 distinct differences 6 classes 31 of 49 dimension 3
+original 6 cuts 3 ordered edges 12 distinct differences 6 classes 49 of 49 dimension 4
+g=2,h=2 cuts 2 ordered edges 8 distinct differences 4 classes 17 of 25 dimension 2
+g=3,h=2 cuts 4 ordered edges 24 distinct differences 12 classes 97 of 145 dimension 3
+g=3,h=2 cuts 4 ordered edges 24 distinct differences 12 classes 145 of 145 dimension 4
+g=4,h=2 cuts 8 ordered edges 48 distinct differences 24 classes 577 of 769 dimension 4
+g=2,h=3 cuts 9 ordered edges 18 distinct differences 18 classes 181 of 181 dimension 4
+g=3,h=3 cuts 27 ordered edges 54 distinct differences 54 classes 1621 of 1621 dimension 6
+g=2,h=4 cuts 16 ordered edges 32 distinct differences 32 classes 545 of 545 dimension 6
+n=3 binary tables 729, distinct monoids 206 trace vs multiplication check OK
+n=4 binary tables 65536, simple with rank two 13872 including collisions 192 distinct monoids 2695 up to relabelling 132

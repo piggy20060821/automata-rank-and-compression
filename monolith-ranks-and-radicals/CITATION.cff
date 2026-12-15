@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint if you use these proofs."
+title: "A monolith obstruction and sharp rank bounds for finite automata"
+authors:
+  - family-names: Su
+    given-names: Xinping
+    orcid: "https://orcid.org/0009-0000-5308-3012"
+version: "2.0.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/piggy20060821/automata-rank-and-compression"
+url: "https://github.com/piggy20060821/automata-rank-and-compression/tree/main/monolith-ranks-and-radicals"

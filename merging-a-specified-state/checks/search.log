@@ -1,0 +1,26 @@
+n 2 mode exhaustive evaluations 3 A 2 C 1 max-min 1 paired 1
+C 1 A 2 rows 10,00
+n 3 mode exhaustive evaluations 120 A 3 C 2 max-min 2 paired 2
+C 2 A 3 rows 210,100
+n 4 mode exhaustive evaluations 9324 A 6 C 4 max-min 4 paired 4
+C 4 A 6 rows 0311,2130
+n 5 mode exhaustive evaluations 1217160 A 8 C 5 max-min 5 paired 5
+C 5 A 8 rows 31301,24430
+n 6 mode heuristic evaluations 157448 A 9 C 7 max-min 7 paired 7
+C 7 A 9 rows 321041,510324
+n 7 mode heuristic evaluations 160529 A 12 C 8 max-min 8 paired 8
+C 8 A 12 rows 2643501,5216353
+n 8 mode heuristic evaluations 163884 A 13 C 10 max-min 10 paired 10
+C 10 A 13 rows 04761753,42230130
+n 9 mode heuristic evaluations 167010 A 14 C 12 max-min 12 paired 12
+C 12 A 12 rows 717405826,583260761
+C 9 A 13 rows 427860143,247560183
+C 7 A 14 rows 851632374,622754037
+n 10 mode heuristic evaluations 169261 A 17 C 12 max-min 12 paired 11
+C 12 A 12 rows 2361859704,3728316536
+C 10 A 14 rows 8634791502,4830796015
+C 9 A 15 rows 6573024891,7539046813
+C 8 A 17 rows 3829460571,3294860572
+n 11 mode heuristic evaluations 171524 A 16 C 14 max-min 14 paired 14
+C 14 A 14 rows 7175a240986,3210984876a
+C 12 A 16 rows 9a635210874,9a043268170

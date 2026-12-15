@@ -1,0 +1,9 @@
+n maps representatives admissible_spaces minimal_tests dimension_max
+2 4 2 0 0 0
+3 27 5 2 2 1
+4 256 20 1 1 1
+5 3125 129 14 6 3
+6 46656 1316 7 3 2
+7 823543 16813 62 11 5
+8 16777216 262284 7 3 3
+9 387420489 4783029 3 1 2

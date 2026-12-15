@@ -1,0 +1,3 @@
+vertices of the lower polygon: [('0', '0'), ('8/7', '3'), ('2', '5'), ('3', '7'), ('15', '15')]
+twice area >= 2004/7 energy 286 difference 2/7
+Strictly larger after dividing M by 7 and the masses by 15: 2/11025

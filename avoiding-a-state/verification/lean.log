@@ -1,0 +1,37 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Account112
+Checking Connected104
+Checking Exit104
+Checking Reach105
+Checking Rows105
+Checking Suffix112
+Checking Drop112
+Checking Entry112
+Checking Contest112
+'Cerny112.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking General112
+'Cerny112.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny112.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AvoidingState
+Cerny112.general_bound.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
+  [Fintype Q] (possible : Cerny112.CanMiss δ P) : Cerny112.Within δ P (Cerny112.budget (Cerny112.size P))
+Cerny112.avoid_point.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {p : Q} [Fintype Q]
+  (possible : ∃ w, p ∉ Cerny105.out δ w) :
+  ∃ w,
+    ↑w.length ≤ 2 * ↑(Fintype.card Q) * ↑(Fintype.card Q) * (1 - Real.log 2) + ↑(Fintype.card Q) + 2 ∧
+      p ∉ Cerny105.out δ w
+'Cerny112.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny112.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+All local sources compiled with warnings fatal.
+replaying AvoidingState
+replaying Account112
+replaying Contest112
+replaying Connected104
+replaying Entry112
+replaying Drop112
+replaying General112
+replaying Exit104
+replaying Rows105
+replaying Reach105
+replaying Suffix112
+Kernel replay complete for 11 local modules. Package dependencies from cache.

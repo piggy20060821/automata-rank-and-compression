@@ -1,0 +1,5 @@
+n 1 max optimum, max constructed [0, 0] cumulative {'tables': 1, 'tests': 1}
+n 2 max optimum, max constructed [2, 2] cumulative {'extra': 1, 'finish': 13, 'out.free': 13, 'prepend': 8, 'shrink': 13, 'tables': 7, 'tests': 19, 'verified': 13}
+n 3 max optimum, max constructed [3, 4] cumulative {'already': 332, 'extra': 434, 'finish': 1805, 'out.free': 1789, 'out.paid': 348, 'prepend': 1761, 'reuse': 470, 'shrink': 1805, 'tables': 358, 'tests': 2476, 'verified': 2137}
+n 4 max optimum, max constructed [6, 7] cumulative {'already': 149306, 'extra': 146423, 'finish': 314963, 'out.free': 336661, 'out.paid': 127608, 'prepend': 448489, 'reuse': 203669, 'shrink': 314963, 'slack': 3956, 'tables': 32998, 'tests': 492076, 'verified': 464269}
+Queue rows replayed, repetitions included 56 cumulative {'already': 149728, 'extra': 146678, 'finish': 315269, 'out.free': 337389, 'out.paid': 127608, 'prepend': 453565, 'reuse': 204430, 'shrink': 316868, 'slack': 3956, 'tables': 32998, 'tests': 492804, 'verified': 464997}

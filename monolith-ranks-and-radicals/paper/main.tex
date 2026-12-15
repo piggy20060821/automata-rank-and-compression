@@ -1,0 +1,1293 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,top=0.87in,bottom=0.9in]{geometry}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A monolith obstruction and sharp rank bounds for finite automata},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aug}{\operatorname{Aug}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Mat}{\operatorname{M}}
+\newcommand{\reset}{\mathcal K}
+\newcommand{\alg}{\mathcal R}
+\newcommand{\LeanSource}{\href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/3f8142596ad8ded9898b6276e94d338dff2a5d45/cerny/five-open-problems}{archived Lean source}}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=7500
+\widowpenalty=7500
+\displaywidowpenalty=7500
+\allowdisplaybreaks[1]
+\title{A monolith obstruction and sharp rank bounds\\for finite automata}
+\author{Xinping Su\\[-1pt]\small Independent researcher, Wuhan, China\\[-1pt]\small\href{mailto:13124268021@163.com}{13124268021@163.com}\quad\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}}
+\date{13 December 2026}
+\begin{document}
+\makeatletter
+\begin{center}
+{\LARGE\@title\par}\vspace{0.8em}
+\begin{tabular}{c}\@author\end{tabular}\par\vspace{0.4em}
+{\small\@date\par}
+\end{center}
+\makeatother
+
+\begin{abstract}
+Can a quasi-simple automaton have a simple synchronized algebra? Must an irreducible automaton admit a word of rank two? We give negative answers to these questions of Rodaro--Venturi and Venturi. A proper least nonidentity congruence rules out simplicity of the complex augmentation algebra of any finite transformation monoid. An eight-state binary circular automaton is irreducible and has exactly the word ranks \(1,3,8\). We obtain sharp lower bounds on the number of states in terms of the least nonconstant rank, and characterize circular equality by relative difference sets. For simple circular automata we determine every attainable invariant dimension. Among simple synchronizing examples without constant letters, reducibility without an invariant line first occurs at six states with a full cycle and five with strong connectivity alone. In a simple action a nonzero product of \(k\) word differences in the Jacobson radical requires at least \(1+(2^{k+1}-1)(r-1)\) states, where \(r\) is the least nonconstant rank. We attain this bound for every \(r\ge2\) and \(k\ge1\).
+\end{abstract}
+
+\noindent{\small\textit{Keywords.} Synchronization, transformation monoid, word rank, invariant subspace, Jacobson radical.\\
+\textit{2020 Mathematics Subject Classification.} 20M20, 20M30, 68Q45, 05B10.}
+
+\section{Introduction}
+A reset word sends every state to one point. Its minimum length is the reset threshold. One can try to reset a smaller quotient or to reach a pair and then merge it. We study which of these steps the algebra of the transitions can guarantee~\cite{ar,rvnew,venturi}.
+
+Let a monoid \(M\) act by total transformations on a set \(Q\) of \(n\ge2\) states. For an automaton we take all word actions, including the identity. The rank of \(u\) is \(|Qu|\). With \(e_x\) the coordinate vectors, put
+\[
+ V=\Aug(Q)=\{w\in\C^Q:\textstyle\sum_x w_x=0\},\qquad
+ \alg=\Span_\C\{m|_V:m\in M\},\qquad e_xm=e_{xm}.
+\]
+A \emph{congruence} is an \(M\)-stable equivalence. A \emph{proper monolith} is a congruence strictly between equality and the universal relation, contained in every congruence other than equality.
+
+\begin{theorem}\label{thm:main}
+If \(M\) has a proper monolith, then \(\alg\) is not simple.
+\end{theorem}
+
+In particular this answers Rodaro and Venturi's Remark~4.11~\cite{rvnew} for every quasi-simple automaton. An invariant subspace alone would not settle this. A full matrix algebra can act on several copies of one module.
+
+\medskip
+\noindent\textbf{The rank-two question.}
+Write \(r=\min\{|Qu|:u\in M,\ |Qu|>1\}\). In Example~\ref{ex:eight} two letters generate an irreducible action on \(V\) with \(r=3\) and a reset of length two. This refutes Venturi's Conjecture~5.2~\cite{venturi}. Eight states are necessary for an irreducible example with \(r\ge3\), a full cycle and a letter of intermediate rank \(1<|Qf|<n\).
+
+\medskip
+\noindent The two questions share a useful reduction. Take a smallest word image with more than one state. Every word on this image is either constant or injective. Its returns carry the algebraic information, and its intersections with other such images constrain the geometry.
+
+\newpage
+\paragraph{What changes with symmetry?}
+An automaton is \emph{irreducible} if \(V\) has no nonzero proper invariant subspace. It is \emph{circular} if a letter is a full cycle. Write \(G_0\) for the permutation group of all invertible words. For irreducible actions with \(3\le r<n\), Section~\ref{sec:large} proves the following bounds.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\hline
+Additional hypothesis & Lower bound on \(n\) & Equality constructed for\\
+\hline
+None & \(2r-1\) & every \(r\)\\
+\(G_0\) transitive & \(r(r+1)/2\) & every even \(r\)\\
+\(G_0\) transitive and \(r\) prime & \(r^2-1\) & every prime \(r\)\\
+Circular & \(r^2-1\) & every prime power \(r\)\\
+\hline
+\end{tabular}
+\end{center}
+When \(G_0\) is transitive and \(n<r^2\), all word ranks are \(1,r,n\). At \(n=r^2-1\) the smallest nonconstant images complete to an affine plane. With a full cycle, equality is equivalent to a cyclic relative difference set. Bose's construction gives these sets for all prime powers~\cite{bose,bg}. In the circular equality case all reset thresholds from \(2\) to \(r+2\) occur with two letters. Appendix~\ref{sec:odd} exhibits a transitive example with \(r=21\) on \(301\) states, well below \(21^2-1\).
+
+\paragraph{Why the quotient question is different.}
+An automaton is \emph{simple} when it has no proper nontrivial congruence. For a congruence \(\sigma\) let \(I(\sigma)\) consist of the words constant on every class, and let \(\reset\) be the constants on \(Q\). The quasi-simple case of~\cite[\S2]{rvnew} requires a proper monolith \(\sigma\) and \(I(\sigma)=\reset\). Rodaro and Venturi proved that for a simple algebra every reset of a nontrivial quotient resets the original action. This excludes a quasi-simple minimum-state counterexample to the \v Cern\'y conjecture with simple algebra~\cite[Proposition~4.9 and Corollary~4.10]{rvnew}. Theorem~\ref{thm:main} drops minimality, synchronization and the ideal condition. It also rules out the quasi-simple branch of~\cite[Conjecture~7.15, v2]{rv}.
+
+\paragraph{The common proof idea.}
+Test the entire action on a smallest nonconstant image. In the quotient problem normalized traces force its local group to be trivial. Then \emph{every} partition of that image extends uniquely to a congruence. For the rank problem a shared pair forces the difference of two image indicators to vanish under every minimum-rank test. Counting how the images meet the fibres of one test gives the sharp bounds.
+
+\paragraph{From one plane to all dimensions.}
+The earlier version~\cite{su} answered Venturi's Open Problem~5.3 with a six-state plane. For simple circular automata of composite order the dimensions of proper nonzero complex invariant subspaces range from \(1\) to
+\(n-1-\sum_{p^a\parallel n}\varphi(p^a)\), summing over full prime powers. One automaton realizes this entire list. Section~\ref{sec:circ} also classifies the invariant spaces at the five-state minimum without circularity.
+
+\paragraph{Further consequences.}
+Section~\ref{sec:tree} turns the geometry into sharp word lengths. Sections~\ref{sec:rank}, \ref{sec:extension} and~\ref{sec:height} relate rank to the Jacobson radical and control its powers. A quasi-simple extension sends the radical index \(t\) to \(2t+1\). Section~\ref{sec:faithful} detects unavoidable square-zero ideals in the multiplication table. For the original six-state example the minimum faithful degree is four, and every faithful representation of its reset quotient has such an ideal. Lean~4 verifies Theorem~\ref{thm:main}, the eight-state example, the five-state minimum, the four lower bounds above and the radical difference bound.
+
+\newpage
+
+\section{Restriction to a smallest nonconstant image}\label{sec:obs}
+For an equivalence \(\rho\) put \(U_\rho=\Span\{e_x-e_y:x\,\rho\,y\}\). Summing coordinates on each class gives a surjection \(V\to\Aug(Q/\rho)\) with kernel \(U_\rho\). In particular
+\[
+                 e_x-e_y\in U_\rho\quad\Longleftrightarrow\quad x\,\rho\,y.
+\]
+When \(\rho\) is a congruence this is a surjection of \(\alg\)-modules. We use the same letter for a transformation and its operator on \(V\). The latter is zero exactly for constants.
+
+\begin{lemma}\label{lem:tr}
+Suppose that \(\alg\) is simple and \(Q/\rho\) is a quotient of size \(1<b<n\). Every element of \(M\) fixes at least one state and no element fixes exactly two states.
+\end{lemma}
+\begin{proof}
+A finite-dimensional simple complex algebra is a full matrix algebra. Its nonzero finite-dimensional unital modules are sums of copies of a single simple module. Hence the traces on \(V\) and \(\Aug(Q/\rho)\), divided by their respective dimensions, coincide. On a full state space the trace counts fixed points. The one-dimensional quotient by augmentation contributes one, so for every \(m\in M\)
+\[
+ (b-1)\bigl(|\mathrm{Fix}_{Q}(m)|-1\bigr)
+ =(n-1)\bigl(|\mathrm{Fix}_{Q/\rho}(m)|-1\bigr).
+\]
+Neither \(b-1\) nor its negative is divisible by \(n-1\).
+\end{proof}
+
+Let \(r=\min\{|Qm|:m\in M,\ |Qm|>1\}\), called the former rank in the synchronizing case. When \(\alg\) is simple there is an idempotent \(e\) of rank \(r\). Indeed take \(f\) of that rank. The two-sided ideal \(\alg f\alg\) is all of \(\alg\), so \(f\alg f\ne0\). Some \(fuf\), \(u\in M\), is nonconstant and has rank \(r\). Therefore \(uf\) permutes \(Qf\) and maps all states into \(Qf\). A positive power is the required retraction. Set \(Y=Qe\). Every restriction of \(ue\) to \(Y\) is constant or a permutation by minimality of \(r\). The permutations form a group \(G\), since they contain the identity, are closed under composition and act on a finite set.
+
+\begin{lemma}\label{lem:restriction}
+Suppose \(\alg\) is simple. Restriction to \(Y\) is an order isomorphism from the congruence lattice of \(M\) onto the lattice of \(G\)-invariant equivalences on \(Y\).
+\end{lemma}
+\begin{proof}
+For a \(G\)-invariant equivalence \(P\) on \(Y\) use the extension in~\cite[Proposition~2.15]{stein},
+\[
+             x\,\widehat P\,y\quad\Longleftrightarrow\quad
+             (xue)\,P\,(yue)\quad\text{for every }u\in M .
+\]
+It is a congruence by precomposition. On \(Y\) every test is constant or belongs to \(G\), and \(e\) restricts to the identity. Hence \(\widehat P|_Y=P\).
+
+For the converse let \(P=\rho|_Y\) for a congruence \(\rho\). If \(x\,\widehat P\,y\), then \(v=e_x-e_y\) satisfies \(v\alg e\subseteq U_\rho\). The subspace \(U_\rho\) is invariant, and \(\alg e\alg=\alg\) by simplicity. Thus \(v\in v\alg=v\alg e\alg\subseteq U_\rho\), which yields \(x\,\rho\,y\). The other inclusion follows from stability. Both operations preserve order.
+\end{proof}
+
+\begin{theorem}\label{thm:lattice}
+If \(\alg\) is simple but \(M\) admits a proper nontrivial quotient, then \(r\ge3\), \(G=1\), and the congruence lattice is the full partition lattice of an \(r\)-element set.
+\end{theorem}
+\begin{proof}
+Exactly \(r\) states are fixed by \(e\), so Lemma~\ref{lem:tr} gives \(r\ge3\). Each \(g\in G\) comes from some \(ue\), whose fixed points lie in \(Y\). Thus every \(g\) has a fixed point. The group is intransitive, since a transitive finite permutation group has on average one fixed point, and the identity here fixes more than one.
+
+The corner \(e\alg e\) is a nonzero corner of a full matrix algebra, hence simple. It acts faithfully on \(Ve=\Aug(Y)\), since multiplication by \(e\) on the left tests every element of the corner on \(Ve\). Its image is the span of \(G\), with constant restrictions acting as zero. For two distinct orbits \(O_1,O_2\), the vector
+\[
+              \frac1{|O_1|}\sum_{y\in O_1}e_y-
+              \frac1{|O_2|}\sum_{y\in O_2}e_y
+\]
+is nonzero and fixed by \(G\). The action of the corner on its span is nonzero, hence faithful by simplicity. Each \(g\) therefore acts as the identity on \(\Aug(Y)\). Its effect on ordered differences shows it fixes every state of \(Y\). Now apply Lemma~\ref{lem:restriction}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A proper monolith gives a proper nontrivial quotient. If the algebra were simple, Theorem~\ref{thm:lattice} would give the full partition lattice on at least three points. The partitions identifying just one of two distinct pairs have meet equal to equality. A least nonidentity congruence would lie below both, a contradiction.
+\end{proof}
+
+The local group here need not satisfy the hypothesis that the core lies in the ideal of maps resetting the monolith quotient in~\cite[Proposition~3.9]{rvnew}. In fact under the simplicity assumption an operator acting as zero on any nonzero quotient module must already be zero. The use of all tests in Lemma~\ref{lem:restriction} is what permits the argument outside that ideal.
+
+\begin{corollary}\label{cor:nonsync}
+If \(\alg\) is simple and \(M\) has a singular transformation, then \(M\) contains a constant.
+\end{corollary}
+\begin{proof}
+Otherwise \(r\) is the minimum rank. All images of size \(r\) are carried bijectively to other such images by every word. Thus the span of differences of their indicator rows is invariant in \(V\). It is killed by \(e\), since every minimum image maps onto \(Y\) under \(e\). It is therefore killed by \(\alg e\alg=\alg\), so all minimum images coincide. Now \(Y\) is invariant and \(V=V\alg e\alg=\Aug(Y)\), forcing \(r=n\). This contradicts singularity.
+\end{proof}
+The minimum-image difference space is the standard one in the minimum-rank problem~\cite[Proposition~2.3]{as}.
+
+\section{A tree of images and a sharp reset bound}\label{sec:tree}
+
+Retain the hypotheses of Theorem~\ref{thm:lattice}. Let \(\mathcal E\) be the family of distinct \(r\)-point images \(Qm\). The incidence graph has vertices \(Q\sqcup\mathcal E\) and joins a state to each set containing it. Write \(T(k)=k(k+1)/2\).
+
+\begin{theorem}\label{thm:tree}
+The incidence graph is a tree. Put \(d=|\mathcal E|=(n-1)/(r-1)\). Each word \(w\) has rank
+\[
+             |Qw|=1+(r-1)|\{Ew:E\in\mathcal E,\ |Ew|=r\}|.
+\]
+If the automaton synchronizes, then for every \(0\le k\le d\) it has a word of length at most \(T(k)\) and rank at most \(n-k(r-1)\). In particular its reset threshold is at most \(T(d)\). All these bounds are sharp.
+\end{theorem}
+
+\begin{proof}
+\emph{Consistent labels.}
+For any \(E=Qf\in\mathcal E\), the products \(e\alg f\) and \(f\alg e\) are nonzero because both \(e\) and \(f\) generate the full two-sided ideal. Some words therefore give bijections \(Y\to E\) and \(E\to Y\). Each is unique as a map on its indicated domain. Composing one in either direction with a fixed map in the reverse direction gives a permutation of \(Y\) induced by a word, hence an element of \(G=1\) after appending \(e\). Use this bijection to label \(E\) by \(Y\). Each word sends \(E\) either to a point or bijectively onto another member of \(\mathcal E\), and the bijection preserves the labels.
+
+\emph{Transport of linear relations.}
+Regard \(V_E=\Aug(E)\) as a subspace of \(V\) supported on \(E\). For an arbitrary linear operator \(A\) on \(\Aug(Y)\) let \(A_E\) be its copy on \(V_E\) through the labels. For vectors \(v_E\in V_E\) we claim
+\begin{equation}\label{eq:transport}
+      \sum_{E\in\mathcal E} v_E=0
+       \quad\Longrightarrow\quad
+      \sum_{E\in\mathcal E}v_E A_E=0 .
+\end{equation}
+Indeed \(ue\) on \(E\) is constant or the label map back to \(Y\). Thus \((v_E A_E)ue=(v_Eue)A\) in both cases. The sum on the right of~\eqref{eq:transport} annihilates \(\alg e\), hence also \(\alg e\alg=\alg\), proving the claim.
+
+\emph{No incidence cycle.}
+The subspaces \(V_E\) span \(V\), since \(V=V\alg e\alg\) and every \(Veu\) is zero or one of them. Hence the incidence graph is connected, as otherwise the spanning vectors would have sum zero separately in each component. Suppose it has a shortest cycle. Write its successive sets as \(E_1,\ldots,E_m\), with distinct intervening states \(x_i\in E_i\cap E_{i+1}\), subscripts modulo \(m\). The vectors \(v_{E_i}=e_{x_i}-e_{x_{i-1}}\) sum to zero. Set the other \(v_E\) to zero.
+
+Some state \(z\) in \(E_1\) belongs to none of the other sets of the cycle. For \(m=2\) this follows from equal size and distinctness. For \(m\ge3\), take any point of \(E_1\) other than its two cycle neighbours, possible because \(r\ge3\). An additional incidence with the cycle would give a chord or a shorter cycle through this point. Choose \(A\) so that \(v_{E_1}A_{E_1}\) has a nonzero coordinate at \(z\). This is possible because \(v_{E_1}\ne0\). Its coordinate cannot cancel, contradicting~\eqref{eq:transport}. Counting edges in the resulting tree gives \(rd=n+d-1\).
+
+\emph{Counting physical letters.}
+For a word \(w\) the sets \(Ew\) cover \(Qw\) and remain connected by overlaps. Deleting repeated sets and singleton sets leaves a connected family covering \(Qw\) whenever any nonsingleton survives. Indeed a chain of overlapping singletons consists of one point, which is shared by its neighbours. If no nonsingleton survives the entire image is one point. Counting edges in the surviving subtree proves the rank identity.
+
+On \(\mathcal E\) each letter now acts by its image map, sending collapsed sets to an extra fixed sink. The number of distinct occupied nonsink vertices is exactly the count in the rank identity. Each vertex can reach the sink by synchronization. If \(d-j>0\) vertices are occupied, choose a shortest path to the sink, minimizing over all occupied starting vertices. It has at most \(j\) internal vertices. They are distinct, unoccupied and outside the sink. Its word costs at most \(j+1\) original letters and strictly decreases the count. Adding the charges for the visited \(j<k\) gives \(T(k)\).
+\end{proof}
+
+\begin{example}[Equality for every target]\label{ex:tight}
+Take \(d\ge1,\ r\ge3\). Use the states \(0\) and \((i,c)\), \(1\le i\le d,\ 1\le c<r\). All letters fix \(0\). Include a letter for each adjacent transposition of the indices \(i\), acting simultaneously for every \(c\), and a letter sending every \((1,c)\) to \(0\) while fixing the other states. The sets \(\{0\}\cup\{(i,c):1\le c<r\}\) are exactly the least nonconstant images. The relation identifying all states at a fixed index \(i\) for each \(i\), with \(0\) separate, is a proper nontrivial congruence.
+
+In the basis \(e_{(i,c)}-e_0\) the generated algebra is \(\Mat_d(\C)\otimes 1_{r-1}\). Subtracting the collapsing letter from the identity gives the first diagonal matrix unit on indices, and multiplying on the two sides by permutations gives every matrix unit. Each actual letter lowers the sum of the occupied indices by at most one. Losing \(k\) indices removes a sum of at least \(T(k)\), attained by routing indices \(1,\ldots,k\) successively to \(1\) and collapsing them. The permutation products used to identify the algebra play no role in the length count.
+\end{example}
+The bound applies to actions with a proper nontrivial quotient and simple algebra. It gives no bound of the same form for a simple automaton with full matrix algebra. In particular the argument with a private state on a cycle fails for two-point images.
+
+\subsection{When a commuting map forces the same tree}
+
+The next result changes the hypotheses on the state action. It will also explain when reducibility forces a nonzero radical. We call \(A\in\End(V)\) a commuting map if \(mA=Am\) for every \(m\in M\).
+
+\begin{theorem}\label{thm:commuting}
+Suppose the state action is simple and admits a nonscalar commuting map. Then \(r\ge3\) and the incidence graph of all \(r\)-point images is a tree. The rank identity and all the upper bounds of Theorem~\ref{thm:tree} hold under these hypotheses.
+\end{theorem}
+\begin{proof}
+No difference of distinct states is an eigenvector of \(A\). Indeed, for a fixed eigenvalue \(\lambda\) the condition
+\((e_x-e_y)A=\lambda(e_x-e_y)\)
+is a congruence. One distinct pair would force every difference into the eigenspace.
+
+Call \(E\) closed if \(V_E A\subseteq V_E\). The full set is closed, intersections are closed, and images of closed sets are closed since \(V_{Em}=V_E m\). Let \(s\) be the smallest size above one of a closed set, so \(s\ge3\). The closed sets of size \(s\) meet pairwise in at most one point. Their component relation on \(Q\), including any isolated states, is a nonidentity congruence. Indeed images of such sets have size one or \(s\). Simplicity gives connectivity.
+
+A shortest incidence cycle would give differences on successive sets summing to zero, as in the proof of Theorem~\ref{thm:tree}. Each has image under \(A\) supported in its own set. Except for the two cycle neighbours, every point in that set belongs to no other set on the cycle. The sum being zero, the image of each difference would be supported on its two endpoints. It would then be an eigenvector relation, which was excluded. Thus we have a tree.
+
+It remains to identify its sets with the minimum images. Every word image is closed. If \(Y\) has size \(r\), its image under some word followed by the original rank-\(r\) word \(f\) with \(Qf=Y\) has size \(r\). Otherwise the congruence
+\(x\sim y\) iff \(xuf=yuf\) for all \(u\in M\)
+would identify all points of \(Y\) while remaining proper. A power of such a return gives a retraction \(e\) onto \(Y\). The group of permutations induced there by the tests \(ue\) has no proper nontrivial invariant equivalence, by the extension part of Lemma~\ref{lem:restriction}. Since \(r\ge s\ge3\), this group is transitive. Indeed a nontrivial orbit partition is impossible and a trivial group would preserve every equivalence.
+
+The surviving \(s\)-sets inside \(Y\) cover it by the image argument in Theorem~\ref{thm:tree}. The induced incidence graph of all \(s\)-sets inside \(Y\) is a tree preserved by the group. If it contained two or more set vertices, there would be a state of degree one and one of larger degree. This contradicts transitivity. Hence \(r=s\). Finally fix one minimum image and take all its nonsingleton word images. They cover \(Q\) and are connected, again by simplicity. A connected covering subfamily of this tree must use every set, since deleting one would separate its incident states. The rank and cost arguments now apply verbatim.
+\end{proof}
+
+\begin{corollary}\label{cor:radtrans}
+Suppose the state action is simple, \(G_0\) is transitive, and \(M\) contains a transformation of rank strictly between \(1\) and \(n\). Then \(V\) is irreducible exactly when the Jacobson radical of \(\alg\) is zero.
+\end{corollary}
+\begin{proof}
+Irreducibility forces the full matrix algebra over \(\C\). Conversely, if the radical is zero, every invariant subspace admits an invariant complement. A proper nonzero one gives a nonscalar commuting projection. Theorem~\ref{thm:commuting} would give a tree with at least two set vertices, since \(r<n\). The different state degrees again contradict transitivity.
+\end{proof}
+
+\section{Three sharp bounds for the least nonconstant rank}\label{sec:large}
+
+Throughout this section the augmentation is irreducible over \(\C\) and \(3\le r<n\). The strict upper inequality matters. Permutations generating the full symmetric group together with a constant already give \(r=n\). We require a genuine nonconstant singular transformation. All bounds use the number of states before any quotient is taken.
+
+\begin{theorem}\label{thm:large}
+Every such automaton has \(n\ge 2r-1\), with binary equality examples for every \(r\). If \(G_0\) is transitive then
+\[
+ n\ge r(r+1)/2,\qquad
+ n\ge r^2-1\quad\text{if \(r\) is prime}.
+\]
+The first transitive bound is attained for every even \(r\). For transitive \(G_0\) and \(n<r^2\) the ranks are exactly \(1,r,n\).
+
+If a word is a full cycle then \(n\ge r^2-1\) for every \(r\). Equality is possible exactly when an \(r\)-subset of \(\Z/(r^2-1)\Z\) has the ordered differences of its distinct elements running once through the complement of the subgroup of order \(r-1\). In particular equality occurs for every prime power \(r\ge3\).
+
+At \(n=r^2-1\) with \(G_0\) transitive the reset threshold is at most \(r+2\). Every length from \(2\) to \(r+2\) occurs with two letters whenever the stated cyclic difference set exists.
+\end{theorem}
+
+The condition on differences is that of a cyclic relative difference set with parameters \((r+1,r-1,r,1)\)~\cite{bose,bc,bg}. First we give the smallest circular example with a nonconstant singular letter contradicting~\cite[Conjecture~5.2]{venturi}.
+
+\begin{example}\label{ex:eight}
+Take the two letters in the following table.
+\[
+\begin{array}{c|rrrrrrrr}
+ x&0&1&2&3&4&5&6&7\\\hline
+ xa&1&2&3&4&5&6&7&0\\
+ xb&0&0&1&0&3&3&1&3
+\end{array}
+\]
+Put \(E=\{0,1,3\}\). On \(E\), the eight maps \(a^i b\) in order from \(i=0\) to \(7\) give the triples
+\[
+       000,\quad 013,\quad 103,\quad 031,\quad
+       333,\quad 310,\quad 130,\quad 301 .
+\]
+Thus the image after any word is all states, a translate of \(E\), or a singleton. In particular \(b^2\) resets and rank two never occurs.
+
+To see irreducibility directly, take a nonzero row \(v\) in an invariant subspace of \(V\). Let \(s_i=(va^i)_0+(va^i)_1+(va^i)_3\). The identity
+\[
+              3v_0=s_0+s_1-s_2+s_3-s_6
+\]
+and its rotations give some \(s_i\ne0\). The row \(va^ib\) on \(E\) then has coordinates \((s_i,t,-s_i-t)\) for some \(t\), and vanishes elsewhere. The listed restrictions include every permutation of \(E\). Adding the row to its copy with the last two entries exchanged gives \((2s_i,-s_i,-s_i)\). Subtract the copy of this sum with its first two entries exchanged. The result is \(3s_i(e_0-e_1)\), whose translates span \(V\).
+\end{example}
+
+\subsection{The lower bound}
+
+Let \(\mathcal E\) be the family of all images of rank \(r\). The packing viewpoint goes back to work on reset bounds~\cite{rod}. We use the whole family of images and count the fibres meeting them.
+
+\begin{lemma}\label{lem:linear}
+For any irreducible automaton, distinct members of \(\mathcal E\) meet in at most one state.
+\end{lemma}
+\begin{proof}
+The common kernel in \(V\) of the rank-\(r\) words is invariant. Prepending any word to a rank-\(r\) word gives a rank-\(r\) word or a constant. This kernel is proper because a rank-\(r\) word is nonzero on \(V\), so the kernel is zero.
+
+Suppose \(E,F\in\mathcal E\) share two states. Every rank-\(r\) word \(u\) is constant or injective on each of \(E,F\). If the two shared states merge, both sets map to the same singleton. If they stay distinct, both sets map bijectively to \(Qu\). In either case the row \(\mathbf 1_E-\mathbf 1_F\) is killed by \(u\). The common kernel gives \(E=F\).
+\end{proof}
+
+The spaces \(V_E\) for \(E\in\mathcal E\) span \(V\), since their sum is nonzero and invariant. Thus the family covers \(Q\) and is connected by overlaps. Since \(r<n\) there are at least two members. Lemma~\ref{lem:linear} gives \(n\ge2r-1\). At equality two intersecting members cover \(Q\), and no third can fit since it could take only one point from each of the first two. The tree argument gives reset length at most three whenever synchronization holds.
+
+\begin{example}[The general bound]\label{ex:twoedges}
+Use \(E=\{o,e_1,\ldots,e_{r-1}\}\) and \(F=\{o,f_1,\ldots,f_{r-1}\}\) with just \(o\) in common. Let \(a\) fix \(o\) and send \(e_i\mapsto f_i\mapsto e_{i+1}\), using cyclic subscripts. To get reset threshold two, let \(b\) be constant to \(e_1\) on \(E\) and prescribe \(ab|_E\) to interchange \(o,e_1\), fixing the others. This defines \(b\) on \(F\) consistently at \(o\). To get threshold three, let \(b\) be constant to \(e_1\) on \(F\) and interchange \(o,e_1\) on \(E\), fixing the others there. In this case \(b^2\) has rank \(r\) and \(bab\) resets.
+
+In either case the only ranks are \(1,r,n\). On \(V_E\oplus V_F\) each of \(b,ab\) kills one summand and maps the other bijectively to \(V_E\), with the two roles interchanged. A nonzero invariant space therefore meets \(V_E\) nontrivially. The indicated transposition and \(a^2|_E\) generate the symmetric group, giving all of \(V_E\), then all of \(V_F\) by \(a\). This proves irreducibility.
+\end{example}
+
+\subsection{Regular incidence and the fibre count}
+
+Call the family \(\mathcal E\) regular of degree \(k\) if each state is in \(k\) members. This holds when \(G_0\) is transitive. Put \(d=|\mathcal E|\). Regularity and connectivity imply \(k\ge2\). Counting incidences and then the neighbours of one member gives
+\begin{equation}\label{eq:neighbours}
+ dr=nk,\qquad 1+r(k-1)\le d,\qquad
+ n\ge r^2-\frac{r(r-1)}{k}\ge\frac{r(r+1)}2 .
+\end{equation}
+From here to the equality cases assume \(n<r^2\), so \(d<kr\).
+
+Fix a rank-\(r\) word \(f\) and colour a state by its \(f\)-image. Every member of \(\mathcal E\) is monochromatic or meets each colour once. Call the latter a transversal. Write \(t\) for the number of transversals, \(a_i\) for the size of colour \(i\), and \(m_i\) for the number of members monochromatic in that colour. Connectivity gives \(t>0\). Counting incidences with colour \(i\) gives
+\begin{equation}\label{eq:charge}
+                         k a_i=t+r m_i.
+\end{equation}
+
+\begin{lemma}\label{lem:onecolour}
+For every such test \(f\) and every colour \(i\), \(m_i\le1\).
+\end{lemma}
+\begin{proof}
+Put \(m=m_i\). As two members meet in at most one point, the \(m\) sets use at least \(mr-\binom m2\) points. Therefore
+\[
+                 d\ge t+m\ge m((k-1)r+1)-k\binom m2 .
+\]
+For \(2\le m\le r\) the right side is at least \(kr\). Indeed the quadratic is concave and its excess over \(kr\) at the two endpoints is \((k-2)(r-1)\) and \(r(k-2)(r-1)/2\). This contradicts \(d<kr\).
+
+Suppose \(m>r\). Just \(r\) of these sets use at least \(r(r+1)/2\) points. Another colour cannot have more than \(r\) sets of its own, since \(n<r^2\). If it has one, \eqref{eq:charge} gives \(t\ge(k-1)r\), again impossible since \(d\ge t+m\). Thus all other colours have none.
+
+Fix a transversal. Every other member through any of its \(r-1\) points of the other colours must be transversal. These members are all distinct, yielding
+\[
+                 t\ge1+(r-1)(k-1)\ge kr/2.
+\]
+Each other colour has \(t/k\ge r/2\) points. Together with the first colour this gives at least \(r^2\) states, the final contradiction.
+\end{proof}
+
+Some test has a monochromatic member. Otherwise any two image indicators would have equal outputs under all the tests, contradicting the common-kernel argument. For that test some colour has size below \(r\), so its \(m_i\) is zero. Subtracting the two counts in~\eqref{eq:charge} now gives
+\begin{equation}\label{eq:divisibility}
+                              k\mid r .
+\end{equation}
+In particular if \(r\) is prime then \(k=r\).
+
+\paragraph{The ranks when \(G_0\) is transitive.}
+First, the group is transitive on \(\mathcal E\) as well. Its \(d\) indicators have Gram matrix \((r-1)I+\mathbf1\mathbf1^\top-A\), where \(A\) records disjoint pairs and has row sum \(d-1-r(k-1)\le r-2\). The Gram matrix is positive definite by the row sum bound on the norm of the symmetric matrix \(A\). Hence the indicators are independent. The sum over each group orbit is constant by state transitivity, forcing one orbit. Every member therefore has a monochromatic test.
+
+Let \(w\) have rank above \(r\). At least two distinct nonsingleton images of members survive under \(w\), by the connected covering argument of Theorem~\ref{thm:tree}. Thus \(|Qw|\ge2r-1\). Each fibre of any test \(f\) has size at most \((t+r)/k<r+r/k<2r-1\), by Lemma~\ref{lem:onecolour}. Consequently \(wf\) has rank \(r\). Two distinct members cannot map to the same nonsingleton, since a test constant on that target would give two monochromatic members of one colour for \(wf\). A collapsed member has a neighbour. Testing the neighbour's image with a word constant on it gives the same contradiction, also if both have collapsed. Thus \(w\) permutes the members and hence the states. The existence of a monochromatic test gives a constant product, proving that the ranks are exactly \(1,r,n\).
+
+\subsection{The two equality geometries}
+
+\paragraph{The case \(k=r\).}
+Here \(d=n\) and \(r(r-1)<n<r^2\). Each test has a monochromatic member. Otherwise \eqref{eq:charge} would give \(r\mid n\). Thus \(t\ge r(r-1)\) and \(r\mid t\), forcing \(t=r(r-1)\). Each colour with \(m_i=1\) is an entire member, and at least one colour \(B\) has \(m_i=0\) and size \(r-1\). No two points of \(B\) occur together in a member. From one point of \(B\) there are \(r(r-1)\) distinct neighbours and at least \(r-2\) nonneighbours. Hence \(n=r^2-1\). Conversely at this order \(r\mid k\) by \(dr=nk\), so \eqref{eq:divisibility} gives \(k=r\).
+
+Assume \(G_0\) transitive. There are \(r-1\) long fibres and just one short fibre \(B\) for every test. Each point of \(B\) has exactly the other \(r-2\) points of \(B\) as nonneighbours. The translates of \(B\) thus partition \(Q\) into \(r+1\) short sets. Adjoin one new point \(o\) to all the short sets. Together with the members of \(\mathcal E\) these lines of size \(r\) cover every pair of the \(r^2\) points exactly once. This is an affine plane. Indeed an external point has \(r+1\) lines through it, \(r\) meeting a given line in different points and one disjoint. The fibres of each test are a parallel class with \(o\) deleted, and every class occurs by transitivity on the short sets.
+
+All permutations extend by fixing \(o\), and so permute the \(r+1\) directions. Some letter \(b\) has rank \(r\), since the ranks are \(1,r,n\). Choose a rank-\(r\) test constant on \(Qb\). Up to its first singular letter it follows a walk on directions. That letter already collapses the current line. Otherwise it is bijective there and every subsequent factor must preserve rank \(r\) on the full image of that letter, since the whole test has rank \(r\). A rank-\(r\) letter collapses exactly the surviving lines in its kernel direction. Shortening the walk to at most \(r\) permutation letters and including \(b\) and the collapsing letter proves the bound \(r+2\).
+
+\paragraph{The case \(k=2\) at \(n=r(r+1)/2\).}
+There are \(r+1\) members and every two meet once. States can thus be identified with the edges of the complete graph on \(r+1\) vertices, with members the stars. Here \(r\) is even by \eqref{eq:divisibility}. We exhibit all even \(r\ge4\).
+
+Use adjacent vertex transpositions in a path and the following extra letter \(b\). Give the star at \(z\) one colour. On the other \(r\) vertices use \(r-1\) perfect matchings as colours. Label these vertices by \(\infty\) and the residues modulo \(r-1\), matching \(\infty\) to \(c\) and \(c+i\) to \(c-i\) in colour \(c\), \(1\le i\le(r-2)/2\). Every edge occurs once by its unique midpoint. Send the colours bijectively to the edges of the star at \(u\). All stars except the one at \(z\) are transversal. The three ranks follow, with shortest reset length \(2+\operatorname{dist}(u,z)\) in the path, since \(b\) restores the entire star at \(u\) unless it resets.
+
+For irreducibility, an edge weighting annihilated by every permutation followed by \(b\) sums to zero on each star and every perfect matching on any \(r\) vertices. Comparing matchings on four prescribed vertices with the rest unchanged gives \(w_{ij}+w_{kl}=w_{ik}+w_{jl}\) for all distinct indices. Thus \(w_{ij}-w_{ik}\) is independent of \(i\) outside \(j,k\). Summing over these \(i\) gives zero by the star equations. All weights at each vertex agree and hence vanish. A nonzero invariant space must therefore meet the augmentation of the star at \(u\) nontrivially. The stabilizer induces the full symmetric group on this star. As in Example~\ref{ex:twoedges}, this gives all differences within it and then within every star. Connectivity gives \(V\).
+
+\subsection{A full cycle and the difference set}
+
+Identify a full-cycle word with translation by one. If a member of \(\mathcal E\) has a nonzero period, any two overlapping translates coincide since they then share at least two points. Such a member is a coset of its period subgroup. If all members were periodic they would be cosets of the unique subgroup of order \(r\), contrary to connectivity. Hence one member \(E\) has \(n\) distinct translates. Then \(d\ge n\) gives \(k\ge r\). Equations~\eqref{eq:divisibility} and the case \(k=r\) prove \(n\ge r^2-1\).
+
+At equality the members are precisely the translates of \(E\). The short sets form a translation-invariant partition and hence are cosets of the subgroup \(H\) of order \(r-1\). Pairs in different short sets lie on exactly one member and pairs in the same one on none. This is the claimed difference condition.
+
+The set \(E\) meets each coset of \(H\) at most once and misses exactly one coset, say \(C_0\). For \(D=t+H\) define the partition
+\[
+            \mathcal P_D=\{E+s:s\in D\}\ \cup\ \{C_0+t\}.
+\]
+The \(r-1\) translates in the braces are disjoint and avoid \(C_0+t\). The preceding fibre description gives exactly these partitions as the kernels of rank-\(r\) words. In detail, the short fibre determines the single coset of translation parameters compatible with it, and prepending rotations gives all choices.
+
+\subsection{Realization from a relative difference set}
+
+Conversely let \(E\) satisfy the stated difference condition, and define \(H,C_0,\mathcal P_D\) as above. Use the cycle \(a\) and one map \(b\) sending the \(r\) parts of \(\mathcal P_{t+H}\) bijectively to the \(r\) individual states of \(E\), with any assignment. Each translate \(E+s\) with \(s\in t+H\) is a fibre. For \(s\notin t+H\) it meets each long part in one point by the difference condition, and the short part in the remaining point. Thus the ranks are exactly \(1,r,n\). Until the first collapse, each occurrence of \(b\) returns the entire image to \(E\). The shortest reset has length \(2+s_0\) where \(s_0\) is the least nonnegative representative of \(t+H\). All values in the theorem occur.
+
+We verify irreducibility. Every nonconstant restriction \(a^s b|_E\) is a permutation of \(E\). These permutations act transitively on ordered pairs of distinct points in the following strong sense. Given distinct \(x,y\in E\) and two distinct prescribed fibres, exactly one shift \(s\) puts \(x+s,y+s\) respectively into these fibres. For long fibres \(E+i,E+j\) this asks for a difference \(y-x+i-j\), which is outside \(H\) and occurs exactly once. If one fibre is short, the required point in the long fibre must lie in a specified coset of \(H\) different from the missed coset, where the long fibre has exactly one point.
+
+The translates of \(\mathbf 1_E\) span the entire complex function space. Indeed, for any nontrivial character \(\chi\),
+\[
+ \left|\sum_{x\in E}\chi(x)\right|^2
+        = r+\sum_{d\notin H}\chi(d)=r-\sum_{d\in H}\chi(d)\ge1 .
+\]
+The last sum is zero or \(r-1\). The constant coefficient is also nonzero. The cyclic Fourier basis gives the assertion.
+
+Any nonzero invariant subspace in \(V\) therefore contains a nonzero vector on \(E\). Rotate a nonzero row until its sum on a long fibre is nonzero, then apply \(b\). The group generated by the above permutations is doubly transitive, so it acts irreducibly on \(\Aug(E)\). Indeed its commuting matrices on the full permutation space have just two independent entries, one on the diagonal and one off it. An invariant proper nonzero summand of \(\Aug(E)\) would give at least three independent projections by orthogonal decomposition. Hence the subspace contains \(\Aug(E)\). Since \(1\notin H\), a pair in \(E\) has difference one. Translating its difference vector spans \(V\).
+
+Finally, for a prime power \(r\) use the cyclic group \(\mathbb F_{r^2}^{\times}\) and subgroup \(\mathbb F_r^{\times}\). Take an affine line \(E\) over \(\mathbb F_r\) missing the origin. For a scalar outside the subgroup, \(E\) and its scalar multiple have different directions and meet once. Nonidentity scalars in the subgroup give disjoint parallel lines. This is the classical affine construction of Bose~\cite{bose}. It gives the required relative difference set and completes the proof of Theorem~\ref{thm:large}.
+
+\section{The radical detected by the least nonconstant rank}\label{sec:rank}
+
+A nonsimple algebra may be a product of full matrix algebras or have a nonzero Jacobson radical. Both alternatives occur even for binary quasi-simple automata. We give a test using the actual rank-\(r\) transformations. For the rest of this section allow \(r=2\) and \(r=n\).
+
+\subsection{A criterion without a rank-two assumption}
+
+Let the state action be simple or quasi-simple. In the simple case put \(\sigma=Q\times Q\). In either case a nonidentity congruence contains \(\sigma\) and \(I(\sigma)=\reset\). Put
+\[
+ I=\Span_{\C}\{f|_V:|Qf|=r\},\quad D=VI,\quad K=\{v\in V:vI=0\},
+ \quad Z=D\cap K .
+\]
+Both \(D\) and \(K\) are invariant, since \(I\) is an ideal. Let \(B\) be the image of \(\alg\) on \(D/Z\), and \(C\) its joint image on \(K\oplus(V/D)\). A zero factor is omitted. In the simple case \(D=V\) by the component congruence of the minimum images. Rodaro and Venturi study the core block modulo the radical in~\cite[Lemmas~4.1, 4.3 and Proposition~4.2]{rvnew}. Keeping the other two modules gives a criterion for the whole algebra.
+
+\begin{theorem}\label{thm:radical}
+The algebra \(B\) is semisimple. The map \(\alg\to B\times C\) is onto and its kernel \(N\) satisfies \(N^3=0\). In particular,
+\[
+ \alg/\rad\alg\simeq B\times(C/\rad C),\qquad
+ \rad\alg=0\quad\Longleftrightarrow\quad
+            V=D\oplus K\ \text{ and }\ \rad C=0.
+\]
+\end{theorem}
+
+\begin{proof}
+For nonconstant \(f,g\), some \(fug\) with \(u\in M\) is nonconstant. Otherwise agreement after every \(ug\) gives a congruence containing all pairs in \(Qf\). It contains \(\sigma\), so \(g\in I(\sigma)=\reset\), a contradiction. Applying this to \(f=g\) of rank \(r\) gives a retraction \(e\) of that rank as in Section~\ref{sec:obs}.
+
+We have \(I=\alg e\alg\). Indeed for a rank-\(r\) word \(f\) choose \(u,v\) with \(fue\) and \(evf\) nonconstant. The first maps onto \(Qe\), so \(uevf\) permutes \(Qf\). Thus \(f=f(uevf)^j\) for some \(j\ge1\). Conversely products through \(e\) are constant or have rank \(r\).
+
+The corner \(e\alg e\) acts faithfully on \(Ve\) as the span of the local permutation group. It is semisimple by Maschke's theorem. For \(J=\rad\alg\), the ideal \(eJe\) of this corner is nilpotent, hence zero. Thus \(IJI=0\), so \(DJ\subseteq Z\). This proves that \(B\) is a quotient of \(\alg/J\) and is semisimple. Since \(I^2=I\), the module \(D/Z\) is generated by its products with \(I\). Its faithful image algebra \(B\) is therefore the image of \(I\) alone. Indeed any missing simple factor would have zero action. As \(I\) acts by zero on the other two modules, the two coordinates \(B,C\) can be chosen independently.
+
+An element of \(N\) sends \(V\) into \(D\), sends \(D\) into \(Z\), and kills \(K\). This gives \(N^3=0\) and the semisimple quotient formula. If \(J=0\) then \(I\) has a central identity \(p\) in the product decomposition of \(\alg\), with \(D=Vp\), \(K=V(1-p)\), and \(C\) semisimple. Conversely if \(V=D\oplus K\) then \(N=0\). The formula now proves the criterion.
+\end{proof}
+
+\subsection{Explicit dimensions in rank two}
+
+Assume a rank-two word exists. Each such word has two fibres \(A,Q\setminus A\), with respective outputs \(u,v\). Its action is
+\[
+              w\longmapsto \lambda_A(w)(e_u-e_v),\qquad
+              \lambda_A(w)=\sum_{x\in A}w_x .
+\]
+Let \(F\le V^*\) be the span of all these functionals, \(D\le V\) the span of all these output differences, \(K=\bigcap_{\phi\in F}\ker\phi\), and \(Z=D\cap K\). Swapping the two sides changes both signs. Let \(I\) be the span of the rank-two operators. Composing such an operator with any word gives another or zero. Thus \(I\) is an ideal, and \(D\) and \(K\) are invariant.
+
+\begin{theorem}\label{thm:globalrank}
+For a simple or quasi-simple automaton with a rank-two word, \(D=V\) in the simple case and \(D=U_\sigma\) in the quasi-simple case. Moreover
+\[
+ I=\Hom(V/K,D)\subseteq\End(V).
+\]
+Let \(C\) denote the image of \(\alg\) on \(K\oplus(V/D)\), with the two actions taken together. With \(s=\dim(D/Z)\) one has
+\[
+ \begin{split}
+ \alg/\rad\alg&\simeq \Mat_s(\C)\times(C/\rad C),\\
+ \dim\rad\alg&=(\dim D)(\dim F)-s^2+\dim\rad C.
+ \end{split}
+\]
+The ideal \(N=I\cap\rad\alg\) consists of all \(T\in I\) with \(T(D)\subseteq Z\), and \(N^3=0\).
+\end{theorem}
+\begin{proof}
+In the quasi-simple case a rank-two image must lie in a single \(\sigma\)-class. Otherwise each class would map into one point, so \(I(\sigma)=\reset\) would force the word to reset. Each rank-two word separates some \(\sigma\)-equivalent input pair. In the simple case use the universal relation in place of \(\sigma\).
+
+Start with any rank-two image \(\{u,v\}\). Draw all edges \(\{um,vm\}\) with distinct endpoints for \(m\in M\). The component relation is a nonidentity congruence contained in \(\sigma\), hence equals \(\sigma\). Differences along paths give \(D=U_\sigma\). Given another rank-two word whose cut is \(A,Q\setminus A\), some edge crosses that cut. Thus a word between the two rank-two words makes their product nonconstant. This produces the input cut of the first and the output pair of the second, up to orientation. All tensors between the two spans follow, proving the assertion about \(I\).
+
+The kernel of the action on \(K\oplus(V/D)\) is precisely \(I\). On \(D/Z\) the ideal \(I\) induces all endomorphisms, since any such map lifts to a map from \(D/Z\) to \(D\), and extends from \(D/Z\subseteq V/K\). Thus the joint map
+\[
+           \alg\longrightarrow \End(D/Z)\times C
+\]
+is surjective. One may first choose a lift in \(\alg\) of the second coordinate, then correct the first using \(I\). Its kernel \(N\) maps \(V\) into \(D\), then \(D\) into \(Z\), and kills \(Z\). It is nilpotent and has dimension \((\dim D)(\dim F)-s^2\). The radical modulo a nilpotent ideal is the radical of the quotient. Taking radicals in the displayed product proves the formulas, including \(N=I\cap\rad\alg\).
+\end{proof}
+
+For quasi-simple automata in this theorem the natural algebra is semisimple precisely when \(V=D\oplus K\) and \(C\) is semisimple. Indeed \(0<s\le\min(\dim D,\dim F)\), since some cut separates a pair within a class. Equality \((\dim D)(\dim F)=s^2\) requires both dimensions to equal \(s\), which is equivalent to the direct sum. This criterion concerns the Jacobson radical of the algebra itself.
+
+The following single-letter form also applies without a simplicity assumption on the state action.
+
+Let the permutation letters generate a finite group \(G\), and let \(b\) be the only other letter. Suppose \(b\) sends a nonempty proper set \(A\) to \(u\) and its complement to \(v\ne u\). Define
+\[
+ d=e_u-e_v,\qquad \lambda(w)=\sum_{x\in A}w_x,\qquad
+ D=\Span_{\C}\{d g:g\in G\},\quad
+ F=\Span_{\C}\{w\mapsto\lambda(wg):g\in G\}.
+\]
+Write \(K=\bigcap_{\phi\in F}\ker\phi\). For \(w\in V\) the zero-sum condition gives \(wb=\lambda(w)d\).
+
+\begin{theorem}\label{thm:tensor}
+The linear span \(I\) of the words containing \(b\) consists of all maps \(V\to D\) vanishing on \(K\). A subspace \(W\le V\) is invariant under the automaton exactly when it is \(G\)-invariant and either \(W\subseteq K\) or \(D\subseteq W\).
+Set \(Z=D\cap K\) and \(s=\dim D-\dim Z\). Then
+\[
+ J=\rad\alg=\{T\in I:T(D)\subseteq Z\},\qquad
+ \dim J=(\dim D)(\dim F)-s^2,\qquad J^3=0.
+\]
+\end{theorem}
+\begin{proof}
+The words \(g b h\) act as \(w\mapsto\lambda(wg)\,dh\). The two group elements can be chosen independently and written as positive words in the permutation letters, allowing the empty word. Hence their span comprises all of \(\Hom(V/K,D)\), viewed as maps on \(V\). This space is stable under multiplication on either side by the letters because the group preserves \(D\) and \(K\), and \(b\) takes its values in \(D\) and kills \(K\). This proves the description of \(I\). If \(W\) contains some \(w\notin K\), the images of \(w\) under \(I\) fill \(D\). The converse follows from the same description.
+
+The proof of Theorem~\ref{thm:globalrank} now applies from the computation of the joint map onwards. On \(K\oplus(V/D)\) the letter \(b\) acts as zero, so \(C\) is an image of the semisimple group algebra \(\C[G]\). Thus \(\rad C=0\). This argument also covers \(s=0\), with the endomorphism algebra of the zero space interpreted as zero.
+\end{proof}
+In bases of \(D\) and \(F\), the product on \(I\) inserts the pairing matrix \((\phi_i(d_j))\) between two coefficient matrices. The radical of this abstract matrix algebra is classical~\cite{brown}. The use of fibre indicators and image differences in rank two also appears in~\cite[\S4]{ss} and~\cite[Example~6.5]{rvnew}. The point of Theorem~\ref{thm:tensor} is that the cut and the ordered output pair of an actual transition determine both spaces, and that adjoining the permutation letters adds no further radical.
+
+\section{All invariant dimensions at fixed circular order}\label{sec:circ}
+
+A single cyclic letter has simple spectrum. The difficulty is to control which groups of its eigenlines can stay together under all the other letters. At prime order the rational and complex answers can differ~\cite[Example~4.4]{venturi}. At composite order we will prove that every maximal proper invariant space of a simple circular automaton is defined over the rationals.
+
+Write \(p^a\parallel n\) when \(p^a\) is the full power of the prime \(p\) in \(n\), with \(a\ge1\). Put \(L(n)=\sum_{p^a\parallel n}\varphi(p^a)\), where \(\varphi\) is Euler's totient.
+
+\begin{theorem}\label{thm:fixed}
+At a fixed order \(n\ge2\) the possible dimensions of nonzero proper complex invariant subspaces of \(V\) among simple circular automata are exactly
+\[
+       \begin{cases}
+            1,\ldots,n-2 &\text{if \(n\) is prime},\\[2pt]
+            1,\ldots,n-1-L(n)&\text{if \(n\) is composite}.
+       \end{cases}
+\]
+An upper endpoint zero means the list is empty. One synchronizing automaton realizes the entire list simultaneously. For composite \(n\) it can be chosen with no constant letter and reset threshold two.
+\end{theorem}
+
+The maxima at orders six, twelve and fifteen are two, seven and eight. The upper bounds allow arbitrary additional letters and do not assume synchronization or a word of rank two. Example~\ref{ex:eight} illustrates why a rank hypothesis cannot simply be added to the definition of irreducibility.
+
+\subsection{Minimal spaces of functions}
+
+Take a maximal proper invariant subspace \(W\) of \(V\) and let \(F\) be its annihilator in the full space of complex functions on the states. Then \(F\) is minimal among pullback-invariant spaces strictly containing the constants. Here pullback by \(f\) sends \(h\) to \(h\circ f\). Any such space separates points, since agreement on all its functions is a congruence which is not universal.
+
+Write \(\zeta=\exp(2\pi i/n)\), \(\chi_t(x)=\zeta^{tx}\), and \(Ch(x)=h(x+1)\). Distinct eigenvalues of \(C\) give
+\[
+        F=\Span\{\chi_t:t\in S\},\qquad S=\{0\}\cup T,\qquad
+        \mathop{\rm lcm}_{t\in T}\mathrm{ord}(\chi_t)=n .
+\]
+The last assertion follows from point separation. For each unit \(u\) modulo \(n\), the set \(uT\) also gives a minimal space. Indeed the pullback matrices in the state basis are rational and the Fourier coefficients lie in \(\mathbb Q(\zeta)\). Applying \(\zeta\mapsto\zeta^u\) preserves all zero entries in the required positions and also preserves minimality. Hence \(uT=T\) or \(uT\cap T=\varnothing\), by intersecting the spaces.
+
+\begin{lemma}\label{lem:reduction}
+Write \(n=p^a m\) with \(p\nmid m\) and \(a\ge1\). There is a pullback-invariant space over \(\overline{\mathbb F}_p\) of dimension \(|S|\) containing the functions \(x\mapsto\eta^{tx}\), \(t\in S\), for a primitive \(m\)-th root \(\eta\). If each residue modulo \(m\) occurs at most \(b p^{a-1}\) times in \(S\), with \(1\le b\le p\), every function in this space restricts on
+\[
+                       x+k\,n/p,\qquad k\in\mathbb F_p ,
+\]
+to a polynomial in \(k\) of degree less than \(b\).
+\end{lemma}
+\begin{proof}
+A direct reduction of the characters can lose dimension. Use instead the monic recurrence
+\[
+                    g(C)h=0,\qquad g(X)=\prod_{t\in S}(X-\zeta^t).
+\]
+If \(s=|S|\), taking the first \(s\) values \(h(0),\ldots,h(s-1)\) is an isomorphism from \(F\) to \(\C^s\) by the Vandermonde determinant. Choose the basis with the \(s\) coordinate vectors as initial values. The recurrence puts every later value in \(\Z[\zeta]\). The coefficients of every pullback in this basis are again its first \(s\) values, so all pullback matrices have entries in this ring.
+
+Reduce by the homomorphism \(\Z[\zeta]\to\overline{\mathbb F}_p\) taking \(\zeta\) to \(\eta\). It exists since the cyclotomic identity
+\(\Phi_{p^a m}(X)=\Phi_m(X^{p^a})/\Phi_m(X^{p^{a-1}})\)
+gives \(\Phi_{p^a m}=\Phi_m^{p^a-p^{a-1}}\) in characteristic \(p\). The reduced basis remains independent by its initial values and its span is invariant. It contains the reduced characters by the same initial-value calculation.
+
+The multiplicity hypothesis gives
+\[
+            \overline g(X)\mid(X^m-1)^{b p^{a-1}}
+                                  =(X^{n/p}-1)^b.
+\]
+Thus the \(b\)-th forward difference on each displayed \(p\)-tuple vanishes. The functions \(k\mapsto\binom{k}{j}\), \(0\le j<b\), satisfy this equation and have independent initial values at \(k=0,\ldots,b-1\). Their denominators are invertible. Since these initial values determine every remaining value, the conclusion follows.
+\end{proof}
+
+\begin{theorem}\label{thm:rational}
+For composite \(n\) in a simple circular action, \(T\) is invariant under every unit modulo \(n\). Consequently every maximal proper invariant subspace of \(V\) is defined over \(\mathbb Q\).
+\end{theorem}
+\begin{proof}
+\emph{At least two prime divisors.}
+Fix \(p^a\parallel n\) and write \(m=n/p^a>1\). Let \(G_p\) be the units equal to one modulo \(m\). If some \(u\in G_p\) moves \(T\), then \(T,uT\) are disjoint and have equal counts in each residue modulo \(m\). Each residue has \(p^a\) available positions, with one reserved for zero in residue zero. Hence in \(S=\{0\}\cup T\) each count is at most \(\lfloor(p^a+1)/2\rfloor\). The same bound holds in \(-S\).
+
+Apply Lemma~\ref{lem:reduction} to \(S\) and \(-S\) with the same \(\eta\) and \(b=\lfloor(p+1)/2\rfloor\). Indeed \(b p^{a-1}\ge\lfloor(p^a+1)/2\rfloor\), including \(p=2\). Some \(t\in T\) is not divisible by \(m\), by the least common multiple condition. The reduced character \(\psi(x)=\eta^{tx}\) is then nonconstant. It belongs to the first reduced space and \(\psi^{-1}\) to the second.
+
+For \emph{every} word \(f\), on each \(p\)-tuple of the lemma the functions \(\psi\circ f\) and \(\psi^{-1}\circ f\) are polynomials \(P,Q\) of degrees less than \(b\). Their pointwise product is one. Since
+\[
+                         2(b-1)<p ,
+\]
+the polynomial \(PQ-1\) vanishes identically. Both polynomials are constant. Agreement under all pullbacks of \(\psi\) is therefore a congruence relating \(x\) and \(x+n/p\). It is proper since the empty word is allowed and \(\psi\) is nonconstant. This contradiction proves that each \(G_p\) stabilizes \(T\). The Chinese remainder theorem gives all units.
+
+\emph{One prime divisor.}
+Let \(n=p^a\), \(a\ge2\). The units equal to one modulo \(p\) form a \(p\)-group. If they move \(T\) there are at least \(p\) disjoint translates inside the \(n-1\) nonzero frequencies. Then \(|S|\le p^{a-1}\). Lemma~\ref{lem:reduction} with \(m=b=1\) gives an invariant space of dimension \(|S|\ge2\) constant on every \(p\)-tuple. Agreement on it is a proper nontrivial congruence. Thus this \(p\)-group stabilizes \(T\).
+
+By separation \(T\) contains a unit \(t\). Its unit elements constitute a single orbit under the stabilizer of \(T\), since any unit taking \(t\) into \(T\) stabilizes \(T\). If the stabilizer is proper, some nonzero residue \(j\) modulo \(p\) is absent from \(S\). For every transformation \(f\in M\), expand \(\chi_t\circ f\) in \(F\). The missing residue gives
+\[
+          \sum_{k=0}^{p-1}\zeta^{\,t f(x+k n/p)-j k n/p}=0 .
+\]
+Here \(f(x)\) denotes the state \(xf\). A vanishing sum of \(p\) powers of \(\zeta\) must use one entire residue class of exponents modulo \(n/p\). Indeed, reduce the exponents to \([0,n-1]\). Their count polynomial is divisible by \(\Phi_n(X)=\sum_{k=0}^{p-1}X^{k n/p}\), with a quotient of degree less than \(n/p\). The counts are therefore equal within every class, and their total is \(p\). As \(t\) is a unit, the images of each \(p\)-tuple are congruent modulo \(n/p\). This is again impossible.
+
+Finally a union of full orders gives a sum of kernels of cyclotomic polynomials in \(C\), defined over \(\mathbb Q\). This applies to \(F\), and hence to its annihilator \(W\).
+\end{proof}
+
+\begin{corollary}\label{cor:fields}
+For any circular automaton of composite order, the augmentation is irreducible over \(\mathbb Q\) if and only if it is irreducible over \(\C\).
+\end{corollary}
+\begin{proof}
+A rational invariant space extends to a complex one. Conversely rational irreducibility forces simplicity of the state action by the within-class differences. A nonzero proper complex invariant space would be contained in a maximal proper one, which by Theorem~\ref{thm:rational} would supply a nonzero proper rational invariant space.
+\end{proof}
+
+\subsection{Counting character orders}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+For prime \(n\) the bound is dimensional. The cycle and a constant are simple since invariant partitions of a cycle are coset partitions. Every sum of nonconstant eigenlines is invariant.
+
+For composite \(n\) use a maximal \(W\) as above. Write \(\mathcal D\) for the orders represented in \(T\). By Theorem~\ref{thm:rational},
+\begin{equation}\label{eq:orders}
+        n-1-\dim W=|T|=\sum_{d\in\mathcal D}\varphi(d),\qquad
+        \mathop{\rm lcm}_{d\in\mathcal D}d=n .
+\end{equation}
+Assign each full prime power \(q=p^a\parallel n\) other than \(2\) to one order \(d\) divisible by it. Each weight \(\varphi(q)\) is at least two. For each nonempty group assigned to \(d\),
+\[
+      \sum_{q\ {\rm assigned\ to}\ d}\varphi(q)
+      \ \le\ \prod_{q\ {\rm assigned\ to}\ d}\varphi(q)
+      \ \le\ \varphi(d).
+\]
+This gives \(|T|\ge L(n)\) except possibly when \(n=2m\), \(m>1\) odd, and \(|T|=L(n)-1\). In that case every order receives a power. No two distinct odd prime powers can be assigned to the same order. Equality of sum and product for two or more integers at least two would require exactly two twos, and only \(3\) among odd prime powers has totient two. The extra factor in \(d/q\) must have totient one. Thus each full odd prime power \(q\) has exactly one of \(q,2q\) in \(\mathcal D\), with no other orders present.
+
+Use parity \(\epsilon\) and Chinese remainder coordinates \(x_q\) for the odd prime powers. Put them into two groups \(U,B\) according as the chosen order is \(q,2q\). For \(t\in T\) and \(f\in M\) the function \(\chi_t\circ f\) has the form
+\[
+            A((x_q)_{q\in U})+(-1)^\epsilon D((x_q)_{q\in B}),
+\]
+where \(D\) has mean zero. Both signs give modulus one. Adding and subtracting the two squared moduli yields
+\[
+              |A|^2+|D|^2=1,\qquad \Re(A\overline D)=0 .
+\]
+The inputs of \(A,D\) vary independently, so both moduli are constant. If both were positive, fixing one value of \(A\) would limit \(D\) to two antipodal values. These cannot average to zero on an odd number of inputs. Thus \((\chi_t\circ f)^2\) is independent of parity. The characters \(\chi_{2t}\), \(t\in T\), have orders with least common multiple \(m\). It follows that every \(f\) preserves equality modulo \(m\), contradicting simplicity. This proves the upper bound.
+
+\emph{Attainment.}
+For each full power \(q=p^a\parallel n\) take the preimage \(A_q\) of a cyclic interval of length \(q/p\) modulo \(q\). Add to the cycle a letter sending \(A_q\) to \(0\) and its complement to \(1\). For \(q>2\) translate the interval so that \(0,1\) are on the same side, possible even for length one. This letter resets when squared, and at least one such \(q\) exists.
+
+Each interval has least period \(q\). Any distinct pair can be shifted across one of the cuts, since otherwise the pair difference would be a period for all of them. A congruence identifying that pair must identify \(0,1\), and translations give the universal relation. The action is simple. A geometric sum shows that the nonconstant Fourier support of \(1_{A_q}\) consists precisely of the primitive order-\(q\) characters. On the \(q\)-cycle the sum at frequency \(j\ne0\) vanishes exactly when \(p\mid j\).
+
+The common kernel in \(V\) of all translated cut sums therefore has dimension \(n-1-L(n)\). It is a sum of distinct cycle eigenlines. Each added letter kills this kernel, so every choice of some of these lines gives an invariant subspace.
+\end{proof}
+
+The count in~\eqref{eq:orders} is related to ranks of circulants~\cite{ingleton} and the recurrence characterization of Kreczman et al.~\cite[Theorem~2]{magic}. For a rational matrix of prescribed finite order, a dimension saving at orders twice an odd integer is possible~\cite{hiller}. The modulus-one argument above explains why that saving disappears for a minimal space of functions stable under all the transitions of a simple action.
+
+\subsection{A unique proper subspace and the first orders without a line}
+
+Venturi~\cite[Example~4.7 and Open Problem~5.3]{venturi} exhibited simple circular reducible automata with invariant lines and asked whether reducibility could occur without a line. This matters because his rank restriction for nonpermutation words uses such a line~\cite[Theorem~4.6]{venturi}. The earlier version~\cite{su} gave a six-state plane. We determine the first order and prescribe the unique proper nonzero subspace in a family.
+
+\begin{theorem}\label{thm:prescribe}
+Let \(2\le g<n\) divide \(n\). There is a simple circular automaton on \(n\) states, with three letters and reset threshold two, whose only proper nonzero invariant space has dimension \(g-1\). In particular every positive dimension \(d\) occurs as the unique such dimension, with a unique subspace realizing it, at \(n=2(d+1)\).
+\end{theorem}
+\begin{proof}
+On \(\Z/n\Z\) take \(a:x\mapsto x+1\). In each consecutive block of \(g\) states, let \(t\) interchange the first two states and fix the rest. The letter \(b\) sends \(A=\{0,\ldots,g-1\}\) to 0 and its complement to 1. Both outputs lie in \(A\), so \(b^2\) is a reset word and no letter is constant.
+
+If a congruence identifies \(x\) and \(x+j\) with \(j\ne0\), it identifies every translate of this pair. The interval \(A\) has no nonzero period because its unique point with predecessor outside \(A\) is 0. Thus some translated pair straddles \(A\). Applying \(b\) identifies 0 and 1, and translations identify all states.
+
+The translates of \(e_0-e_1\) span \(V\). By Theorem~\ref{thm:tensor}, every proper invariant space is killed by all translated window sums. If \(w\) has sum zero on every interval of length \(g\), subtracting consecutive sums gives \(w_{i+g}=w_i\). Conversely a periodic vector in \(V\) has zero sum in each such window. Thus every proper invariant space lies in
+\[
+ W=\{w\in V:w_{i+g}=w_i\mbox{ for all }i,\ \textstyle\sum_{i=0}^{g-1}w_i=0\}.
+\]
+In fact \(b\) kills it, \(a\) cycles its \(g\) coordinates, and \(t\) transposes two of them. These permutations generate the symmetric group on the \(g\) coordinates. Any nonzero vector in the zero-sum representation has two unequal entries. Subtracting its transposed vector yields a nonzero multiple of a coordinate difference. Permuting this difference spans \(W\). Thus \(W\) is irreducible and has dimension \(g-1\).
+\end{proof}
+
+\paragraph{The original six-state automaton.}
+The explicit witness in the earlier version~\cite{su} has \(a:x\mapsto x+1\), \(t:x\mapsto -x\), and \(b\) sends \(\{5,0,1\}\) to 0 and \(\{2,3,4\}\) to 1. Its translated windows are again all intervals of length three. On the three periodic coordinates the cycle and the reflection generate the symmetric group. The same proof identifies the \emph{unique} proper nonzero invariant space as \(\{(x,y,z,x,y,z):x+y+z=0\}\).
+
+\subsection{Prime degree and sharp orders}
+\begin{theorem}[Prime degree]\label{thm:prime}
+Identify a prime cycle with \(x\mapsto x+1\) on \(\Fp\). For each letter \(f\) take the nonzero slopes of its graph, and let \(H\le\Fp^\times\) be the subgroup generated by their union, given by
+\[
+ H=\left\langle (f(x)-f(y))/(x-y): x\ne y,\ f(x)\ne f(y),\ f\mbox{ a letter}\right\rangle.
+\]
+The complex invariant spaces are precisely the spans of Fourier modes indexed by unions of \(H\)-cosets in \(\Fp^\times\). Their dimensions are \(0,|H|,2|H|,\ldots,p-1\). In particular any non-affine letter, including any letter of rank strictly between \(1\) and \(p\), makes the action irreducible.
+\end{theorem}
+\begin{proof}
+Let \(\zeta\) be a primitive \(p\)th root of unity and \(v_k=\sum_x\zeta^{kx}e_x\). For \(k\ne0\) these vectors form an eigenbasis of \(V\) for the cycle, with pairwise distinct eigenvalues. Its spectral projections are polynomials in the cycle, so an invariant space is the span of some of these modes. The coefficient along \(v_l\) in \(v_k f\) is
+\[
+ p^{-1}\sum_{x\in\Fp}\zeta^{kx-lf(x)}.
+\]
+For \(k,l\ne0\) this sum is zero exactly when the \(p\) exponents run through all residues. Indeed, a polynomial of degree at most \(p-1\) whose coefficients count the exponents can vanish at \(\zeta\) only if it is a multiple of \(1+X+\cdots+X^{p-1}\). Its coefficients sum to \(p\). A collision of exponents occurs exactly when \(k/l\) is a nonzero secant slope. A set of modes must therefore be closed under division by every such slope. In the finite group this is equivalent to being a union of \(H\)-cosets, proving both directions.
+
+If \(f\) is non-affine, its \(p\) graph points are noncollinear. The direction theorem of R\'edei and Megyesi~\cite[Theorem~1.1]{somlai} gives at least \((p+3)/2\) slopes for odd \(p\). No secant is vertical. Removing the possible horizontal direction leaves at least \((p+1)/2\) nonzero slopes, more than the size of a proper subgroup. For \(p=2\) the representation is one-dimensional. An affine map over \(\Fp\) is either constant or bijective.
+\end{proof}
+In particular the prime-degree formula is determined by the transitions themselves. Every subgroup \(H\) occurs, by taking the translation, multiplication by a generator of \(H\), and a constant. The same proof applies if the permutation letters generate a transitive group of prime degree, since this group contains a \(p\)-cycle by Cauchy's theorem. Shahzamanian and Steinberg~\cite[Theorem~3.4 and \S4]{ss} characterize simplicity of augmentation modules and study rank-two transformations using kernels and output edges. Here the slopes determine each individual invariant space.
+
+\begin{theorem}[Sharp orders]\label{thm:orders}
+A simple circular synchronizing automaton with reducible augmentation and no invariant line exists precisely in the orders \(n\ge5\). If at least one letter must have rank in \(\{2,\ldots,n-1\}\), the orders are precisely the composite integers \(n\ge6\). The lower bound of five in the first statement holds even without circularity.
+\end{theorem}
+\begin{proof}
+We first give the lower bound for arbitrary simple actions. Suppose a proper invariant subspace \(W<V\) has codimension one. Fix \(o\in Q\) and identify \(V/W\) with \(\C\). The labels
+\[
+                   h(x)=(e_x-e_o)+W
+\]
+separate the states. Indeed equality of labels is a congruence by invariance of \(W\), and the differences span \(V\). Each letter \(f\) acts on these labels by \(h(xf)=\alpha_f h(x)+\beta_f\). Every nonconstant letter has \(\alpha_f\ne0\), so permutes the finite set of labels and fixes their centroid \(c\). Consequently \(\sum_x(h(x)-c)e_x\) is a nonzero vector in \(V\) transformed by the scalar \(\alpha_f^{-1}\) under each such letter. Constants kill this vector. Thus a proper invariant hyperplane forces an invariant line. With reducibility and no line, a nonzero proper invariant space must have both dimension and codimension at least two, giving \(n\ge5\).
+
+For any prime \(p\ge5\) the translation, the reflection \(x\mapsto -x\) and a constant have slope subgroup \(\{1,-1\}\). Theorem~\ref{thm:prime} gives a plane and no line. A prime cycle has no proper nontrivial congruence, since a translation-invariant congruence consists of cosets of its zero class. This yields five states and all larger prime degrees. Without the reflection, the cycle-plus-constant example has \(p-1\) invariant eigenlines~\cite[Lemma~2.6]{rvnew}. The reflection pairs them. At a composite \(n\ge6\) there is a proper divisor \(g\ge3\). Theorem~\ref{thm:prescribe} gives the desired rank-two letter. Finally Theorem~\ref{thm:prime} rules out all prime degrees under the intermediate-rank requirement.
+\end{proof}
+For synchronizing automata whose letters are all nonconstant, at least one letter has intermediate rank. Conversely, the composite-degree witnesses in Theorem~\ref{thm:prescribe} use no constant letter. Thus the same second list gives the exact orders under this alternative convention.
+
+\subsection{Removing the cycle assumption at the minimum order}
+
+There is a difference between requiring a full cycle and requiring strong connectivity. With an intermediate-rank letter, the first admissible order drops from six to five. We can describe the two planes on every five-state example.
+
+\begin{theorem}\label{thm:five}
+A simple, strongly connected synchronizing automaton with reducible complex augmentation, no invariant line and no constant letter exists precisely for \(n\ge5\). One can require reset threshold two. Moreover, every simple five-state automaton with reducible augmentation and no invariant line has exactly two proper nonzero invariant subspaces, both planes. If it has an intermediate-rank letter, its minimum nonconstant images are two triples meeting in one state, and the permutations induced by returns to either triple form the cyclic group of order three.
+\end{theorem}
+
+\begin{proof}
+For the upper construction in odd order we give a larger family. Fix a prime \(p\ge3\) and \(d\ge2\). Form \(d\) copies \(E_i\) of \(\Z/p\Z\), indexed modulo \(d\), identifying only their zero points to a single state \(o\). There are \(1+d(p-1)\) states. The first letter \(a\) advances the index by one, keeping the label and fixing \(o\). The second letter \(b\) maps \(E_0\) to \(E_1\) by adding one to the label, and every other copy constantly to label one of \(E_1\). These prescriptions agree at \(o\), and \(b^2\) resets.
+
+The word \(a^{d-1}b\) cycles the labels of \(E_1\), so together with \(a\) it gives strong connectivity. For any pair of distinct states, rotate one noncentral endpoint to \(E_0\). The two \(b\)-outputs are distinct points of \(E_1\). Any congruence identifying the pair then identifies the entire set \(E_1\) by primality, and hence all copies.
+
+Now \(V=\bigoplus_i V_{E_i}\). Rotating any chosen copy to \(E_0\), applying \(b\) and rotating \(E_1\) back gives a word that kills every other summand and cycles the labels in this one. Its \(p\)-th power is the projection onto the summand. Thus an invariant subspace is the direct sum of identical choices of cyclic eigenlines on the copies. Conversely every such sum is invariant. The dimensions are \(0,d,2d,\ldots,(p-1)d\). For \(p=3\) this gives all odd orders at least five. With \(E_1=\{0,1,2\}\), \(E_0=\{0,3,4\}\), the first example has the table
+\[
+\begin{array}{c|rrrrr}
+ x&0&1&2&3&4\\\hline
+ xa&0&3&4&1&2\\
+ xb&1&1&1&2&0
+\end{array}
+\]
+The even orders follow from Theorem~\ref{thm:prescribe}, and the lower bound from Theorem~\ref{thm:orders}.
+
+For classification, suppose first that an intermediate-rank letter exists. Use the spaces from Theorem~\ref{thm:radical}. Here \(D=V\). No nonzero state difference belongs to \(K\), since membership of a difference in \(K\) defines a congruence and \(K\ne V\). If \(r=2\), the cuts of all rank-two words separate the five states. A basis chosen among their functionals on \(V\) still separates them. Each state has a binary membership pattern on these cuts, so at least three are needed. This leaves \(\dim K\le1\). If \(r\ge3\), then \(K\subseteq\ker(f|_V)\) for any rank-\(r\) word \(f\), and this kernel has dimension \(5-r\le2\). Equality with the kernel is impossible since the latter contains a state difference. In either case absence of an invariant line gives \(K=0\).
+
+Theorem~\ref{thm:radical} makes the algebra semisimple, so reducibility gives a commuting projection. Theorem~\ref{thm:commuting} now forces \(4=d(r-1)\), with \(d\ge2,\ r\ge3\). Thus there are exactly two triples. The group on one triple is transitive, hence cyclic of order three or symmetric. To see that it determines the invariant subspaces, observe that \(I=\alg\) since the algebra is semisimple and \(VI=V\). Any invariant space \(W=WI\) is the sum of its intersections with the two triple spaces. These intersections correspond under bijections realized by words in both directions. Such bijections exist by the nonconstant product argument of Theorem~\ref{thm:radical}, and inverse restrictions can be obtained by taking powers of a return permutation. The symmetric group would give irreducibility. For the cyclic group, either local eigenline extends to the direct sum of its copies. This is well defined since any two choices of a bijection differ by a return permutation. All words preserve this sum since on a triple they are constant or such a bijection. These are exactly the two planes.
+
+Finally if every nonconstant word is invertible, simplicity forces the permutation group to be transitive. Otherwise its orbit partition is a proper nontrivial congruence or the group is trivial, in which case every partition is stable. The prime-degree theorem then applies. Of the possible subgroup orders \(1,2,4\) only order two permits reducibility without a line, and again there are exactly two planes.
+\end{proof}
+
+\section{Realizing and extending augmentation algebras}\label{sec:extension}
+
+Write \(\nu(A)=\min\{j\ge1:(\rad A)^j=0\}\) for the radical nilpotence index, with value one for a semisimple algebra. The preceding rank-two computation allows both sorts of state action to encode an arbitrary smaller example.
+
+Eriksson~\cite[Theorem~5.1]{eriksson} studies which partitions occur as monoliths. Here the input is a prescribed linear action on the smaller state space. We realize its algebra as an entire diagonal block and control the other blocks.
+
+\subsection{Two extensions that increase the index by one}
+
+\begin{theorem}\label{thm:extension}
+Let \(B\) be the augmentation algebra of any automaton on \(m\ge2\) states. For every \(h\ge2\), put \(n=mh\) and \(d=n-m\). There are strongly connected synchronizing automata \(\mathcal S,\mathcal T\) on \(n\) states, both with reset threshold two. The automaton \(\mathcal S\) is simple. The automaton \(\mathcal T\) is quasi-simple with \(m\) monolith classes of size \(h\). In suitable row bases their natural algebras have the forms
+\[
+ \alg(\mathcal S)=
+ \begin{pmatrix}B&0\\ *&\Mat_d(\C)\end{pmatrix},
+ \qquad
+ \alg(\mathcal T)=
+ \begin{pmatrix}\Mat_d(\C)&0\\ *& B\end{pmatrix}.
+\]
+Each diagonal block ranges independently over the indicated algebra and the star denotes an arbitrary rectangular matrix. Both indices are \(\nu(B)+1\). When the original automaton is circular both constructions can be made circular, each using only one more letter than the original.
+\end{theorem}
+\begin{proof}
+Replace each original state \(i\) by a block \(P_i\) of \(h\) points. Lift each original letter \(f\) by bijections \(P_i\to P_{if}\), chosen separately for each source block. No product of lifted letters is constant on any source block. Let \(D\) be the space of within-block differences, of dimension \(d\), and let \(W\) consist of the vectors in \(V\) whose entries are constant on each block. Then \(V=D\oplus W\). On both \(V/D\) and \(W\) the lifted letters act as the original augmentation representation, using sums on blocks.
+
+\emph{Simple action.}
+For every transversal \(A\) choosing one point in each block, add all maps sending \(A\) and its complement to any two distinct outputs. Transversals separate arbitrary pairs. Thus identifying any two states forces all identifications. These letters give strong connectivity and one resets when squared, by taking its two outputs in \(A\). Every such letter kills \(W\). Conversely, if all transversal sums of a vector vanish, exchanging one choice at a time proves that its entries agree within each block. Thus the added letters span all maps from \(V/W\) to \(V\), since their output differences span \(V\) independently of the cut. The restriction to \(W\) is \(B\), giving the first algebra in the basis \(W\oplus D\).
+
+\emph{Quasi-simple action.}
+Add all maps with one exceptional input and two distinct outputs in a common block, allowing any such block. The block partition is a congruence. An identification of any two states forces every within-block pair by placing the exceptional input at just one of the two states. The added letters give strong connectivity and a square that resets by placing the exceptional input outside the output pair. Before the first added letter each source block maps bijectively onto a block. If its exceptional input is reached, it is reached together with another point of its block, from the same source block. The two images can only merge later if the entire word becomes constant. If the exceptional input is missed, the word is already constant. Hence a word constant on every block must reset. The new letters span \(\Hom(V,D)\), as all coordinate tests and all within-block output differences occur independently. The quotient action is \(B\), proving the second formula.
+
+\emph{Circular versions.}
+Number the states modulo \(n\) with \(P_i\) the residue classes modulo \(m\). Lift the original cycle to \(x\mapsto x+1\). For \(\mathcal S\) one extra letter suffices. Send the transversal \(\{0,\ldots,m-1\}\) to \(0\) and its complement to \(1\). Translates of this interval separate every pair. Vanishing of all translated sums is equivalent to period \(m\) on \(V\), by subtracting consecutive sums. The consecutive output differences span \(V\). For \(\mathcal T\) send a single point outside \(\{0,m\}\) to \(m\) and all others to \(0\). Translations force all within-block identifications from any nonidentity congruence. In both cases independent cycle powers before and after the new letter give the required full space of maps. The cycle gives strong connectivity and the new letter squares to a constant.
+
+\emph{The index.}
+In either algebra the radical consists of the matrices with zero full-matrix block, an arbitrary \(\rad B\) block and arbitrary lower off-diagonal block. This ideal has semisimple quotient and its \((\nu(B)+1)\)-st power is zero. In a product with one off-diagonal factor all other surviving factors must lie in the radical of \(B\), on the appropriate side. A nonzero product of \(\nu(B)-1\) such factors followed or preceded by a suitable rectangular map is nonzero. For \(\nu(B)=1\) a single nonzero rectangular map suffices. This gives equality.
+\end{proof}
+
+\subsection{Keeping the old radical unchanged}
+
+\begin{corollary}\label{cor:balanced}
+For \(h\ge3\) the quasi-simple construction of Theorem~\ref{thm:extension} also admits a version with algebra \(\Mat_d(\C)\times B\) and index \(\nu(B)\). It has the same connectivity, reset threshold and class sizes. In the circular case one additional letter suffices.
+\end{corollary}
+\begin{proof}
+Keep the bijective lifts and use all transversal cuts with two distinct outputs in a common block. Transversals separate every pair, forcing precisely the within-block identifications in the least nonidentity congruence. A transversal splits every full block. Thus when the first cut occurs, each original block sees both outputs, proving the ideal condition. Two outputs can be chosen outside the transversal in the same block, giving a square reset. Varying the target block gives strong connectivity.
+
+In the notation of Theorem~\ref{thm:extension} the cuts kill \(W\), take values in \(D\) and span \(\End(D)\) there. The lifts preserve both summands. In the circular version use the window \(\{0,\ldots,m-1\}\) with outputs \(m,2m\). Its translated sums have common kernel \(W\) and the translated differences span \(D\). Both assertions now follow by independent translations before and after the cut.
+\end{proof}
+
+\subsection{An extension that can be iterated}
+
+Let \(M\) act on \(h\ge2\) points \(X\). Write \(U=\Aug(X)\), let \(B\) be the image algebra on \(U\), and let \(J=\rad B\). Suppose \(G\) is a transitive group of permutation words, with algebra \(H\) on \(U\). Put \(t=\nu(B)\). A simple base and a quasi-simple base are both allowed. This is important because the output can serve as the next input.
+
+\begin{theorem}\label{thm:amplification}
+If the base is simple or quasi-simple, then for every sufficiently large \(m\) there is a strongly connected quasi-simple automaton on \(hm\) states with reset threshold two and radical index \(2t+1\). For \(b=m-1\) its algebra is
+\begin{equation}\label{eq:amplified}
+ R=\begin{pmatrix}
+ H+J & \Mat_{1,b}(J)&0\\
+ \Mat_{b,1}(B)&\Mat_b(B)&0\\
+ *&*&\C^{\,b}
+ \end{pmatrix}.
+\end{equation}
+The last diagonal algebra is diagonal in a Fourier basis. All blocks are independent and the stars denote arbitrary linear maps of the indicated sizes. If the base is circular and \(\gcd(h,m)=1\), the new automaton can be circular.
+\end{theorem}
+
+\begin{proof}
+Use \(X\times\Z/m\Z\), with the simultaneous action of \(G\) on the first coordinate and translations of the second. For each tuple \((f_s)_{s\in\Z/m\Z}\) of base transformations or constants, add the letter
+\[
+        (x,s)\longmapsto (xf_s,0)
+        \qquad\text{if}\qquad
+        f_s=1_X\text{ for some }s,\qquad \sum_s f_s|_U\in J .
+\]
+The identity entry makes one slice cover the whole output. The sum condition controls the action on vectors that are uniform across the slices.
+
+\emph{Realizing radical elements by lists.}
+Write \(g=|G|\). The sum of the \(G\)-actions on \(U\) is zero by transitivity. Thus a list of all of \(G\) followed by padding constants qualifies. For any \(a\in M\) the two lists \(G\) and \((au)_{u\in G}\) together also qualify. We allow \(m\ge2g+1\), leaving at least one spare constant in this second case.
+
+The space \(J\) has a basis of rational linear combinations of word matrices. Indeed \(J\) is the kernel of the trace pairing \(\operatorname{tr}_U(ST)\) on \(B\). Elements of \(J\) annihilate the pairing by nilpotence. Conversely, on a composition series of \(U\), the trace is a sum of ordinary matrix traces on the simple factors of \(B/J\) with positive multiplicities. Every factor occurs since the kernel on the direct sum of composition factors strictly lowers the series and hence is a nilpotent ideal. The trace pairing on each full matrix algebra is nondegenerate. This proves the assertion by rational linear equations in a difference basis.
+
+Clear denominators in the chosen basis. Replace each negative occurrence of \(a\) by the positive list \((au)_{u\in G,\ u\ne1}\). Include one whole copy of \(G\) to supply the identity. Any \(m\) at least \(2g+1\) and at least the length of every resulting list suffices. We may pad the lists with constants and order the entries as desired.
+
+\emph{Congruences and reset.}
+Take \(\sigma\) to be universal on a simple base and the monolith on a quasi-simple base. The new monolith relates \((x,s)\) and \((y,s)\) exactly when \(x\,\sigma\,y\), with no relation between distinct slices. This is a congruence. Any congruence restricts identically on all slices by translation. Every base word is available at any prescribed position of a tuple, so this restriction is an \(M\)-congruence. A nontrivial pair within a slice forces \(\sigma\) there. For a pair in different slices place an identity at one position and a constant at the other, chosen to separate the two outputs. This produces a nontrivial pair in one slice.
+
+Before the first tuple letter all slices are permuted bijectively and \(\sigma\) is preserved in both directions. The identity position alone covers the output slice. On that slice the suffix acts as a base word or a constant, up to a change of slice. If the whole word collapses every copy of \(\sigma\), the suffix is constant on \(\sigma\) by the identity position, so it resets the output slice. This proves quasi-simplicity. A tuple with \(f_0\) constant resets when repeated. No letter is constant. The group is transitive and, for a circular base with coprime sizes, we can use the simultaneous translation as a full-cycle letter.
+
+\emph{Recovering every block.}
+Split the new augmentation into \(D=U^m\) and the subspace \(W\) of vectors constant within slices, identified by slice masses with \(\Aug(\Z/m\Z)\). In \(D\) distinguish the uniform copies \(D_0\) of \(U\) and their complement \(D_1\) given by \(\sum_s u_s=0\). In row order \(D_0,D_1,W\), a tuple takes \((u_s)\in D\) to \(\sum_s u_s f_s\) in slice zero. Its first row thus has entries in \(J\), and it kills the quotient by \(D\). This proves containment in~\eqref{eq:amplified}, since the permutations have the displayed form and \(J\) is an ideal in \(B\).
+
+Averaging over \(G\) projects onto \(W\), and averaging the translations on \(D\) projects onto \(D_0\). We therefore have the three diagonal projections. Permutations supply \(H\) and \(\C^b\) independently. On \(D_0\) our radical lists place a spanning family of \(J\) in any output slice by translation. On \(D_1\), exchanging \(a\) with a spare constant in the two-list construction and subtracting gives
+\((u_s)\mapsto (u_i-u_j)a\)
+in any chosen output slice. The differences of coordinates span the dual of the coefficient space with sum zero, so the second row on \(D\) is arbitrary over \(B\). Finally, changing one padding constant gives the map taking one slice mass of \(W\) to any chosen output difference in any slice. This yields all maps \(W\to D\) and proves equality.
+
+\emph{Counting radical factors.}
+The intersection \(H\cap J\) is a nilpotent ideal in the semisimple algebra \(H\), hence zero. In~\eqref{eq:amplified} replace \(H+J\) by \(J\), \(\Mat_b(B)\) by \(\Mat_b(J)\), and \(\C^b\) by zero. The resulting ideal has semisimple quotient \(H\times\Mat_b(B/J)\times\C^b\). In a product of its elements a path can leave \(W\) only at the first step. Within \(D\) every step uses \(J\) except possibly a step from \(D_1\) to \(D_0\), and two such exceptions cannot be consecutive. At length \(2t+1\) there are at least \(t\) factors from \(J\), so the ideal is nilpotent and equals \(\rad R\).
+
+Conversely choose \(t-1\) elements of \(J\) with nonzero product, allowing the empty product. Start with a map from \(W\) into one copy in \(D_1\) and its identity into \(D_0\). Alternate the chosen \(J\)-maps out of \(D_0\) with identities back from that copy in \(D_1\). The initial map can hit a vector surviving the product. This gives a nonzero product of \(2t\) radical factors.
+\end{proof}
+
+For instance the input of Example~\ref{ex:index3} has six states and index three. Taking \(m=77\) in the construction gives a 462-state example of index seven. The exact check described at the end computes radical powers of dimensions \(77224,70460,35722,23562,11856,152,0\).
+
+\section{The maximum radical index in circular actions}\label{sec:height}
+Let \(\tau(n)\) denote the number of positive divisors of \(n\).
+
+\begin{theorem}\label{thm:height}
+Among all circular automata on \(n\ge2\) states the maximum radical index is \(\tau(n)-1\). It is attained in composite order with no constant letter and reset threshold two.
+\begin{enumerate}
+\item At \(n=p^a\) with \(a\ge2\), the maximum in each of the simple and quasi-simple classes is \(a\).
+\item If \(n\) has at least two distinct prime divisors, the index of a simple circular automaton is at most \(\tau(n)-2\). This is sharp for \(n=p^a q\), with \(p,q\) distinct primes and \(a\ge1\).
+\item Quasi-simple circular automata attain \(\tau(n)-1\) at every product of two distinct primes and at orders with arbitrarily many different prime factors.
+\end{enumerate}
+All the examples in (1)--(3) can have reset threshold two.
+\end{theorem}
+
+\begin{proof}
+\emph{The frequency graph.}
+Use the dual action on functions modulo constants. Draw an arrow from a nonconstant Fourier mode to each nonconstant mode with nonzero coefficient in its pullback by a letter. Duality reverses products and preserves radical index. The spectral projections onto the individual modes are polynomials in the cycle. Sandwiching an entry between its projections supplies a matrix unit, and multiplication gives the units for all paths. The algebra is exactly the span of the units for reachability, including the diagonal.
+
+On each strongly connected component we have a full matrix algebra. Entries between different components form a nilpotent ideal with semisimple quotient, hence the radical. Its index is the largest number of components in a chain, by multiplying successive matrix units. Galois conjugation by units modulo \(n\) preserves the graph and acts transitively on the frequencies of a fixed order. Distinct comparable components cannot contain modes of the same order, since an order automorphism of a finite poset cannot take one element strictly above itself. Thus \(\nu\le\tau(n)-1\).
+
+\emph{Sharpness for every order.}
+In Chinese remainder coordinates \(x_i\) modulo \(p_i^{a_i}\) take the simultaneous translation. A frequency has type \((e_i)\) if its coordinates have orders \(p_i^{e_i}\). List the nonzero types in decreasing lexicographic order. For each \(i\) and \(1\le s\le a_i\) take a letter keeping all earlier coordinates, setting all later ones to zero and replacing coordinate \(i\) by
+\[
+       p_i^{s-1}
+       \mathbf1[\,x_i=0\bmod p_i^{s-1},\ x_j=0\text{ for every }j>i\,].
+\]
+In composite prime-power order omit \(s=1\). A mode of exponent at least \(s\) at \(i\) drops there to exponent at most \(s-1\). A smaller exponent sees a constant on that coordinate. No arrow increases the type.
+
+For a type other than the last take \(i\) its last positive position and \(s=e_i\). The next type has \(s-1\) there and full exponents afterwards. The cut is a singleton on this reduced product of coordinates. Its multiplier in the pullback is a nontrivial \(p_i\)-th root minus one. Every mode of the next type with the same earlier frequencies therefore occurs, and these arrows concatenate through the list. In composite order no letter is constant. The square at \(i=1,s=1\) resets for several coordinates, and the square at \(s=2\) does so for one coordinate. At prime order take the cycle with a constant. For (1), apply the circular extension of Theorem~\ref{thm:extension} starting with a prime cycle and multiplying the order by \(p\) at each step, using the desired class at the last step.
+
+\emph{Why simplicity costs a level.}
+Suppose a simple action attained the unrestricted maximum in an order with at least two prime divisors. A longest chain uses exactly one order per component and covers every nontrivial order. Its last component has no exit. Agreement on its characters is a congruence, so they separate states and their common order must be \(n\). By conjugation the span of all primitive characters and constants is invariant under pullback.
+
+Fix a faithful character \(\chi\) and a nonconstant word \(f\). The mean \(c\) of \(\chi\circ f\) is its average on every coset of the subgroup of order \(\ell\) for each prime \(\ell\mid n\), by summing the primitive modes. Thus \(\ell c\) is an algebraic integer. Two different primes show that \(c\) is an algebraic integer. Every conjugate has modulus at most one and \(|c|<1\). Its norm forces \(c=0\).
+
+Let \(p\) be the least prime divisor of \(n\). A zero sum of \(p\) many \(n\)-th roots, allowing repetitions, is a rotated set of the \(p\)-th roots. We recall the short argument for this special case of the theory of vanishing sums~\cite{lam}. In fact any nonempty zero sum of length at most \(p\) has this form. If \(\ell^2\mid n\), group the exponents modulo \(\ell\). By the ratio of cyclotomic degrees \(1,\zeta_n,\ldots,\zeta_n^{\ell-1}\) are independent over \(\mathbb Q(\zeta_{n/\ell})\), so each group vanishes. For squarefree \(n>p\) split off \(\ell>p\). The only relation on the \(\ell\)-th roots over \(\mathbb Q(\zeta_{n/\ell})\) is generated by their sum, and at least one group is empty. Again all sums vanish separately. Induction from \(n=p\) proves the claim, since every nonempty group then needs all \(p\) terms.
+
+It follows that every nonconstant word sends each \(p\)-coset bijectively onto a \(p\)-coset. Constants preserve this partition too, contradicting simplicity.
+
+\emph{Simple examples of order \(p^a q\).}
+Use coordinates \((x,y)\) modulo \(p^a,q\) and the simultaneous translation. Include the two rank-two cuts of Theorem~\ref{thm:fixed}, using a translated interval of length \(p^{a-1}\) on the first coordinate and a translated singleton on the second. As there, the action is simple, a square resets, and the pure orders \(p^a,q\) form one component.
+
+For \(1\le i<a\), keep \(y\) and replace \(x\) by
+\[
+       p^i\lfloor x/p^i\rfloor
+           +p^{i-1}\mathbf1[\,\lfloor x/p^i\rfloor=0\bmod p\,] .
+\]
+Here \(0\le x<p^a\). A character of order \(p^i\) on this coordinate acquires all primitive modes of order \(p^{i+1}\) by the interval sum. One of order \(p^{i+1}\) becomes a function of the digit at position \(i\) alone, so only order \(p^{i+1}\) and the constant occur. Higher orders keep their order by averaging over their highest digit, and lower orders see a constant. Finally add
+\[
+                       (x,y)\longmapsto
+                   (x,\mathbf1[\,0\le x<p^{a-1}\,]).
+\]
+A mixed mode of order \(p^a q\) then has a nonzero entry to every pure \(x\)-mode of lower order, since the difference of a primitive frequency and a lower one is primitive and the window sum there is nonzero. For \(a=1\) the cuts themselves give the transition to the final component. These checks give the chain
+\[
+  pq,\ p^2q,\ldots,p^a q,\quad p,\ p^2,\ldots,p^{a-1},\quad \{p^a,q\} ,
+\]
+where the middle list is empty for \(a=1\). No arrow goes backwards and the consecutive entries can be chosen on one path. This gives \(2a=\tau(n)-2\).
+
+\emph{Quasi-simple examples.}
+For \(n=pq\) let \(p>q\) and use the simultaneous translation and the letter
+\[
+               (x,y)\longmapsto (2,\mathbf1[\,x=\mathbf1[y=0]\,]).
+\]
+The cut has one point in each fixed-\(y\) row. It has no nonzero translation period, since any period involving \(y\) generates a nonzero pure \(y\)-translation by coprimality, while a pure \(x\)-translation cannot stabilize a singleton. Hence equality of \(x\) is the monolith, since the two outputs differ by one in the second coordinate. The first cut splits some class, so only resets are constant on all classes. The square resets, since both outputs have \(x=2\). The cut has zero pure \(y\) coefficients, every mixed coefficient nonzero by a nontrivial root minus one, and every pure \(x\) coefficient nonzero by \(q-1\) plus a nontrivial \(p\)-th root with \(p\) odd. These give the three levels \(q,pq,p\).
+
+More generally start with a circular simple action of order \(p^a\) and index \(a\), allowing just a prime cycle when \(a=1\). Apply Theorem~\ref{thm:amplification} successively with sufficiently large distinct new primes. Each step doubles the divisor count and sends \(\nu+1\) to \(2(\nu+1)\). It therefore preserves equality and produces a circular quasi-simple action with threshold two.
+\end{proof}
+
+\section{When a square-zero ideal is unavoidable}\label{sec:faithful}
+
+The radical of one matrix algebra does not decide what happens in other faithful representations. For example, the natural five-dimensional representation in the six-state example of~\cite{su} has a nonzero radical. We will see that \emph{every} faithful representation of its reset quotient has this obstruction, although the least faithful degree is only four.
+
+\subsection{A certificate from the multiplication table}
+
+Write \(P\) for a finite monoid. A representation is faithful if it is injective on \(P\). We take its algebra to be the span of its matrices, with \(\rho(1)\) as identity. The classical theory of the Rhodes radical determines when a faithful completely reducible complex representation exists, by testing the regular \(\mathcal J\)-classes~\cite{amsv,msrhodes}. Specifically, \cite[Theorem~A.6]{msrhodes} tests products \(xay\) with \(x,y\) in the same regular class. The next formulation extracts two specific elements whose difference generates a square-zero ideal in every faithful representation. The proof uses neither a list of irreducible modules nor the computation of any regular class.
+
+\begin{theorem}\label{lem:collision}
+For a finite monoid \(P\), the following are equivalent.
+\begin{enumerate}
+\item There is no faithful completely reducible complex representation of \(P\).
+\item In some faithful complex representation \(\rho\), distinct elements have equal images modulo the Jacobson radical of \(\Span\rho(P)\).
+\item Some two-sided ideal \(T\) of \(P\) contains distinct \(b,c\) such that
+\[
+        yb=yc\ \text{for every }y\in T,\qquad\text{or}\qquad
+        by=cy\ \text{for every }y\in T.
+\]
+\end{enumerate}
+In (3) one may take \(T=PbP\cup PcP\). For the same pair in every faithful representation over any field, \(X=\rho(b)-\rho(c)\) generates a nonzero square-zero ideal.
+\end{theorem}
+\begin{proof}
+Given (3), set \(R=\Span\rho(P)\) and \(I_T=\Span\rho(T)\). The ideal \(RXR\) contains \(X\ne0\) and lies in \(I_T\). Either \(I_TX=0\) or \(XI_T=0\), so its square is zero. This proves (1) since the algebra of a completely reducible complex representation is semisimple. The smaller ideal in the statement still contains \(b,c\). Conversely, if (2) fails, take the regular representation. Its semisimple quotient separates all elements of \(P\), giving a faithful completely reducible representation.
+
+Suppose (2) holds. Fix such a representation and write \(a\sim b\) for equality modulo the radical. This relation is stable under multiplication on either side. It separates an idempotent \(e\) from every other element of \(ePe\). Indeed if \(c=ec=ce\) and \(c\sim e\), then on the image of \(\rho(e)\) the matrix of \(c\) is the identity plus a nilpotent. Its powers form a finite set. In characteristic zero a unipotent matrix of finite order is the identity, by separability of \(X^j-1\) for \(j>0\). Both maps vanish on the kernel of \(\rho(e)\), so \(c=e\).
+
+Choose \(a\ne b\), \(a\sim b\), minimizing \(T=PaP\cup PbP\) under inclusion. We claim
+\begin{equation}\label{eq:sandwich}
+                         xay=xby\qquad(x,y\in T).
+\end{equation}
+If they differ, their principal ideals again have union \(T\), by minimality. This union is contained in both \(PxP\) and \(PyP\), so both equal \(T\). One of \(s=xay\) and \(xby\) generates \(T\) since one principal ideal contains \(x\). Interchanging \(a,b\) if needed, use \(s=xay\). Write \(x=p s q,\ y=d s f\) and put \(u=sqad,\ v=sqbd\).
+
+Here is the finite return argument. In a finite monoid, \(s=l s r\) implies \(s=l^i s=s r^j\) for some positive \(i,j\). Indeed \(s=l^k s r^k\) for every \(k\), so repetition among the powers of \(r\) gives a left return and repetition among the powers of \(l\) gives a right return. Apply this first to \(s=p s(qad s f)\). It gives \(s=s(qad s f)^j=u s w\) for a suitable \(w\). A second application gives \(u^i s=s\).
+
+Now \(e=u^i\) fixes \(s,u,v\) on the left, so \(e^2=e\) and \(c=u^{i-1}v e\) belongs to \(ePe\). Also \(c\sim e\), as \(u\sim v\). Hence \(c=e\). Multiplying on the right by \(s\) and on the left by \(u\) gives \(v s=u s\). Thus \(xby=pv s f=pu s f=xay\), proving~\eqref{eq:sandwich}.
+
+If \(xa=xb\) throughout \(T\), use \(a,b\). Otherwise take any two distinct \(xa,xb\) so obtained. They agree on right multiplication by every \(y\in T\) by~\eqref{eq:sandwich}. This proves (3).
+\end{proof}
+
+\subsection{Reducing the test to the minimum rank}
+
+Let \(S=M/\reset\) for a synchronizing automaton, with all constant words identified as zero. The action on \(V\) is faithful on \(S\), since one ordered difference with distinct outputs determines the two outputs and then comparison with one of its endpoints determines all other images. Put \(T=\{0\}\cup\{f:|Qf|=r\}\) in \(S\). A finite monoid admitting a faithful completely reducible complex representation is called Rhodes semisimple~\cite{msrhodes}. The following result makes the test internal to \(T\).
+
+\begin{theorem}\label{thm:corner}
+For a simple or quasi-simple synchronizing automaton the following are equivalent.
+\begin{enumerate}
+\item \(S\) admits a faithful completely reducible complex representation.
+\item \(T\) contains no pair as in Theorem~\ref{lem:collision}(3), with the multipliers taken in \(T\).
+\item The action on \(D/Z\) of Theorem~\ref{thm:radical} is faithful on \(S\).
+\item Some irreducible constituent of \(D/Z\) is faithful on \(S\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The implication (1) to (2) follows from the square-zero ideal, and (4) implies (1). We show (2) implies (3) and (4).
+
+Two elements \(a,b\) have the same action on \(D/Z\) precisely when
+\begin{equation}\label{eq:coretests}
+                    xay=xby\qquad\text{in }S\text{ for all }x,y\in T.
+\end{equation}
+Indeed \(D\) is spanned by the images of these \(x\) on \(V\), and \(K\) is the common kernel of the \(y\). Under (2), first fixing \(x\), then fixing \(y\), gives
+\(xa=xb\) and \(ay=by\) for all \(x,y\in T\).
+
+If either is nonzero, some \(xa=xb\) is nonzero by the nonconstant product argument of Theorem~\ref{thm:radical}. Thus the two transformations agree at some state. The equalities \(ay=by\) now hold even before identifying constants. Indeed two constant products agree at that state. The rank-\(r\) maps separate states. Otherwise agreement after all of them would be a nonidentity congruence, hence contain \(\sigma\), forcing each of these maps to be a reset. Consequently \(a=b\), proving (3).
+
+To get (4), use the retraction \(e\) onto \(Y\) and its group \(G\) from Section~\ref{sec:obs}. We have \(T=SeS\) by the word factorization in Theorem~\ref{thm:radical}. The component relation of the rank-\(r\) images contains \(\sigma\), so \(U_\sigma\subseteq D\). The image of \(U_\sigma\) in \(D/Z\) is nonzero, since \(K\) contains no nonzero state difference. Take a simple constituent \(L\) inside this image. The ideal \(I\) surjects onto \(B\) and \(I=\alg e\alg\), so \(Le\ne0\). Multiplication by \(e\) kills \(Z\). It thus identifies \(Le\) with a subspace of \(U_{\sigma|_Y}\) inside \(\Aug(Y)\).
+
+The group \(G\) acts faithfully on this subspace. Indeed its kernel is normal. A nonidentity kernel would give a nonidentity orbit equivalence on \(Y\), invariant under \(G\). The extension formula of Lemma~\ref{lem:restriction}, which needs no algebra simplicity in this direction, shows that every such equivalence contains \(\sigma|_Y\). The kernel would then fix only vectors constant on the classes of \(\sigma|_Y\). Their intersection with \(U_{\sigma|_Y}\) is zero, a contradiction.
+
+If \(a,b\) act identically on \(L\), the elements \(euav e\) and \(eubv e\) act identically on \(Le\) for all \(u,v\). Each is zero or comes from \(G\), so they are equal in \(S\). As \(T=SeS\), this gives~\eqref{eq:coretests}. We have proved that it forces \(a=b\).
+\end{proof}
+The general role of the minimal ideal in faithful irreducible representations is classical~\cite[Theorems~14--17]{msdim}. Here the shared state recovers the information lost on identifying the constants, and the monolith selects a faithful local constituent. Primitivity of the local group is not needed.
+
+\subsection{A sharp state bound for products of differences}\label{sec:depth}
+
+For a fixed automaton let
+\[
+ J=\rad\alg,\qquad
+ L=\Span_\C\{a-b:a,b\in M,\ a-b\in J\},
+\]
+using the matrices on \(V\). This is a two-sided ideal since a word times a difference is again a difference. The natural radical can be larger. The distinction is essential below.
+
+\begin{theorem}\label{thm:depth}
+In a simple automaton, \(a-b\in J\) holds exactly when, for every rank-\(r\) word \(f\), the maps \(af,bf\) are identical or both constant. If \(L^k\ne0\) for \(k\ge1\), then
+\[
+                   n\ \ge\ 1+(2^{k+1}-1)(r-1).
+\]
+Equality occurs for every \(k\ge1,\ r\ge2\) in a simple strongly connected automaton with reset threshold two.
+\end{theorem}
+\begin{proof}
+Let \(L_0\) be the span of differences passing the displayed test in words. This is an ideal, since \(vf\) is constant or has rank \(r\) for every word \(v\). We have \(L\subseteq L_0\) by \(D=V\) and \(IJI=0\) in the proof of Theorem~\ref{thm:radical}. Thus \(JI=0\) as operators on \(V\).
+
+\emph{The count at one step.}
+Let \(a-b\) be a difference passing the test, and let \(v\) be any suffix. Put \(A=av,\ B=bv\). The maps \(A,B\) have identical kernels as transformations. Indeed, for every minimum test \(f\), \(Af,Bf\) have identical kernels by the test applied to \(vf\). The rank-\(r\) tests separate states. As in Theorem~\ref{thm:corner}, agreement under all these tests defines a congruence. Its being nonuniversal forces equality by simplicity, even without synchronization. Intersecting the kernels proves the claim.
+
+If \(A\ne B\), select \(x\) with \(xA\ne xB\) and a test \(f\) separating these outputs. Then \(Af,Bf\) are distinct constants. In particular \(QA,QB\) are disjoint and have the same size. Both are subsets of \(Qv\). The map \(vf\) has rank \(r\), so \(Qv\) must supply at least one more state for each of the other \(r-2\) values. Consequently
+\begin{equation}\label{eq:double}
+                    |Qv|\ge 2|Qav|+r-2 .
+\end{equation}
+
+\emph{Iteration.}
+If \(L_0^k\ne0\), some product of \(k\) generating differences is nonzero on \(V\). Start with the empty suffix and work from right to left. When \(P(a-b)v\ne0\) for the remaining product \(P\), we have \(av\ne bv\), and at least one of \(Pav,Pbv\) is nonzero. Prepend the corresponding word to the suffix. Inequality~\eqref{eq:double} holds with either choice. The final suffix has rank at least \(r\) since it acts nontrivially on \(V\). Iterating gives
+\[
+        n+r-2\ge 2^k(2r-2).
+\]
+Thus \(L_0\) is nilpotent, hence contained in \(J\). This proves the converse and \(L=L_0\).
+
+\emph{Attainment.}
+Use coordinates \(x_0,\ldots,x_k\) in \(\{0,\ldots,r-1\}\). Allow all tuples in which every entry strictly after the first nonzero entry is a bit, including also the zero tuple. Appending a bit doubles the previous number of tuples, and appending a value at least two is allowed only after zeros. Starting with \(r\) states gives equality.
+
+A line varies one coordinate \(i\) freely, with all earlier coordinates zero and all later ones fixed bits. For each coordinate, take letters reading it and sending its \(r\) values bijectively onto any line in any order. Also take two letters \(a_j,b_j\) for each \(1\le j\le k\). Each keeps entries before \(j\), puts respectively 0 or 1 at \(j\), and sets all later entries to zero. These are self-maps. The lines cover the states and are connected by overlaps, since one can clear the first nonzero entry repeatedly. Any two states are distinguished by some coordinate. Thus identifying them forces all identifications on all lines. The reading letters give strong connectivity.
+
+Each letter maps every line to a point or bijectively to a line. A nonconstant word must be nonconstant on some line, so has rank at least \(r\). The reading letters have rank \(r\), and reading coordinate 1 after \(a_1\) resets. No letter is constant. A rank-\(r\) word reads just one coordinate up to a bijection onto a line. Indeed the first reading letter has that effect or resets, and before it a product of the other letters retains an initial segment unchanged and replaces the rest with constants. Such a product alone has rank \(r\) only if just coordinate zero remains. Hence each \(a_j-b_j\) passes the test.
+
+Finally apply \((a_1-b_1)\cdots(a_k-b_k)\) on \(V\) to the difference of the zero state and the state with first entry one and all other entries zero. The expansion has \(2^{k+1}\) distinct basis vectors, all with coefficients \(1\) or \(-1\). Thus \(L^k\ne0\).
+\end{proof}
+
+This estimates products of radical \emph{differences}. For example, in the simple family of Theorem~\ref{thm:degree} below with \(h\ge3\), the natural radical is nonzero but contains no nonzero word difference. A bound on the full radical index requires other information.
+
+\subsection{Two tests using the actual cuts and images}
+
+The \emph{effective dimension} of \(S\) is the least dimension of a faithful complex representation~\cite{msdim}.
+
+Suppose the action is simple or quasi-simple and has a rank-two word. Take every ordered pair \((x,y)\) forming a two-element word image, in both orders, and every side \(A\) of a rank-two fibre partition, using both sides. Form the matrix
+\[
+                   H_{(x,y),A}=\mathbf1_A(x)-\mathbf1_A(y).
+\]
+Its rank is \(s=\dim(D/Z)\), since the edges span \(D\) and the columns are the cut functionals restricted to \(D\).
+
+\begin{theorem}\label{thm:edges}
+For a simple or quasi-simple synchronizing automaton with a rank-two word the following are equivalent.
+\begin{enumerate}
+\item The rows of \(H\) are distinct and the columns of \(H\) are distinct.
+\item The irreducible representation on \(D/Z\) is faithful on \(S\).
+\item The monoid \(S\) has a faithful completely reducible complex representation.
+\item The effective dimension of \(S\) is \(s\).
+\end{enumerate}
+For a simple automaton the column condition is automatic. In either class, a repeated row or column gives a pair of rank-two maps witnessing Theorem~\ref{lem:collision}(3).
+\end{theorem}
+
+\begin{proof}
+Every row and column is nonzero by Theorem~\ref{thm:globalrank} and the separation of states by the tests. For a simple automaton \(D=V\), so two identical columns would differ by a constant as functions on the states. For two nontrivial indicators this forces equality. In either class the algebra on \(D/Z\) is the full matrix algebra.
+
+Given any input cut and ordered output edge, some word realizes the cut and that edge, with one of the two orientations. This follows by inserting a connecting word as in Theorem~\ref{thm:globalrank}. More precisely, for an edge \((x,y)\) crossing a cut \(A\) with \(x\in A\), one can take a map onto that edge with the given cut and square it. The result maps \(A\) to \(x\) and its complement to \(y\).
+
+If the rows for \((x,y),(x',y')\) agree, choose a column with common entry one. The preceding construction gives distinct words with this cut and these ordered outputs. They agree in \(S\) after right multiplication by every element of \(T\), since both ordered pairs have the same value under every test or both collapse. For equal columns choose a row with common entry one and construct two words with this ordered output and the respective cuts. They agree on left multiplication by every element of \(T\). Thus (3) implies (1).
+
+Conversely the action of a rank-two word on \(D/Z\) is the nonzero rank-one tensor of its column functional with its ordered output difference modulo \(Z\). Equality of such tensors requires proportionality in both factors with reciprocal scalars. The corresponding rows and columns are nonzero with entries in \(\{0,1,-1\}\), so the scalars are both 1 or both \(-1\). After reversing the orientation and complementing the cut together if necessary, (1) gives equality of the two words in \(S\). Thus the action distinguishes the elements of \(T\). In particular under (1) a pair as in Theorem~\ref{lem:collision}(3) inside \(T\) is impossible, since the image of \(T\) spans the full matrix algebra on \(D/Z\). Theorem~\ref{thm:corner} now gives (2), which implies (3).
+
+For the dimension assertion take a rank-two retraction \(e\) and order its two outputs. For each edge \(E\) choose a word \(u_E\) taking these outputs onto \(E\), thereby orienting \(E\). For each cut choose a word \(v_A\) such that \(v_Ae\) has that cut, and use as chosen side the fibre of the first output. Existence follows from the same nonconstant product argument. The products \(e u_E v_A e\) belong to \(\{0,e,\tau\}\), where \(\tau\), if present, interchanges the outputs after \(e\). Give these three elements the respective values \(0,1,-1\). The resulting matrix is precisely
+\[
+                 P_{E,A}=\mathbf1_A(x_E)-\mathbf1_A(y_E).
+\]
+Removing the redundant opposite rows and columns from \(H\) gives \(P\), so it has rank \(s\).
+
+In any faithful representation \(L\) we may discard the summand on which zero acts as the identity, and assume the identity acts as the identity matrix. These changes retain faithfulness. Choose a nonzero row \(w\) fixed by \(L(e)\) and negated by \(L(\tau)\) if present. Such a row exists since the swap is a nonidentity involution on the image of \(L(e)\). For a column \(z\) with \(wz=1\),
+\[
+                P_{E,A}=\bigl(wL(u_E)\bigr)\bigl(L(v_Ae)z\bigr).
+\]
+Thus \(\dim L\ge s\). If equality holds, the rows \(wL(u_E)\) span the representation, and the columns \(L(v_Ae)z\) span the dual. Take a nonzero row in any nonzero invariant subspace. Choose \(A\) for which this row has nonzero pairing with \(L(v_Ae)z\). Multiplying by \(L(v_Ae)\) gives a nonzero multiple of \(w\) since each spanning row returns to \(0,w\) or \(-w\). Hence \(L\) is irreducible. This proves (4) implies (3), and (2) implies (4) by the lower bound.
+\end{proof}
+
+\subsection{The exact faithful degree of the circular examples}
+
+\begin{theorem}\label{thm:degree}
+Take the automaton of Theorem~\ref{thm:prescribe} with \(n=gh\), \(g,h\ge2\). The effective dimension of its reset quotient is
+\[
+ \begin{cases}
+       n-g    & h\ge3,\\
+       4      & (g,h)=(3,2),\\
+       n-1    & h=2,\ g\ne3 .
+ \end{cases}
+\]
+A faithful completely reducible representation exists exactly for \(h\ge3\). The original six-state automaton of~\cite{su} also has effective dimension four and no faithful completely reducible representation.
+\end{theorem}
+\begin{proof}
+Call the residue classes modulo \(g\) blocks. The permutation group contains the symmetric group on the blocks acting in parallel, by the adjacent transpositions obtained by translating the letter \(t\) through \(0,\ldots,g-2\). Composing the cycle with the inverse block shift rotates one block by one step. Conjugating gives independent rotations on all blocks. Thus the cuts are all transversals up to complementation, and the edges are all pairs from distinct blocks. In fact any prescribed transversal and any such ordered output pair occur together, by independently changing the input and output of \(b\). No other cuts or edges occur, by the first and last occurrences of \(b\).
+
+We have \(K=W\) of Theorem~\ref{thm:prescribe}, so \(s=n-g\). Each nonzero element of \(K\) has at least \(2h\) nonzero entries. If \(h\ge3\), two distinct ordered edge differences cannot agree modulo \(K\). If \(h=2\), write the two points of block \(i\) as \(i^+,i^-\). Then \((i^+,j^+)\) and \((j^-,i^-)\) have equal rows in \(H\). These facts and Theorem~\ref{thm:edges} prove the claims for \(h\ge3\), and give a strict lower bound of \(g+1\) in the remaining case.
+
+\emph{The extra dimensions for two-point blocks.}
+Write \(F_{A,x,y}\) for the map from a transversal \(A\) to \(x\) and its complement to \(y\). Let \(z\) swap both points in every block. In a faithful representation \(L\), normalized as in the previous proof, decompose into the two eigenspaces of \(L(z)\). The negative eigenspace has dimension at least \(g\). Indeed every \(v_A e\) in the factorization of \(P\) satisfies \(zv_A e=v_A e\tau\), since \(z\) complements the transversal. Choose the column used in that factorization in the negative eigenspace of \(L(\tau)\) by applying \((L(e)-L(\tau))/2\). The \(g\) independent columns then lie in the negative eigenspace of \(L(z)\).
+
+We show that the positive eigenspace has dimension at least \(g-1\) when \(g\ne3\). Suppose first that for some \(A,x,y\) the sum \(L(F_{A,x,y})+L(F_{A,y,x})\) is nonzero. Keep \(x,y\) fixed. For each transversal \(B\), apply the analogous sum to a common column, chosen so that the resulting column \(v_A\) is nonzero. All \(v_B\) are fixed by \(L(z)\). Left multiplication by \(L(F_{A,i^+,g^+})\) gives \(v_A\) when \(B\) separates \(i^+,g^+\), and zero otherwise. For \(1\le j<g\) take \(B_j\) choosing the negative point just in block \(j\). These tests show the \(g-1\) columns \(v_{B_j}\) are independent.
+
+Otherwise \(L(F_{A,y,x})=-L(F_{A,x,y})\) always. Fix \(A\), and write \(F_{ij}=F_{A,i^+,j^+}\) for \(i\ne j\). The maps \(F_{12}\) and \(F_{21}z\) are distinct. Thus for some row \(w\) the following vectors in the positive row eigenspace satisfy \(v_{12}\ne0\),
+\[
+                    v_{ij}=wL(F_{ij})(1+L(z)).
+\]
+They obey \(v_{ji}=-v_{ij}\) and are permuted on their indices by the symmetric group on the blocks. The dimensions of the positive row and column eigenspaces coincide.
+
+If all triangle sums \(v_{ij}+v_{jk}+v_{ki}\) vanish, put \(u_i=\sum_{j\ne i}v_{ij}\). Then \(u_i-u_j=g v_{ij}\ne0\). Any relation among the \(u_i\) has all coefficients equal, by subtracting its transposed versions. This gives dimension at least \(g-1\), also for \(g=2\). Otherwise every triangle sum is nonzero. The vectors \(v_{ij}\) with \(i<j<g\) are independent. Indeed alternating a relation over the six permutations of \(i,j,g\) kills every other term and replaces \(v_{ij}\) by twice the triangle sum. This gives \(\binom{g-1}2\ge g-1\) for \(g\ge4\). The natural representation of dimension \(2g-1\) now proves equality for \(g\ne3\).
+
+\emph{The four-dimensional representation.}
+For \(g=3\) represent \(i^\epsilon\) by \(\epsilon e_i\) in three dimensions, for \(\epsilon=\pm1\). The permutations act on these vectors by signed permutation matrices. On a fourth coordinate use the sign of the induced permutation of the three blocks. Write \(t_i=\pm1\) for the sign chosen by \(A\) in block \(i\). On row vectors define
+\[
+ (v,u)F_{A,i^\epsilon,j^\delta}
+      =\frac{\sum_k t_k v_k}{2}
+                 \bigl(\epsilon e_i-\delta e_j,\ \operatorname{sgn}(i,j,l)\bigr),
+ \qquad \{i,j,l\}=\{1,2,3\}.
+\]
+Send zero to zero. Complementing \(A\) and reversing the outputs changes both signs. The formula respects precomposition by permutations by changing \(t\), and postcomposition by the sign rule on the last coordinate. In a product of two singular maps the second scalar on the first displayed output vector is \(0,1\) or \(-1\) according as the two first outputs have the same colour, the indicated order of colours or its reverse. Thus all products are respected.
+
+The functional recovers \(A\) up to complementation. After choosing its sign, the first three output coordinates determine the two blocks and their signed difference, and the fourth determines their order. This gives faithfulness, since units act faithfully and have full rank. The original six-state example is a submonoid of this example. Its consecutive pairs still include \((0,1)\) and \((4,3)\), with equal rows in \(H\) since \(K\) is again the space of period-three vectors in \(V\). Thus its lower bound is also four by Theorem~\ref{thm:edges}.
+\end{proof}
+
+For the original example the companion calculation distinguishes all 49 elements in degree four. Projection to the three-dimensional irreducible factor distinguishes just 31. The latter loses 18 pairs of singular maps.
+
+\section{Quasi-simple examples and faithful representations}\label{sec:examples}
+Write \(S=M/\reset\) for the Rees quotient in which all constants are identified as one zero. The natural algebra of a quasi-simple automaton is never simple by Theorem~\ref{thm:main}. A different faithful representation of \(S\) can still span a full matrix algebra. The following criterion decides exactly when this happens in a transitive family.
+
+\begin{theorem}\label{thm:graph}
+Let \(G\) be a transitive permutation group on \(n\) states, generated by permutation letters. Choose distinct \(e,u,v\) and adjoin the letter \(b\) sending \(e\) to \(v\) and every other input to \(u\). Make the undirected graph with edges \(\{ug,vg\}\) for \(g\in G\). Suppose this graph has \(k\ge2\) connected components, each of size \(h=n/k\). The following assertions hold.
+\begin{enumerate}
+\item The automaton is strongly connected and quasi-simple, with reset threshold two and with the graph components as its monolith classes.
+\item Put \(B=\Span\{e_x-e_y:x,y\mbox{ in the same component}\}\). The Jacobson radical of the natural algebra consists of all maps \(V\to B\) that kill \(B\). It is square-zero and has dimension \((n-k)(k-1)\). Its semisimple quotient is
+\[
+ \End(B)\ \times\ \mathrm{im}\bigl(\C[G]\longrightarrow\End(\Aug(Q/\sigma))\bigr).
+\]
+\item If \(h=2\), the algebra spanned by \emph{every} faithful complex matrix representation of \(S\) has a nonzero square-zero ideal. If \(h\ge3\), restriction to \(B\) is a faithful representation of \(S\) spanning \(\End(B)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (1) and (2)]
+Transitivity gives strong connectivity and equal component sizes. The graph has no isolated vertices, so \(h\ge2\). Its component partition is preserved by \(G\) and by \(b\), since the two outputs lie in one component. If a congruence relates two distinct states, a permutation takes one to \(e\) and the other away from \(e\). Applying \(b\) forces \(u\sim v\). Conjugating the pair through the group and taking transitive closure forces every component into the relation. Thus the component congruence is the monolith. We have \(b^2\) constant since \(e\notin\{u,v\}\).
+
+Every word outside \(G\) has the form of a permutation followed by its first \(b\) and a suffix. It is either constant or a map with a single exceptional input, taking two distinct values. Such a map separates the exceptional input from another point of its component. The permutations also separate points, so \(I(\sigma)=\reset\). Moreover, by considering the \emph{last} occurrence of \(b\), every nonconstant singular map has an edge of the graph as its image.
+
+In Theorem~\ref{thm:tensor} the output orbit spans \(D=B\), by differencing along paths. The group translates of the exceptional coordinate functional range over all coordinates, so \(F=V^*\) and \(K=0\). Hence \(I=\Hom(V,B)\) and \(J=\{T\in I:T(B)=0\}\). Summing coordinates within each component identifies \(V/B\) with \(\Aug(Q/\sigma)\). A \(G\)-invariant complement \(U\) to \(B\) exists by averaging. Relative to \(B\oplus U\) the algebra therefore contains arbitrary maps \(B\to B\) and \(U\to B\). The group preserves both summands and induces on \(U\) precisely the displayed group algebra image. Subtracting its \(B\)-block using \(I\) makes the two diagonal blocks independent. The off-diagonal block is \(J\). The claimed square, dimension and quotient follow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}(3)]
+Suppose \(h=2\). Let \(e'\) be the partner of \(e\). Choose \(g_1\) taking \(e'\) to \(e\). Any group element \(g_2\) taking \(u\) to \(v\) interchanges \(u,v\), since they form a whole component. The map \(c=g_1 b g_2\) takes \(e'\) to \(u\) and all other points to \(v\). On \(\{e,e'\}\) it agrees with \(b\), and on every other component both maps are constant. They differ on a point outside \(\{e,e'\}\). In \(S\) let \(T\) consist of the zero and all rank-two maps. It is an ideal. Each nonzero member has a component as its image. Consequently \(yb=yc\) in \(S\) for every \(y\in T\), including when the products are different constants before passing to the quotient. Theorem~\ref{lem:collision} applies.
+
+Suppose \(h\ge3\). On \(B\) a nonconstant singular map acts as a nonzero rank-one operator \(w\mapsto w_z(e_r-e_s)\), where \(z\) is its exceptional input, \(r\) its exceptional output, and \(s\) its common output. For distinct \(z,z'\) the restricted coordinate forms are nonproportional. To see this, choose a third point in the component of \(z\), different from \(z,z'\), and evaluate on the difference of its basis vector and \(e_z\). Thus equality of the rank-one operators determines \(z\). Evaluation at a vector with \(w_z=1\) then determines the ordered pair \(r,s\). Permutations act faithfully on \(B\), since equality on each ordered difference in a component gives equality on both ordered endpoints. They have full rank \(\dim B>1\), so they cannot coincide with singular maps or the zero. The representation of \(S\) on \(B\) is faithful, and \(\Hom(V,B)\) restricts to all of \(\End(B)\).
+\end{proof}
+
+\begin{corollary}\label{cor:graphdegree}
+In Theorem~\ref{thm:graph} the effective dimension of \(S\) is \(n-k\) if \(h\ge3\), and \(k+1\) if \(h=2\).
+\end{corollary}
+\begin{proof}
+Here \(s=n-k\). Theorem~\ref{thm:edges} proves the assertion for \(h\ge3\) and gives the strict lower bound above \(k\) for \(h=2\). In the latter case take the space \(B\oplus\C\). Let the group act in the usual way on \(B\) and trivially on the extra coordinate. Represent a nonconstant singular map with exceptional input \(z\), exceptional output \(p\) and usual output \(q\) by
+\[
+                 (w,t)\longmapsto \big((w_z+t)(e_p-e_q),0\big).
+\]
+Send zero to zero. The formula respects permutations on either side. When two such singular maps are multiplied, the second coordinate is already zero before applying the second map. Its exceptional test on \(e_p-e_q\) gives precisely \(1,-1\) or \(0\) according to which of the two points is exceptional or neither. This proves multiplicativity. Evaluating at \((0,1)\) recovers the ordered outputs. The functionals \(w_z\) on \(B\) are pairwise distinct, including the two opposite functionals in each block, so one recovers \(z\). The group acts faithfully on \(B\) and the ranks distinguish the three types. This gives the required degree.
+\end{proof}
+
+\begin{corollary}[Composite orders]\label{cor:composite}
+For each \(n=kh\) with \(k,h\ge2\) there is a binary circular quasi-simple automaton with \(k\) monolith classes of size \(h\) and
+\[
+ \dim\rad\alg=(n-k)(k-1),\qquad
+ \alg/\rad\alg\simeq\Mat_{n-k}(\C)\times\C^{\,k-1}.
+\]
+\end{corollary}
+\begin{proof}
+Take the full cycle on \(\Z/n\Z\), set \(u=0,\ v=k\), and choose \(e\notin\{0,k\}\). The edge components are the residue classes modulo \(k\). On the augmentation of the \(k\) components the cycle has the \(k-1\) distinct nontrivial \(k\)th roots as eigenvalues. Polynomial interpolation gives the whole diagonal algebra on these modes. Apply Theorem~\ref{thm:graph}.
+\end{proof}
+The earlier even-order family~\cite{su} is recovered with \(n=2m,\ k=m,\ e=m+1\). At the odd order nine, take \(k=h=3,\ e=1\). The natural algebra has radical dimension 12, yet the reset quotient acts faithfully on a six-dimensional space and spans \(\Mat_6(\C)\) there. In either case constants act as zero on the natural augmentation, and no two nonconstant maps agree there. Indeed, comparison on \(e_x-e_y\) for a pair with distinct images determines their ordered images, and then comparison with \(e_z-e_x\) determines the map at every \(z\).
+
+\subsection{Two blocks and the minimum alphabet}
+\begin{corollary}[Two blocks of arbitrary sizes]\label{cor:two}
+For every \(r,s\ge2\) there is a strongly connected quasi-simple automaton on \(n=r+s\) states with three letters, monolith classes of sizes \(r,s\), and reset threshold two. Its natural algebra satisfies
+\[
+ \dim\rad\alg=n-2,\qquad (\rad\alg)^2=0,\qquad
+ \alg/\rad\alg\simeq\Mat_{n-2}(\C)\times\C .
+\]
+In particular this construction includes all odd primes \(n\ge5\).
+\end{corollary}
+\begin{proof}
+Write \(Q=A\sqcup B\) and let \(t\) cycle each block in the orders \(a_0,\ldots,a_{r-1}\) and \(b_0,\ldots,b_{s-1}\). Let \(\alpha\) send \(a_0\) to \(b_1\) and all other states to \(b_0\). Let \(\beta\) send \(b_0\) to \(a_1\) and all other states to \(a_0\). Either block can be reached from the other. The cycle \(t\) reaches every state within a block and \(\alpha^2\) resets. The bipartition is a congruence. Given two distinct related states, some power of \(t\) sends one of them to the exceptional input of the outgoing letter of its block. Applying that letter relates two successive states in the other block. Rotating identifies that entire block. Applying the reverse letter and rotating identifies the first block as well. Every nonconstant word involving a singular letter still has a single exceptional input, so it separates some pair in that input's block. This proves quasi-simplicity.
+
+Let \(D_A,D_B\) denote the two within-block difference spaces and put \(D=D_A\oplus D_B\). Let \(E_A,E_B\subseteq V^*\) be the spans of coordinate evaluations in the respective blocks. Independent powers of \(t\) on the two sides of \(\alpha\) span all operators \(w\mapsto\phi(w)y\) with \(\phi\in E_A,\ y\in D_B\). The corresponding words with \(\beta\) give \(E_B\) and \(D_A\). Composing these two types gives the remaining choices \(E_A,D_A\) and \(E_B,D_B\), since some coordinate in either block evaluates to one on some difference in that block. As \(E_A+E_B=V^*\), the singular words span \(\Hom(V,D)\). Their span cannot be larger, since after the last singular letter the two outputs lie in the same block. Now \(V/D\) is one-dimensional and \(t\) acts trivially there. The algebra contains all maps into \(D\) and all scalars on the quotient. Passing to the two diagonal blocks therefore leaves precisely the square-zero ideal \(\Hom(V/D,D)\), of dimension \(n-2\).
+\end{proof}
+
+\begin{theorem}[Two letters in all orders]\label{thm:binary}
+There exists a binary strongly connected quasi-simple automaton with proper monolith and no constant letter precisely when \(n\ge4\). For any \(n=r+s\), \(r\ge2,\ s\ge3\), the two monolith classes may have sizes \(r,s\), with reset threshold three and natural algebra
+\[
+                       \alg\simeq\Mat_{n-2}(\C)\times\C .
+\]
+\end{theorem}
+\begin{proof}
+Use states \(A=\{a_i:i\in\Z/r\Z\}\) and \(B=\{b_j:j\in\Z/s\Z\}\). The table specifies every transition, including those within the two cycles.
+\[
+\begin{array}{c|cc}
+ &\alpha&\beta\\ \hline
+ a_i &a_{i+1}& b_1\ (i=0),\quad b_0\ (i\ne0)\\
+ b_j &a_1\ (j=s-1),\quad a_0\ (j\ne s-1)& b_{j+1}
+\end{array}
+\]
+Each letter takes all states onto its own cyclic block. This gives strong connectivity. The four words of length two have ranks \(r,2,2,s\), respectively in the order \(\alpha^2,\alpha\beta,\beta\alpha,\beta^2\). Since \(s\ge3\), \(\alpha\beta\alpha\) sends everything to \(a_0\).
+
+The bipartition is a congruence. A related pair of distinct points within one block can be rotated there until just one is exceptional for the other letter. That letter identifies neighbours in the other block modulo the congruence. Rotating and returning gives all within-block identifications. For a cross pair \(a_i,b_j\), equality of its \(\alpha\)-outputs requires \(i=0\) if \(j=s-1\), or \(i=r-1\) otherwise. In the first case the \(\beta\)-outputs are \(b_1,b_0\), and in the second they are \(b_0,b_{j+1}\ne b_0\). Thus any such pair yields a distinct within-block pair after one letter. Every word beginning with \(\alpha\) has the same image on \(A\) as on \(Q\). The analogous statement holds for \(\beta,B\). A word constant on each block must therefore reset.
+
+To compute \(\alg\), let \(D=D_A\oplus D_B\) be the two within-block augmentation spaces and set
+\(z=e_{a_{r-1}}+e_{a_0}-e_{b_{s-1}}-e_{b_0}\).
+Both letters kill \(z\), and its nonzero block sums give \(V=D\oplus\C z\).
+There is no nonzero vector in \(D\) killed by both letters. Indeed, write such a vector as \(x_A+x_B\), put \(c=(x_B)_{s-1}\) and \(d=(x_A)_0\), and undo the two within-block rotations in the equations \(x\alpha=x\beta=0\). This gives
+\[
+ x_A=-c(e_{a_0}-e_{a_{r-1}}),\qquad
+ x_B=-d(e_{b_0}-e_{b_{s-1}}).
+\]
+Hence \(d=-c,\ c=d\), so \(c=d=0\).
+
+Any nonzero invariant subspace of \(D\) thus contains a nonzero image under one of the two letters, entirely in \(D_A\) or \(D_B\). Rotate it within that block to make its exceptional coordinate nonzero. Switching letters gives a nonzero multiple of an adjacent difference in the other block. Its rotations span that block's augmentation. Switching once more and rotating spans the first. Hence \(D\) is irreducible. Burnside's matrix algebra theorem gives the full \(\End(D)\) on restriction. The nonempty words there span a nonzero ideal of \(\End(D)\), hence all of it. They kill \(z\), whereas the identity acts as one on \(\C z\). This proves the displayed product decomposition.
+
+Order four is supplied by Corollary~\ref{cor:composite}. There is no proper nontrivial congruence at order two. At order three its only possible block sizes are two and one. A nonconstant letter of a quasi-simple machine must separate the two members of the pair, and congruence stability then keeps both in that pair. If every letter is nonconstant, the pair is closed, contrary to strong connectivity.
+\end{proof}
+
+\begin{example}[Nilpotence index three]\label{ex:index3}
+On \(\Z/6\Z\) take the cycle and the letter sending \(\{0,1,2\}\) to 0 and \(\{3,4,5\}\) to 2. The automaton is quasi-simple and
+\[
+              \dim\rad\alg=8,\qquad (\rad\alg)^2\ne0,\qquad(\rad\alg)^3=0 .
+\]
+Indeed \(b^2\) resets. The only candidates for a proper nontrivial congruence are residues modulo two and three. Parity is preserved. Modulo three the pair \(0,3\) is sent to \(0,2\). Every rank-two word has, by its first \(b\), two rotated length-three intervals as its fibres. Each interval meets each parity class, so every nonconstant word separates at least one pair of the same parity. Thus \(I(\sigma)=\reset\).
+
+In the notation of Theorem~\ref{thm:tensor}, index the nonconstant Fourier modes \(E_j=\C v_j\) by \(j=1,\dots,5\). The difference \(e_0-e_2\) has nonzero projection onto modes \(1,2,4,5\). Its translates span their sum \(D\). The length-three interval sums vanish precisely on modes \(2,4\), so \(K=E_2\oplus E_4\subset D\). Thus \(\dim F=3,\ s=2\), giving \(4\cdot3-2^2=8\). The maps taking mode \(3\) to mode \(1\), and mode \(1\) to mode \(2\), each zero on the other basis modes, both belong to \(J\). Their composite is nonzero. The same composition works with mode \(4\) in place of mode \(2\). Every product of two radical elements kills \(D\) and has image in \(Z\), so \(\dim J^2=2\). The resulting comparison uses the same number of states and letters in all three cases.
+\[
+\begin{array}{l|rrr}
+\mbox{six states, two letters} & \dim J&\dim J^2&\dim J^3\\ \hline
+\mbox{two blocks of three, Theorem~\ref{thm:binary}}&0&0&0\\
+\mbox{three opposite pairs, Corollary~\ref{cor:composite}}&6&0&0\\
+\mbox{two interval fibres, Example~\ref{ex:index3}}&8&2&0
+\end{array}
+\]
+All three automata are strongly connected and quasi-simple. The adjective \emph{semisimple} for an automaton in~\cite{rvnew} concerns which words lie in the radical. The dimensions here concern the algebra ideal itself.
+\end{example}
+
+\appendix
+\section{An odd composite rank attaining the degree bound}\label{sec:odd}
+
+For transitive \(G_0\) with \(n<r^2\), equations~\eqref{eq:neighbours} and~\eqref{eq:divisibility} show that \(n\ge r^2-r(r-1)/\ell\) for the least prime factor \(\ell\) of \(r\). We attain this at \(r=21,\ k=3,\ n=301\). Thus the prime-rank estimate \(r^2-1=440\) cannot be extended to odd ranks.
+
+\paragraph{Points and states.}
+Use the standard finite-field triple system on \(\mathbb F_{43}\)~\cite{griggs}. States are the triples obtained from \(\{0,1,7\}\) by translations and multiplication by nonzero squares. These permutations are generated by \(a:x\mapsto x+1\) and \(z:x\mapsto9x\), since 9 has order 21. Each unordered pair has a unique orientation with square difference. The group acts regularly on these oriented pairs. The map \(x\mapsto6x+1\) cyclically permutes the three points of the initial triple and their three oriented pairs. Hence each pair is in just one triple, giving \(903/3=301\) states. The star \(S_i\) of triples containing \(i\) has size 21. Distinct stars meet once.
+
+\paragraph{A partition of the states.}
+One cell is \(S_0\). Each of the twenty remaining cells is a collection of fourteen disjoint triples covering the nonzero points. Put \(D=\langle4\rangle\) of order seven. In the following display each pair produces one cell by taking the \(D\)-orbits of its two triples.
+\[
+\begin{array}{ll}
+ (1,3,32),(6,15,26)&(1,19,22),(6,7,13)\\
+ (1,37,38),(2,7,15)&(1,9,39),(3,6,28)\\
+ (1,17,27),(3,7,31)&(1,6,14),(2,12,29)
+\end{array}
+\]
+The last fourteen cells are \(4^jL,4^jN\), \(0\le j<7\), with scalar multiplication on every point.
+
+\[
+\begin{aligned}
+ L={}&\{(1,2,8),(21,22,28),(26,31,39),(10,33,42),(14,19,27),\\
+ & (17,32,36),(9,25,35),(6,29,38),(7,18,41),(11,16,24),\\
+ & (4,20,30),(3,5,34),(12,15,37),(13,23,40)\},\\
+ N={}&\{(8,20,22),(2,24,42),(31,32,38),(7,30,39),(15,27,29),\\
+ & (21,33,35),(9,12,34),(19,37,40),(3,4,10),(1,11,28),\\
+ & (6,36,41),(16,17,23),(5,14,25),(13,18,26)\}.
+\end{aligned}
+\]
+Direct expansion gives the 301 different triples, with each nonzero point appearing once in each cell other than \(S_0\). The accompanying file \texttt{short.py} performs these checks and the two small computations below using integer arithmetic.
+
+\paragraph{The third letter.}
+Each \(S_i\), \(i\ne0\), is a transversal. Label the cells bijectively by \(S_0\), prescribing the label on the cell of \(Ta\), \(T\in S_0\), to be \(\pi(T)\). Here \(\pi\) swaps \(\{0,1,7\}\) and \(\{0,9,20\}\) and fixes all other triples in \(S_0\). Send each state to the label of its cell by a letter \(b\). The star \(S_1\) is transversal, so this specifies the full table. Now \(b^2\) resets and the ranks are \(1,21,301\). On \(S_0\), \(z\) is a 21-cycle and \(ab\) exchanges two consecutive terms. They generate the full symmetric group.
+
+\paragraph{Verifying the kernel.}
+The translates of just seven cells have independent indicator vectors. For an explicit certificate use the seven translation-orbit representatives
+\[
+ (0,1,7),(0,2,31),(0,3,25),(0,4,28),(0,5,13),(0,9,20),(0,10,27).
+\]
+Write them as \(T_j\) and take \(C_i\) in the order \(S_0,L,4L,\ldots,4^5L\). In \(\mathbb F_2[X]/(X^{43}-1)\) put
+\[
+            P_{ij}=\sum_{t:\,T_j+t\in C_i}X^t .
+\]
+Writing coefficient \(t\) as bit \(t\), expansion of the \(7\)-by-\(7\) determinant gives
+\[
+       \det P=\mathrm{6880b60a6f9},\qquad
+       (\det P)^{-1}=\mathrm{1f1a5442cb7}
+       \quad\text{(hexadecimal)}.
+\]
+This can be checked by adding one row at a time, storing the determinants on each subset of the columns and reducing exponents modulo 43. Translating a row multiplies it by \(X\). Hence the 301 translated rows span over \(\mathbb F_2\), so their integer determinant is odd and they span over \(\C\) as well. This proves that any nonzero invariant subspace of \(V\) meets \(\Aug(S_0)\) nontrivially after a translation and \(b\). The return group gives this whole space and then all its translates. The stars cover the states and meet pairwise, proving irreducibility.
+
+\section*{Verification and scope}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/monolith-ranks-and-radicals/code}{\underline{Lean sources}} use Lean~4.35.0. The archive also includes \LaTeX\ and finite checks. The declarations below start from monoid actions or from the transition functions themselves.
+
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:main}.}
+In \texttt{Cerny102.Action}, \texttt{proper\_monolith\_not\_simple} treats monoids and \texttt{quasiDFA} starts from a transition table. The proof uses a difference basis and two-sided tests to lift a partition.
+\item \textbf{Example~\ref{ex:eight}.}
+In \texttt{Cerny103.Eight}, \texttt{venturi\_counterexample} verifies circularity, a reset of length two, irreducibility over \(\C\) and absence of rank two for all words on the table.
+\item \textbf{The numerical inequalities in Theorem~\ref{thm:large}.}
+In \texttt{Cerny104.Design.Former}, the declarations \texttt{generalBound}, \texttt{regularBounds}, \texttt{transitiveBound} and \texttt{circularBound} prove the lower bounds over any field of irreducibility. The last permits a full-cycle word. The proof derives the incidence and fibre conditions from words, including Lemma~\ref{lem:onecolour}.
+\item \textbf{Minimum order in Theorems~\ref{thm:orders} and~\ref{thm:five}.}
+The declaration \texttt{Cerny104.sharp\_five} combines the lower bound for arbitrary finite state sets with the displayed five-state witness. In \texttt{Cerny104.OddTable}, \texttt{odd\_no\_line} verifies the binary construction for every \(n=2d+1\), \(d\ge2\).
+\item \textbf{Theorem~\ref{lem:collision}.}
+In \texttt{Cerny104.Sandwich}, \texttt{collision\_iff} proves the equivalence between a collision modulo the Jacobson radical in a given faithful spanning representation and the multiplication-table condition over any field of characteristic zero. The theorem \texttt{square\_zero\_certificate} proves the representation-independent conclusion over any field.
+\item \textbf{Test and state bound in Theorem~\ref{thm:depth}.}
+In \texttt{Cerny104.Layers}, \texttt{test\_iff} starts with the Jacobson radical of the algebra generated by the letter actions. The declarations \texttt{radical\_depth} and \texttt{span\_depth} prove the state bound for products of individual differences and their linear combinations.
+\end{itemize}
+The equality constructions and classifications, dimension theorem, other radical formulas and effective dimensions have proofs in the text. The companion computations check the incidence certificate of Appendix~\ref{sec:odd}, compare radical powers using integer Fourier tests and rational traces, and examine every alphabet on a fixed cycle through order nine for the dimension theorem. The eight-state monoid has 8 permutations, 192 rank-three maps and 8 constants. Its augmentation matrices span a 49-dimensional algebra.
+
+The \LeanSource{} for the earlier version~\cite{su} covers the six-state plane, the even-order quasi-simple family and its faithful-representation obstruction. That version is also archived at \href{https://doi.org/10.5281/zenodo.24707138}{doi:10.5281/zenodo.24707138}. All length bounds here have the hypotheses of their respective theorems. The general \v Cern\'y bound remains open in this work.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical exploration, proof development, Lean formalization, computation and preparation of the English manuscript, including this revision.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{amsv} J. Almeida, S. Margolis, B. Steinberg and M. Volkov, Representation theory of finite semigroups, semigroup radicals and formal language theory, \emph{Trans. Amer. Math. Soc.} \textbf{361} (2009), 1429--1461. \href{https://doi.org/10.1090/S0002-9947-08-04712-0}{doi:10.1090/S0002-9947-08-04712-0}.
+\bibitem{ar} J. Almeida and E. Rodaro, Semisimple synchronizing automata and the Wedderburn--Artin theory, \emph{Int. J. Found. Comput. Sci.} \textbf{27} (2016), 127--145. \href{https://doi.org/10.1142/S0129054116400037}{doi:10.1142/S0129054116400037}.
+\bibitem{brown} W. P. Brown, Generalized matrix algebras, \emph{Canad. J. Math.} \textbf{7} (1955), 188--190. \href{https://doi.org/10.4153/CJM-1955-023-2}{doi:10.4153/CJM-1955-023-2}.
+\bibitem{as} J. Almeida and B. Steinberg, Matrix mortality and the \v Cern\'y--Pin conjecture, \href{https://doi.org/10.1007/978-3-642-02737-6_5}{doi:10.1007/978-3-642-02737-6\_5} (2009). Numbering follows the \href{https://cmup.fc.up.pt/cmup/jalmeida/preprints/Almeida-Steinberg-Matrix_mortality_and_Cerny-Pin_conjecture.pdf}{author preprint}.
+\bibitem{bg} T. Banakh and V. Gavrylkiv, Difference bases in cyclic groups, \href{https://arxiv.org/pdf/1702.02631}{arXiv:1702.02631}, Theorem~3.4.
+\bibitem{bose} R. C. Bose, An affine analogue of Singer's theorem, \emph{J. Indian Math. Soc.} \textbf{6} (1942), 1--15.
+\bibitem{bc} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} \textbf{37} (1962/63), 141--147.
+\bibitem{eriksson} L. Eriksson, Fibre-resolved skew-Bollobas reset bounds for synchronizing automata, working paper, \href{https://airr.science/papers/ARR-2026-2FYK1PVW069KKRQF/versions/v2/}{AIRR.SCIENCE, ARR-2026-2FYK1PVW069KKRQF, v2} (2026).
+\bibitem{griggs} T. S. Griggs, Steiner triple systems and their close relatives, \emph{Quasigroups Related Systems} \textbf{19} (2011), 23--68.
+\bibitem{hiller} H. Hiller, The crystallographic restriction in higher dimensions, \emph{Acta Crystallogr. A} \textbf{41} (1985), 541--544. \href{https://doi.org/10.1107/S0108767385001180}{doi:10.1107/S0108767385001180}.
+\bibitem{ingleton} A. W. Ingleton, The rank of circulant matrices, \emph{J. London Math. Soc.} \textbf{31} (1956), 445--460. \href{https://doi.org/10.1112/jlms/s1-31.4.445}{doi:10.1112/jlms/s1-31.4.445}.
+\bibitem{lam} T. Y. Lam and K. H. Leung, On vanishing sums for roots of unity, \href{https://arxiv.org/abs/math/9511209}{arXiv:math/9511209}.
+\bibitem{magic} S. Kreczman, L. Prigioniero, E. Rowland and M. Stipulanti, Magic numbers in periodic sequences, \emph{WORDS 2023}. \href{https://doi.org/10.1007/978-3-031-33180-0_16}{doi:10.1007/978-3-031-33180-0\_16}. Numbering follows \href{https://arxiv.org/pdf/2304.03268v2}{arXiv:2304.03268v2}.
+\bibitem{msrhodes} S. Margolis and B. Steinberg, On the minimal faithful degree of Rhodes semisimple semigroups, \href{https://arxiv.org/pdf/2302.06539v3}{arXiv:2302.06539v3}, Appendix~A.
+\bibitem{msdim} V. Mazorchuk and B. Steinberg, Effective dimension of finite semigroups, \emph{J. Pure Appl. Algebra} \textbf{216} (2012), 2737--2753. \href{https://arxiv.org/abs/1107.1413}{arXiv:1107.1413}.
+\bibitem{rod} E. Rodaro, A bound for the shortest reset words for semisimple synchronizing automata via the packing number, \emph{J. Algebraic Combin.} \href{https://doi.org/10.1007/s10801-018-0851-1}{doi:10.1007/s10801-018-0851-1}. \href{https://arxiv.org/pdf/1711.00651}{arXiv:1711.00651}.
+\bibitem{stein} B. Steinberg, A theory of transformation monoids. Combinatorics and representation theory, \emph{Electron. J. Combin.} \textbf{17} (2010), R164. \href{https://arxiv.org/pdf/1004.2982}{arXiv:1004.2982}.
+\bibitem{rv} E. Rodaro and R. Venturi, The hereditariness problem for the \v Cern\'y conjecture, \emph{European J. Combin.} (2026), article 104388. \href{https://doi.org/10.1016/j.ejc.2026.104388}{doi:10.1016/j.ejc.2026.104388}. Numbering here follows \href{https://arxiv.org/html/2509.17992v2}{arXiv:2509.17992v2}.
+\bibitem{rvnew} E. Rodaro and R. Venturi, On the structure of possible minimal counterexamples to the \v Cern\'y conjecture, \href{https://arxiv.org/html/2612.02285v1}{arXiv:2612.02285v1} (2026).
+\bibitem{ss} M. H. Shahzamanian and B. Steinberg, Simplicity of augmentation submodules for transformation monoids, \emph{Algebr. Represent. Theory}. \href{https://doi.org/10.1007/s10468-020-09977-7}{doi:10.1007/s10468-020-09977-7}.
+\bibitem{somlai} G. Somlai, A new proof of R\'edei's theorem on the number of directions, \emph{Arch. Math.} \textbf{122} (2024), 575--580. \href{https://doi.org/10.1007/s00013-024-01979-x}{doi:10.1007/s00013-024-01979-x}.
+\bibitem{su} X. Su, A simple circular automaton without invariant lines and a strongly connected quasi-simple family, \href{https://hexagonmath.org/2612.00308v1}{Hexagon 2612.00308v1} (2026).
+\bibitem{venturi} R. Venturi, Simplicity and irreducibility in circular automata, \emph{Semigroup Forum} (2026). \href{https://doi.org/10.1007/s00233-026-10664-0}{doi:10.1007/s00233-026-10664-0}. Numbering and statements here follow \href{https://arxiv.org/html/2511.16611v2}{arXiv:2511.16611v2}.
+\end{thebibliography}
+\end{document}

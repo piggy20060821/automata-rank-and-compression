@@ -1,0 +1,20 @@
+m 1 L 8 n 9 tested 6 sc 4 sync 3 A 9 C 8 min 5 port 2
+A 10,00 at 0
+C 10,00 at 1
+M 11,10
+P 11,10
+m 2 L 8 n 10 tested 351 sc 147 sync 124 A 10 C 9 min 9 port 3
+A 210,100 at 1
+C 120,010 at 1
+M 120,010
+P 201,200
+m 3 L 8 n 11 tested 32640 sc 10476 sync 9978 A 19 C 11 min 11 port 6
+A 1003,0231 at 0
+C 0231,2330 at 0
+M 0231,2330
+P 1203,3320
+m 4 L 8 n 12 tested 4881250 sc 1277160 sync 1250208 A 21 C 12 min 12 port 8
+A 42320,34210 at 2
+C 42310,34110 at 4
+M 42120,34210
+P 12004,43410
