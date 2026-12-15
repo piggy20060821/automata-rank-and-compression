@@ -2,31 +2,41 @@
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-Four related problems concern how a word changes the set of possible states of a deterministic automaton. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+These four preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+
+The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below point to the archived versions released on 15 December 2026.
 
 ### [Ordered pairs and a uniform cubic bound for minimum-rank words](ordered-pairs-rank-bounds/)
 
-A uniform leading coefficient of 12998/90000 for words reaching minimum rank, with a quadratic remainder. A separate estimate concerns the first compression of a subset.
+A complete deterministic automaton on n states admits a word of minimum rank of length at most (12998/90000)n³ + O(n²), uniformly over alphabets. This improves the leading term for reset words. The proof has a large quadratic remainder.
 
-[PDF · 11 pages](ordered-pairs-rank-bounds/paper/ordered-pairs-rank-bounds.pdf) · [LaTeX](ordered-pairs-rank-bounds/paper/main.tex) · [Lean](ordered-pairs-rank-bounds/code/Proofs/RankBounds.lean) · [Replay log](ordered-pairs-rank-bounds/verification/lean.log)
+[PDF · 11 pages](ordered-pairs-rank-bounds/paper/ordered-pairs-rank-bounds.pdf) · [DOI 10.5281/zenodo.25242615](https://doi.org/10.5281/zenodo.25242615) · [Download source archive](https://zenodo.org/records/25242615/files/ordered-pairs-rank-bounds-lean-sources.zip?download=1) · [LaTeX](ordered-pairs-rank-bounds/paper/main.tex)
+
+[76 Lean modules](ordered-pairs-rank-bounds/code/Proofs/RankBounds.lean) · [Rank threshold](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L55) · [Reset words](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L84) · [Replay log](ordered-pairs-rank-bounds/verification/lean.log)
 
 ### [A monolith obstruction and sharp rank bounds for finite automata](monolith-ranks-and-radicals/)
 
-A proper monolith rules out a simple complex augmentation algebra. A binary circular example is irreducible and has exactly the ranks 1, 3 and 8.
+A proper monolith obstructs simplicity of the complex augmentation algebra. An irreducible eight-state binary circular automaton has exactly the word ranks 1, 3 and 8. The paper also establishes sharp order bounds and studies radical products.
 
-[PDF · 38 pages](monolith-ranks-and-radicals/paper/monolith-ranks-and-radicals.pdf) · [LaTeX](monolith-ranks-and-radicals/paper/main.tex) · [Lean](monolith-ranks-and-radicals/code/Proofs/CircularAutomata.lean) · [Replay log](monolith-ranks-and-radicals/verification/lean.log)
+[PDF · 38 pages](monolith-ranks-and-radicals/paper/monolith-ranks-and-radicals.pdf) · [DOI 10.5281/zenodo.25242807](https://doi.org/10.5281/zenodo.25242807) · [Download source archive](https://zenodo.org/records/25242807/files/monolith-ranks-and-radicals-lean-sources.zip?download=1) · [LaTeX](monolith-ranks-and-radicals/paper/main.tex)
+
+[52 Lean modules](monolith-ranks-and-radicals/code/Proofs/CircularAutomata.lean) · [Monolith obstruction](monolith-ranks-and-radicals/code/Proofs/ProperMonolith102.lean#L50) · [Eight-state witness](monolith-ranks-and-radicals/code/Proofs/EightIrreducible103.lean#L73) · [Replay log](monolith-ranks-and-radicals/verification/lean.log)
 
 ### [Avoiding a state by counting suffix images](avoiding-a-state/)
 
-A shortest word omitting at least one point of an avoidable target set has a quadratic bound with leading coefficient 2(1 − ln 2).
+If a word can omit at least one member of a nonempty target set P from its image, there is one of length at most 2(1 − ln 2)N² + N + 2, where N = n − |P| + 1. No connectivity assumption is needed.
 
-[PDF · 5 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [LaTeX](avoiding-a-state/paper/main.tex) · [Lean](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Replay log](avoiding-a-state/verification/lean.log)
+[PDF · 5 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [DOI 10.5281/zenodo.25242850](https://doi.org/10.5281/zenodo.25242850) · [Download source archive](https://zenodo.org/records/25242850/files/avoiding-a-state-lean-sources.zip?download=1) · [LaTeX](avoiding-a-state/paper/main.tex)
+
+[11 Lean modules](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Target set](avoiding-a-state/code/Proofs/General112.lean#L101) · [One state](avoiding-a-state/code/Proofs/General112.lean#L120) · [Replay log](avoiding-a-state/verification/lean.log)
 
 ### [A one-quarter bound for merging a specified state](merging-a-specified-state/)
 
-In a strongly connected synchronizing automaton, one specified state merges with some other state in at most n²/4 + O(n^(5/3)) letters.
+In a strongly connected synchronizing automaton, a specified state merges with some other initial state in n²/4 + O(n^(5/3)) letters. A separate square-root estimate can give a better bound at finite sizes.
 
-[PDF · 6 pages](merging-a-specified-state/paper/merging-a-specified-state.pdf) · [LaTeX](merging-a-specified-state/paper/main.tex) · [Lean](merging-a-specified-state/code/Proofs/MergingState.lean) · [Replay log](merging-a-specified-state/verification/lean.log)
+[PDF · 6 pages](merging-a-specified-state/paper/merging-a-specified-state.pdf) · [DOI 10.5281/zenodo.25242883](https://doi.org/10.5281/zenodo.25242883) · [Download source archive](https://zenodo.org/records/25242883/files/merging-a-specified-state-lean-sources.zip?download=1) · [LaTeX](merging-a-specified-state/paper/main.tex)
+
+[33 Lean modules](merging-a-specified-state/code/Proofs/MergingState.lean) · [One-quarter estimate](merging-a-specified-state/code/Proofs/Quarter113.lean#L88) · [Square-root estimate](merging-a-specified-state/code/Proofs/Quadratic113.lean#L95) · [Replay log](merging-a-specified-state/verification/lean.log)
 
 ## Checking a theorem
 
@@ -41,7 +51,11 @@ python3 -B verify.py
 
 The verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-The bounds here leave the general quadratic Černý conjecture open. Each article explains which statements have accompanying formal proofs. OpenAI Codex assisted with the research, proof development, formalization, computations and writing.
+The four projects contain 172 local module copies, including 153 distinct Lean source files. For a map of the formalized statements, open the relevant article directory. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+
+## Provenance
+
+OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. Human review covered the problem and main theorem statements. The detailed proofs and Lean sources have not been checked by a human. The repository includes kernel replay logs and separate finite checks.
 
 ## License
 
