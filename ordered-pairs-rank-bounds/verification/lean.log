@@ -1,0 +1,215 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Connected104
+Checking Moment115
+Checking Plan114
+Checking Exit104
+Checking Tangents114
+'Cerny114.Plan.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reach105
+Checking Tail114
+'Cerny114.Plan.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Band114
+'Cerny114.Plan.low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Minimum106
+Checking Radii110
+Checking Rows105
+Checking Suffix112
+Checking Bipartite114
+Checking Columns114
+Checking Common110
+Checking Cuts106
+'Cerny106.Minimum.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Drop112
+Checking Start114
+'Cerny114.Plan.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Holes106
+'Cerny106.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orders114
+'Cerny114.Colored.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prices114
+Checking Shell110
+Checking Cascade110
+Checking Dyadic117
+Checking Frankl114
+Checking Total114
+'Cerny114.Plan.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ledger117
+Checking Selection110
+Checking Trace114
+'Cerny114.Trail.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Inside114
+Checking Path110
+Checking Records117
+Checking Calm114
+Checking Colours117
+Checking Peel117
+Checking Schedule110
+Checking Bin117
+Checking Labels114
+Checking Partition117
+Checking Payment110
+'Cerny110.Windows.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny110.Chain.from_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny110.Chain.short_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Regions117
+Checking Scale110
+Checking Slack114
+'Cerny114.Stable.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slice117
+Checking Adaptive117
+'Cerny117.Run.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Count114
+'Cerny114.Stable.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Errors117
+Checking Finite110
+'Cerny110.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking First117
+Checking Motion117
+Checking Rank110
+'Cerny110.Tests.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny110.force_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Singles114
+'Cerny114.Stable.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Interior117
+'Cerny117.moving_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny117.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Palette117
+Checking Split110
+Checking Star115
+'Cerny115.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Thresholds114
+Checking Combine110
+'Cerny110.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gaps114
+'Cerny114.Prices.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shared115
+'Cerny115.Reserve.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slots117
+Checking Arcs115
+Checking Bill114
+'Cerny114.Prices.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ordered117
+Checking Restrict110
+Checking Channel117
+'Cerny117.Channel.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finite114
+'Cerny114.connected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Groups117
+'Cerny117.Slice.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rank114
+'Cerny114.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny114.thirteen_ninetieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny114.reset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Series117
+'Cerny117.Sparse.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Linear117
+'Cerny117.compress_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Add117
+Checking Two117
+Checking Cover117
+'Cerny117.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reach117
+'Cerny117.first_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RankBounds
+Cerny114.uniform.{u, v} :
+  ∃ U,
+    ∀ {Q : Type u} {A : Type v} [inst : Fintype Q] [inst_1 : DecidableEq Q] (δ : A → Q → Q) (r : ℕ),
+      (∃ z, (Cerny105.out δ z).card ≤ r) →
+        ∃ w, 90000 * w.length ≤ 12998 * Fintype.card Q ^ 3 + U * Fintype.card Q ^ 2 ∧ (Cerny105.out δ w).card ≤ r
+Cerny114.reset_bound.{u, v} :
+  ∃ N,
+    ∀ {Q : Type u} {A : Type v} [inst : Fintype Q] (δ : A → Q → Q),
+      N ≤ Fintype.card Q →
+        (∃ z q, ∀ (x : Q), List.foldl (fun s a => δ a s) x z = q) →
+          ∃ w, 90 * w.length ≤ 13 * Fintype.card Q ^ 3 ∧ ∃ q, ∀ (x : Q), List.foldl (fun s a => δ a s) x w = q
+Cerny117.first_linear.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {X : Finset Q}
+  {v : List A} {j h e : ℕ} [Fintype Q] (P : Cerny115.Reserve δ v e) (drop : ∃ w, (Cerny105.go δ X w).card < X.card)
+  (enough : Fintype.card Q ≤ j * (e + 1)) (err : (2 * e + 1) * Fintype.card Q ≤ h * h) (scale : 4 * e + 1 ≤ h)
+  (z : (Cerny105.out δ v).card - 2 * X.card ≤ h) (hn : h ≤ Fintype.card Q) :
+  ∃ w,
+    (Cerny105.go δ X w).card < X.card ∧
+      w.length ≤
+        (Fintype.card Q - (Cerny105.out δ v).card) ^ 2 + 6292318 * h * Fintype.card Q + Cerny115.window Q v * (j + 1)
+'Cerny114.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny114.thirteen_ninetieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny114.reset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny117.Sparse.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny117.first_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+All local sources compiled with warnings fatal.
+replaying Add117
+replaying Adaptive117
+replaying Band114
+replaying Arcs115
+replaying Bin117
+replaying Bill114
+replaying Calm114
+replaying Bipartite114
+replaying Channel117
+replaying Cascade110
+replaying Columns114
+replaying Colours117
+replaying Common110
+replaying Combine110
+replaying Count114
+replaying Connected104
+replaying Cuts106
+replaying Cover117
+replaying Dyadic117
+replaying Drop112
+replaying Exit104
+replaying Errors117
+replaying Finite114
+replaying Finite110
+replaying Frankl114
+replaying First117
+replaying Groups117
+replaying Gaps114
+replaying Inside114
+replaying Holes106
+replaying Labels114
+replaying Interior117
+replaying Linear117
+replaying Ledger117
+replaying Moment115
+replaying Minimum106
+replaying Ordered117
+replaying Motion117
+replaying Palette117
+replaying Orders114
+replaying Path110
+replaying Partition117
+replaying Peel117
+replaying Payment110
+replaying Prices114
+replaying Plan114
+replaying Rank110
+replaying Radii110
+replaying RankBounds
+replaying Rank114
+replaying Reach117
+replaying Reach105
+replaying Regions117
+replaying Records117
+replaying Rows105
+replaying Restrict110
+replaying Schedule110
+replaying Scale110
+replaying Series117
+replaying Selection110
+replaying Shell110
+replaying Shared115
+replaying Slack114
+replaying Singles114
+replaying Slots117
+replaying Slice117
+replaying Star115
+replaying Split110
+replaying Suffix112
+replaying Start114
+replaying Tangents114
+replaying Tail114
+replaying Total114
+replaying Thresholds114
+replaying Two117
+replaying Trace114
+Kernel replay complete for 76 local modules. Package dependencies from cache.

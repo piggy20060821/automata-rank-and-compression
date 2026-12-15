@@ -1,0 +1,442 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hmargin=1in,top=.89in,bottom=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordered pairs and a uniform cubic bound for minimum-rank words},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Fp}[2]{\binom{#1-#2+2}{2}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\egap}{\mathcal E}
+\newcommand{\word}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000
+\begin{document}
+\begin{center}
+{\LARGE Ordered pairs and a uniform cubic bound\\[3pt] for minimum-rank words\par}
+\vspace{.65em}
+Xinping Su\\[-1pt]
+\small Independent researcher, Wuhan, China\\[-1pt]
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\\[4pt]
+14 December 2026
+\end{center}
+
+\begin{abstract}
+Every complete deterministic automaton on \(n\) states has a word of minimum rank of length at most \((12998/90000)n^3+O(n^2)\), uniformly in the alphabet. This gives a reset bound strictly below \(13n^3/90\) for all sufficiently large \(n\). On a shortest path compressing a set, we order the pairs that merge by their exact remaining distances. Each pair supplies a new cut of the earlier pairs. Counting inside a short word's image yields a saving in the Frankl--Pin bound even below half the size of that image. We also give a separate two-image argument with an error linear in the deficit from half. Both bounds are formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Reset words, minimum rank, synchronizing automata.\quad\textit{MSC 2020.} 68Q45, 20M35.}
+
+\section{Introduction}\label{sec:results}
+A letter acts by a total map on a nonempty finite set \(Q\). A word acts from left to right, with the empty word acting identically. Write \(n=|Q|\), \(Xw=\{xw:x\in X\}\) and \(\rk(w)=|Qw|\). Put \(\rho=\min_w\rk(w)\). A word of rank one is a reset word. For every integer \(s\ge\rho\) put \(T_s=\min\{|w|:\rk(w)\le s\}\).
+
+\begin{theorem}\label{main}
+There is an absolute constant \(U\) such that for every action as above and every \(s\ge\rho\),
+\[
+    90000\,T_s\le12998\,n^3+U n^2 .
+\]
+The bound applies in particular to \(T_\rho\), and to the reset threshold when \(\rho=1\).
+\end{theorem}
+There is no connectivity hypothesis. All lengths count the original letters. The quantifier over \(s\) can equivalently be replaced by \(s=\rho\). Tracking the thresholds separately lets us replace words at intermediate steps and pass over ranks which never occur.
+
+\paragraph{Comparison.}
+For synchronizing automata Hong~\cite[Theorem~1.1]{hong} obtained a uniform coefficient \(7/48\) with a lower-order remainder. Borisov~\cite[Theorem~1.1]{borisov} gave a strict improvement. Tanaka~\cite[Theorem~3.1]{tanaka} gives \(7/48-121/10^{15}\) with a quadratic remainder. Our coefficient is smaller, with
+\[
+      \frac{7}{48}-\frac{12998}{90000}=\frac{127}{90000}.
+\]
+The remainder in our proof is very large. The comparison concerns the leading term.
+
+\paragraph{The source of the saving.}
+Suppose that a short word has image \(Y\) of size \(r\). A set of \(b\) states is to be compressed, meaning that its size should strictly decrease. On a shortest compression path mark one pair of states at every step. If \(M\) marks lie entirely in \(Y\), we can replace the usual first-compression bound by
+\begin{equation}\label{intro}
+   \Fp{n}{b}-\Fp{r}{b}+M \qquad (2\le b\le r).
+\end{equation}
+This is useful only if we can bound \(M\). The main point is that the path itself supplies a sequence of cuts. When a mark is considered, both its endpoints are on the same side, but most earlier edges cross the cut. The cut may change completely at the next mark. A recursive graph argument gives a bound on \(M\) small enough to retain a positive saving on an interval below \(r/2\).
+
+\begin{center}
+  \includegraphics[width=.97\linewidth]{profile.pdf}\\[-2pt]
+  \parbox{.965\linewidth}{\small\textbf{Figure 1.} Leading first-compression estimates for \(r/n=0.78\). The green line uses the smaller of the ordinary and discounted bounds in \eqref{local}. The separate bound for larger sets is omitted.}
+\end{center}
+
+\paragraph{Background and scope.}
+The classical compression bound comes from the set-pairs method of Frankl and Pin~\cite{frankl,pin}. Kisielewicz, Kowalski and Szyku{\l}a~\cite[Theorem~1]{kks} subtract a length of a sequence supported on a specified family of compressible pairs and pay the family's synchronizing height. Here the price in \eqref{intro} counts the pairs used on the chosen path. Some pairs in \(Y\) may never merge. The proof uses Hong's short images and degree transport~\cite[\S\S3--5]{hong}, as well as the avoidance and rank-raising arguments of Szyku{\l}a and Shitov~\cite{szy,shitov}. The earlier improvement of Borisov also exploits common neighbors and two time scales~\cite[\S3]{borisov}.
+
+Theorem~\ref{main} is cubic. It leaves open the quadratic bound \((n-1)^2\) of \v Cern\'y's conjecture~\cite{cerny}. Section~\ref{linear} gives a further local estimate. Its proof uses more of the graph of short merges, and it does not enter the coefficient in Theorem~\ref{main}.
+
+\section{Counting the pairs on a compression path}
+
+For states \(x,y\) let \(d(x,y)\) be the least length of a word merging them, with value \(+\infty\) if they never merge. In particular \(d(x,x)=0\). Fix a shortest compression word of length \(L\) for a set \(X\) of size \(b\). For \(0\le t<L\), let \(X_t\) be its image after the first \(L-1-t\) letters. Then \(|X_t|=b\) and no word of length at most \(t\) compresses \(X_t\). Choose a pair \(e_t\) in \(X_t\) merged by the last \(t+1\) letters. Its distance is exactly \(t+1\), so the pairs are distinct.
+
+\begin{lemma}[Reserving a set]\label{discount}
+For any \(r\)-set \(Y\) with \(r\ge b\), put \(M=|\{t:e_t\subseteq Y\}|\). Then
+\[
+ L+\Fp{r}{b}\le \Fp{n}{b}+M.
+\]
+Also \(L\le\Fp{n}{b}\).
+\end{lemma}
+\begin{proof}
+A sequence of \(b\)-sets with a marked pair in each has length at most \(\Fp{n}{b}\) if no later mark lies in an earlier set. To see this directly, label the states by distinct rationals \(a_q\). To a set \(T\) assign the symmetric polynomial
+\[
+    p_T(u)p_T(v),\qquad p_T(u)=\prod_{q\notin T}(u-a_q).
+\]
+Evaluation at \((a_x,a_y)\) is nonzero exactly for \(\{x,y\}\subseteq T\). Evaluating the rows at their marks gives a triangular matrix with nonzero diagonal. The space of symmetric polynomials of degree at most \(n-b\) in each variable has dimension \(\Fp{n}{b}\).
+
+The rows \((X_t,e_t)\) in \emph{decreasing} order of \(t\) have the required property, by the resistance of \(X_t\). This proves the ordinary bound. Delete the \(M\) rows marked in \(Y\). Choose \(b-2\) fixed points of \(Y\) and prepend the rows obtained by adjoining and marking each pair of the remaining points of \(Y\). These rows respect the condition among themselves. No later mark is contained in \(Y\). This proves the discount.
+\end{proof}
+
+\paragraph{A five-state example.}
+On \(\mathbb Z/5\mathbb Z\) let \(a\) add one and let \(b'\) fix all states except \(4\), which goes to \(0\). Take \(Y=Qb'\) and \(X=\{0,2,3\}\). The word \(a^2b'\) compresses \(X\), whereas none of \(X,Xa,Xb'\) contains both \(4\) and \(0\), so three steps are necessary. In reading order the marks can be \(\{2,3\},\{3,4\},\{4,0\}\). Only the first is in \(Y\), so \(M=1\). The synchronizing height of all pairs in \(Y\) is ten. For a short check, the distances in lexicographic order on all ten pairs in \(Q\) are
+\(5,10,7,1,4,9,6,3,8,2\).
+They satisfy the recursion of one plus the smaller successor distance, with distance zero on the diagonal.
+
+For the next lemma the order is reversed. We use \emph{increasing} \(t\), so that all earlier marks are already mergeable by time \(t\).
+
+\begin{lemma}[Changing cuts]\label{ordered}
+Let distinct edges on \(r\) vertices be ordered. For each edge there is a positive side containing both endpoints. Up to and including this edge, suppose at most \(d^2\) edges have ends of the same sign, and at most \(l\) positive-positive edges are incident with each of its two endpoints. Here \(d\ge1,l\ge0\) are integers. There are at most \(r(d+l)\) edges.
+\end{lemma}
+\begin{proof}
+The assertion is immediate for \(r\le2d\) or for no edges. Otherwise keep only edges crossing the last cut, losing at most \(d^2\). For subsets \(A,B\) of the resulting parts put \(a=|A|\), \(b'=|B|\). If \(\max(a,b')\ge d\), the retained edges between them number at most
+\begin{equation}\label{rect}
+      (d+l)(a+b')-d^2 .
+\end{equation}
+We induct on \(a+b'\). When \(\min(a,b')\le d\), use \(ab'\) and \((a-d)(b'-d)\le0\). When both sizes exceed \(d\), a vertex of degree at most \(d+l\) can be removed by induction.
+
+In the remaining case let \(xy\) be the last edge between \(A\) and \(B\), with \(x\in A\), \(y\in B\). Use its positive side. Write \(A_+,A_-\) and \(B_+,B_-\) for the two splits. Each endpoint has at least \(d\) negative neighbors. Thus \(|B_-|,|A_-|\ge d\), and \(A_+,B_+\) are nonempty. Apply induction to \((A_+,B_-)\) and \((A_-,B_+)\). Their vertex sets are disjoint and together account for all the vertices. The other edges are monochromatic and cost at most \(d^2\) in total, since \(xy\) was the last edge under consideration. This leaves one subtraction of \(d^2\), proving \eqref{rect}. At the root the subtraction pays for the edges discarded at the start.
+\end{proof}
+
+\begin{center}
+  \includegraphics[width=.97\linewidth]{regions.pdf}\\[-2pt]
+  \parbox{.965\linewidth}{\small\textbf{Figure 2.} At a recursive step the current edge is the pivot \(xy\). Its cut partitions the fixed bipartite rectangle. The two off-diagonal rectangles each retain the subtraction in \eqref{rect}.}
+\end{center}
+
+\section{Moving neighborhoods into a short image}\label{moving}
+Assume strong connectivity. For \(U\subseteq Q\) and \(x\in Q\) put
+\[
+ N_t^U(x)=\{y\in U:d(x,y)\le t\},\qquad K_U(t)=\max_{x\in U}|N_t^U(x)|
+\]
+for \(U\ne\varnothing\). Merging words may leave \(U\). Fix a word \(v\) of length \(\ell\), set \(Y=Qv\), \(r=|Y|\), \(C=n-r\), and suppose
+\begin{equation}\label{stable}
+       |Qw|\ge r-e \quad\text{whenever}\quad |w|\le3\ell+n .
+\end{equation}
+For every positive integer \(J\) one can arrange \eqref{stable} with \(e=\lfloor n/J^2\rfloor\) and \(\ell\le4^{J^2}n\). Start with the empty word. If the condition fails, replace the word by a witness. Each replacement lowers the rank by at least \(e+1\), so there are fewer than \(J^2\) replacements. The lengths grow by at most the recursion \(\ell\mapsto3\ell+n\).
+
+Write \(K(t)=K_Y(t)\) and \(B=2\ell+n\). Call a time \(t\) regular if \(t\ge B\) and \(K(t)\le K(t-B)+e\). At most \(B(1+n/(e+1))\) of the times \(0,\ldots,L-1\) are exceptional, since the sum of increments for \(t\ge B\) is at most \(Bn\).
+
+\begin{lemma}\label{move}
+For a regular time define \(S_t=\{y\in Y:yv\in X_t v\}\). Write \(S=S_t\), \(K=K(t)\). Then \(|S|\ge b-e\), and for every \(x\in S\)
+\[
+    |N_t^Y(x)\setminus S|\ge K-2e-1,\qquad |N_t^Y(x)\cap S|\le2e+1 .
+\]
+The number of directed incidences \((x,y)\), \(x\in Y\), \(y\in N_t^Y(x)\), of equal sign for the cut \(S\) is at most
+\begin{equation}\label{mono}
+     \pos{r-2b}K+2(3e+1)n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(t\ge\ell\), \(|X_t v|=b\). Also \(|Yv|\ge r-e\) by \eqref{stable}. Both sets lie in \(Y\), giving the size assertion. Choose \(z\in Y\) of maximum closed degree at time \(t-B\). From \(xv\) reach a \(v\)-preimage of \(z\) by a word \(u\) of length at most \(n-1\). Write \(w=vuv\). We have \(xw=z\), \(|w|\le B\), and \(|Yw|\ge r-e\) by applying \eqref{stable} to \(vw\).
+
+Among the old neighbors of \(z\) other than \(z\), at least \(K-2e-1\) belong to \(Yw\). Take one preimage \(y\in Y\) of each through \(w\). Then \(d(x,y)\le t\). If \(y\in S\), choose \(p,q\in X_t\) with \(pv=xv\) and \(qv=yv\). They are distinct, since \(pw=z\ne yw=qw\), yet \(w\) followed by the old merging word would compress \(X_t\) in at most \(t\) steps. This contradiction proves the neighborhood estimates.
+
+There are at most \(rK\) directed incidences. From \(S\) to its complement there are at least \(|S|(K-2e-1)\ge bK-(3e+1)n\). Subtract both directions to get \eqref{mono}.
+\end{proof}
+
+
+\begin{proposition}\label{first}
+Choose \(k\ge e+1\) with \(k^2\ge(e+1)n\), and put \(H=B(1+n/(e+1))\). For \(2\le b\le r\) a shortest compression has length
+\begin{align}
+ L&\le \min\left\{\frac{(n-b)^2}{2},\
+ \frac{(n-b)^2-(r-b)^2}{2}+r\sqrt{\frac{\pos{r-2b}(r-b)}{2}}\right\}
+       +O(nk+H). \label{local}\\
+ L&\le C^2+O(nk+H) \qquad\text{if }2b\ge r+2k . \label{large}
+\end{align}
+The implied constants are absolute.
+\end{proposition}
+\begin{proof}
+Keep only regular marks in \(Y\). At their times \(S_t\) contains both ends. In particular \(K\le r-b+3e+1\), by Lemma~\ref{move} and \(|S_t|\ge b-e\). The older marks in \(Y\) occur in the neighbor lists in both directions. Thus, including the current mark, the number of monochromatic marks is at most
+\[
+     \frac12\pos{r-2b}(r-b)+6(e+1)n.
+\]
+At either endpoint the number of incident positive-positive marks is at most \(2e+2\). Use Lemma~\ref{ordered} with \(d\) the ceiling of the square root of the displayed bound. Restoring at most \(H\) marks gives
+\[
+       M\le r\sqrt{\pos{r-2b}(r-b)/2}+O(nk+H).
+\]
+Lemma~\ref{discount} gives \eqref{local}, including the linear errors in the binomial coefficients.
+
+For \eqref{large} the incidence calculation before truncation gives
+\((2b-r)K\le2(3e+1)n\) at \emph{every} regular time, whether or not the mark lies in \(Y\). Thus \(K\le3k\). If there is no regular time, \(L\le H\). Otherwise take the last one, \(t\), and count pairs mergeable by \(s=t-n\). At most \(H+n+1\) marks have larger distance.
+
+Call a source single if it is the only point in its \(v\)-fiber. At most \(2C\) sources are not single, since a fiber of size \(m\ge2\) contributes \(m-1\) to \(C\). For each \(x\in Q\), take a word \(u\) of length at most \(n-1\) sending some point of \(Y\) to \(x\). Then \(|Yuv|\ge r-e\) by \eqref{stable}. Hence \(Yu\) misses at most \(C+e\) points and at most \(e\) single sources. In \(Yu\) at most \(K\) points can merge with \(x\) by time \(s\), since they pull back through \(u\) to distinct neighbors in \(Y\) by time \(t\). The closed degree in \(Q\) is therefore at most \(C+e+K\) and the number of single neighbors at most \(e+K\). Summing degrees, using symmetry for the contribution of single sources, gives at most
+\[
+       n(e+K)+2C(C+e+K)\le 2C^2+12nk .
+\]
+Each earlier pair costs two incidences. This proves \eqref{large}.
+\end{proof}
+
+\section{Adding actual rank prices}\label{prices}
+
+Choose any attainable target \(s\), with \(\rho\le s\le n\). For \(0\le q\le n\) use
+\[
+    \lambda(q)=T_{\max(n-q,s)},\qquad
+    \Delta_q=\lambda(q+1)-\lambda(q)\quad(q<n).
+\]
+Then \(\lambda(0)=0\) and \(\sum_q\Delta_q=T_s\). When \(\Delta_q>0\), a word attaining \(\lambda(q)\) has rank exactly \(n-q>s\), and its image is compressible by a word of rank at most \(s\). A first compression of that image bounds \(\Delta_q\). We may also prepend a word that removes a whole fiber of the current word. These inequalities use actual prices. No compatibility of the words attaining successive prices is required.
+
+\begin{lemma}[A cutoff for the initial ranks]\label{gate}
+Let \(C\le a\le n/2\) be integers. There is \(h\in[C,a]\) with
+\[
+  \lambda(h)\le\ell+(h-C)(2a+1),\qquad
+  \Delta_q\le\lambda(h)+n+1\quad(h\le q<a).
+\]
+\end{lemma}
+\begin{proof}
+Since \(\lambda(C)\le\ell\), take the first \(h\) in this range with \(\Delta_h>2a+1\), or take \(h=a\) if none occurs before \(a\). Only \(h<a\) needs consideration. Write \(g\) for a word attaining \(\lambda(h)\) and \(T=Qg\). No word of length at most \(2a+1\) compresses \(T\).
+
+Consider \(h\le q<a\) with \(\Delta_q>0\). Let \(f\) attain \(\lambda(q)\). Its set \(P\) of single sources has size at least \(n-2q>0\). If some word misses at least one point of \(P\) in its full image, the avoid-or-compress argument~\cite[Lemma~2]{szy} gives a word \(u\) of length at most \(n-|P|+1\) with \(P\nsubseteq Tu\) or \(|Tu|<|T|\).
+
+Here is the dimension argument including the boundary cases. If both alternatives fail for all words up to that length, the row vectors obtained from the indicator of \(T\) by the transition matrices have entry one on \(P\) throughout this range. Their affine span has dimension at most \(n-|P|\). Starting with dimension zero, the increasing spans must stabilize on two consecutive levels. The stabilized affine space is invariant under each letter, contradicting the assumed absence of a point of \(P\) from some full image. This proves the alternative. Since \(n-|P|+1\le 2q+1\), compression of \(T\) is impossible. The product \(guf\) removes an output of \(f\), as in Shitov~\cite[Theorem~2]{shitov}. This proves the stated gap bound.
+
+Otherwise choose \(x\in P\) present in every full image. Take a word \(z\) of rank at most \(s\). Since \(Qzf\subsetneq Qf\), choose \(y\in Qf\setminus Qzf\). Send \(y\) to \(x\) by a word of length at most \(n-1\). Some point of \(Qzf\) must also go to \(x\) under this word. Thus \(Qf\) is compressed within \(n-1\) letters.
+\end{proof}
+
+\subsection{Normalization and the lower ranks}
+Fix \(J\ge2\) and choose \(v,e\) as in Section~\ref{moving}. We may use \(k=\lfloor n/J\rfloor+1+J\), since \(k>n/J+J\) and \((e+1)n\le n^2/J^2+n\). Then \(H=O_J(n)\). Write
+\[
+     c=C/n,\qquad R=r/n=1-c,\qquad x=b/n.
+\]
+In estimates for \(\Delta_{n-b}/n^2\) and their sums divided by \(n\) we suppress a total error of order
+\begin{equation}\label{error}
+                O(1/J)+O_J(1/n).
+\end{equation}
+The first constant is absolute. Indeed Proposition~\ref{first} gives this error uniformly at each \(b\le r\). The \(O(k+1)\) ranks adjoining the boundary \(2b=r\) where \eqref{large} is unavailable can be charged at the ordinary bound. All polynomial sums below differ from the indicated integrals by \(O(1/n)\), uniformly in \(c\), by bounded derivatives on each piece. The same estimate covers rounding an endpoint by one rank.
+
+For \(0\le x\le R/2\) set \(z=R-2x\). Relative to \((1-x)^2/2\), \eqref{local} saves at least
+\begin{align}
+ \max\left\{0,\frac{(R+z)^2}{8}-\frac R2\sqrt{z(R+z)}\right\}
+ &\ge R\left(\frac{\pos{5R-67z}}{72}
+             +\frac{11\pos{R-44z}}{360}\right). \label{triangles}
+\end{align}
+Indeed use \(2\sqrt{z(R+z)}\le uz+(R+z)/u\) with \(u=9/2\) and \(u=10\), and drop \(z^2/8\). The right side is the maximum of zero and the resulting two linear bounds. Integration in \(x\) gives a saving of
+\[
+     R^3\left(\frac{25}{4\cdot72\cdot67}+\frac{11}{4\cdot360\cdot44}\right)
+        =\frac{63R^3}{42880}>\frac{R^3}{700}.
+\]
+The contribution of the lower ranks is therefore at most
+\begin{equation}\label{tail}
+       B(c)=\frac{1-(1-R/2)^3}{6}-\frac{R^3}{700}.
+\end{equation}
+
+\subsection{Middle and initial ranks}
+For \(R/2\le x\le R\) the discount in \eqref{local} gives \(c(1-x-c/2)\). Above the narrow boundary interval we also have \(c^2\). When \(c\le1/2\), integration from \(R/2\) to \(1/2\) gives either of the two bounds
+\[
+      M_1(c)=c^3/2,\qquad M_2(c)=c^2(2-c)/8.
+\]
+When \(c\ge1/2\), the ranks above \(r\) cost at most \(\ell\) in total. Integration from \(R/2\) to \(R\) gives \(M_3(c)=cR(1+c)/8\), completing this case.
+
+For \(c\le1/2\) choose \(A\in[c,1/2]\), set \(a=\lfloor An\rfloor\), and take \(h\) from Lemma~\ref{gate}. The price through \(h\) is \(O_J(n^2)\). With \(t=(h-C)/n\), the remaining contribution down to \(n/2\) is at most
+\[
+    (1/2-A)c^2+(A-c-t)\min\{c^2,2At\},\qquad 0\le t\le A-c.
+\]
+Indeed apply the lemma and \eqref{large} from \(h\) to \(a\), then use \eqref{large} alone. The expression is at most
+\[
+  P_A(c)=(1/2-A)c^2+A(A-c)^2/2
+\]
+by completing the square. When \(A>0\) and \(c^2\le A(A-c)\) we may also use
+\[
+  F_A(c)=(1/2-c)c^2-c^4/(2A).
+\]
+For the latter bound the switch \(t=c^2/(2A)\) occurs before or at the maximum of the quadratic branch. The linear branch decreases thereafter.
+
+
+\subsection{A rational certificate and arbitrary actions}
+Table~1 bounds the sum of all three contributions by \(12997/90000\), up to \eqref{error}. The condition for \(F_{21/50}\) holds throughout \(0\le c\le1/4\), as is seen by testing \(c=1/4\).
+
+\begin{center}
+\small
+\textbf{Table 1.} Polynomial bounds on the leading coefficient.\\[4pt]
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\hline
+Range of \(c\) & Total polynomial \(P(c)\) & Least Bernstein coefficient\\
+\hline
+\([0,1/8]\)      & \(B+M_1+F_{21/50}\) & \(1/157500\)\\
+\([1/8,3/16]\)   & \(B+M_1+F_{21/50}\) & \(756767/1290240000\)\\
+\([3/16,1/4]\)   & \(B+M_1+F_{21/50}\) & \(26221/645120000\)\\
+\([1/4,3/10]\)   & \(B+M_1+P_{21/50}\) & \(156973/1008000000\)\\
+\([3/10,2/5]\)   & \(B+M_1+P_{1/2}\)   & \(1819/3600000\)\\
+\([2/5,1/2]\)    & \(B+M_2+P_{1/2}\)   & \(2267/3150000\)\\
+\([1/2,1]\)      & \(B+M_3\)           & \(6857/5040000\)\\
+\hline
+\end{tabular}
+\end{center}
+
+For reproducibility, on a row with endpoints \(u,v\) expand
+\[
+     \frac{12997}{90000}-P(u+(v-u)y)=\sum_{j=0}^m a_j y^j.
+\]
+Take \(m=4\) for the first three rows and \(m=3\) otherwise. The last column lists the minimum over \(0\le i\le m\) of \(\sum_{j=0}^i a_j\binom{i}{j}/\binom mj\). These are the coefficients in the basis \(\binom mi y^i(1-y)^{m-i}\), whose functions are nonnegative and sum to one on \([0,1]\). This verifies the table by rational arithmetic. For example the constant term on the first row is \(12997/90000-1213/8400=1/157500\).
+
+Choose \(J\) large enough for the absolute \(O(1/J)\) term to be at most \(1/90000\), then fix \(J\). Thus \(90000 T_s\le12998 n^3+U_0n^2\) with an absolute \(U_0\) for strongly connected actions.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For a general action let \(Q_1,\ldots,Q_m\) be the terminal strongly connected components, of orders \(n_1,\ldots,n_m\). Each is closed under all letters. Every state reaches their union in fewer than \(n\) letters. While the current image meets the outside, send one outside point into the union. This reduces the outside count at total cost at most \(n^2\).
+
+Fix a word \(z\) of rank at most \(s\). On each component in turn apply the strongly connected result to the target \(|Q_i z|\). The component's current image is a subset of \(Q_i\), and its size cannot subsequently increase. The final rank is at most \(\sum_i |Q_i z|\le s\), since the components are disjoint and closed. The sum of their squares is at most \(n^2\), and likewise for cubes. This proves the theorem with \(U=U_0+90000\).
+\end{proof}
+
+\section{A linear deficit bound from two images}\label{linear}
+
+The square root in \eqref{local} comes from using only the marked edges in Lemma~\ref{ordered}. We now use the entire graph of mergeable pairs. This gives better dependence on the distance from \(r/2\). We keep the constants explicit to make the scale of the result clear.
+
+\begin{theorem}\label{second}
+Suppose the action is strongly connected, \(Y=Qv\), \(|v|=\ell\), \(r=|Y|\), \(C=n-r\), and every word of length at most \(3\ell+4n\) has rank at least \(r-e\). Let \(X\) be any compressible \(b\)-set. Take integers \(j,h\) satisfying
+\[
+ n\le j(e+1),\qquad (2e+1)n\le h^2,\qquad
+ \max\{4e+1,r-2b\}\le h\le n .
+\]
+Then a word strictly decreasing \(|X|\) has length at most
+\begin{equation}\label{twoimages}
+ C^2+6\,292\,318\,hn+(3\ell+5n)(j+1).
+\end{equation}
+\end{theorem}
+For example one may take the ceiling of the maximum of the three lower bounds on \(h\), when this is at most \(n\). Thus the excess over \(C^2\), apart from the time-window term, is \(O(n\pos{r-2b}+n\sqrt{(e+1)n})\). This is an estimate of the order of the error. Near the boundary the smaller numerical bound may still come from Proposition~\ref{first}.
+
+\subsection{Sampling with two colourings}
+\begin{lemma}\label{sample}
+On \(m\) vertices let \(N_i(x)\) be lists of neighbors increasing by inclusion in \(i\), of size at most \(K_i\le m\). At each time there is a marked pair \(x_i,y_i\), with no unordered pair repeated. Each older mark occurs in both directions in the current lists. Let \(h\ge1\). Suppose a side \(S_i\) contains both current endpoints and
+\begin{enumerate}
+\item each endpoint has at least \(K_i-h\) neighbors outside \(S_i\),
+\item at most \(hK_i+6h^2\) directed incidences \((x,y)\), \(y\in N_i(x)\), are monochromatic,
+\item at most \(2h^2\) older marks lie entirely in \(S_i\).
+\end{enumerate}
+Then the number of marks is at most \(3\,145\,984\,hm\).
+\end{lemma}
+\begin{proof}
+Let \(D=256h\). For each power of two \(p\ge1\), put \(k=Dp^2\) and consider the subsequence \(2k\le K_i<8k\). Let \(M\) be its length. Orient its marks arbitrarily and keep the order. Put \(B=8hk+6h^2\). The number of older monochromatic marks is at most \(B\). At either current endpoint at most \(h\) such marks are incident.
+
+Choose independent uniform maps \(g_1,g_2\) from the vertices to \(\{1,\ldots,D\}\). The label of a mark is \((g_1(x_i),g_2(y_i))\). At time \(i\) define three random counts.
+\begin{itemize}
+\item \(A_i\) counts the monochromatic incidences \((u,z)\) with \(g_1(u)=g_1(x_i)\), plus those with \(g_2(u)=g_2(y_i)\), counting an incidence twice if both hold.
+\item \(W_i\) counts the older monochromatic marks with the same label as the pivot.
+\item \(P_i\) counts those among them which lie in \(S_i\).
+\end{itemize}
+The two specified sources contribute at most \(2h\) to the first count before averaging the other sources. An earlier mark sharing either endpoint in the same role matches the label with probability \(1/D\). There are at most \(2h\) such monochromatic marks. All other marks use two independent tests, even if an endpoint changes roles. Hence
+\begin{align*}
+ \mathbb E A_i&\le 2h+2B/D, &
+ \mathbb E W_i&\le 2h/D+B/D^2, &
+ \mathbb E P_i&\le 2h/D+2h^2/D^2 .
+\end{align*}
+Since \(k\ge D=256h\),
+\[
+ \mathbb E(A_i+DW_i+kP_i)
+ \le 4h+3B/D+2kh/D+2kh^2/D^2 \le k/8.
+\]
+By averaging the sum, fix the maps and retain at least \(M/2\) marks where the combined quantity is at most \(k/4\). At these pivots \(A_i\le k/4\), \(W_i\le p^2\), \(P_i=0\).
+
+Now choose \(k\) current neighbors at each retained endpoint. For a new uniform map \(f\) to \(16k\) colours the expected number of ordered pairs of distinct points of equal colour in each chosen list is at most \(k/16\). This number bounds the deficit of the number of distinct colours below \(k\). Average the sum over both lists at every retained mark. We can fix \(f\) and retain at least half these marks with at least \(k/2\) different neighbor colours at each end.
+
+On the left of each remaining mark forbid the \(f\)-colours of all targets \(z\) of the incidences counted in the first part of \(A_i\). Do the same on the right using its second part. At least \(k/4\) usable colours remain per end. Fix a label and a pair \((a,b)\) of representative colours. Consider the group of surviving marks with that label for which these two colours are usable on the respective sides. Replace each mark by two chosen neighbors of those colours, in disjoint copies of \(f^{-1}(a)\) and \(f^{-1}(b)\).
+
+At time \(i\) make the representatives \emph{outside} \(S_i\) positive in both copies. The representative of the left end of any mark \(j\le i\) in the group still lies in \(N_i(x_j)\). If it had the same original sign as \(x_j\), colour \(a\) would have been forbidden at \(i\) since \(g_1(x_i)=g_1(x_j)\). The right end works identically. Thus both new signs reproduce the original signs at this pivot, for all these marks simultaneously.
+
+As \(P_i=0\), no earlier projected pair is positive-positive. In particular the projected pairs are distinct. At most \(p^2+1\) are monochromatic through the pivot. Lemma~\ref{ordered} with \(d=p+1,l=1\) bounds the group size by
+\((p+2)(|f^{-1}(a)|+|f^{-1}(b)|)\).
+At least \(M/4\) marks each occur in at least \(k^2/16\) groups. Summing over all labels and pairs of representative colours gives
+\[
+       Mk^2/64\le D^2(p+2)32km,\qquad pM\le6144 Dm .
+\]
+The sum of \(1/p\) over the powers of two is two. Marks with \(K_i<2D\) number at most \(Dm\), since all but their last occur in both directions in its lists and \(m\ge2\) if any exist. The result follows from \(12289\cdot256=3\,145\,984\).
+\end{proof}
+
+
+\subsection{A common choice of times}\label{commontime}
+We return to the notation of Theorem~\ref{second}. For each \(u\) of length at most \(n\) put \(f=vu\), \(U=Qf\), \(m=|U|\) and \(a=2e\). Thus \(r-e\le m\le r\). Write \(B'=3\ell+5n\) and keep only times \(t\) with
+\[
+         t\ge B',\qquad K_Y(t+n)\le K_Y(t-B'+n)+e .
+\]
+At most \(B'(j+1)\) times are lost, by the increment count of Section~\ref{moving}. These same times work in every \(U\).
+
+To verify this, the rank condition \eqref{stable} holds for \(f,m,a\) since \(3|f|+n\le3\ell+4n\). Put \(W=2|f|+n\), \(s=t-B'+n\). Taking preimages through \(u\) gives \(K_U(t)\le K_Y(t+n)\). Conversely, send a point of \(U\) to a \(v\)-preimage of an old maximizing center in \(Y\) at \(s\) by a word \(d\) of length at most \(n-1\). Then \(Udv\) misses at most \(e\) points in \(Y\) by the bound on the length of \(fdv\). Since \(|dv|+s\le t-W\), this gives \(K_Y(s)\le K_U(t-W)+e\). Consequently
+\[
+                  K_U(t)\le K_U(t-W)+a.
+\]
+This is precisely the regularity needed for Lemma~\ref{move} with \(f,m,a\).
+
+At a retained time the side in \(U\) is \(S_t=\{x\in U:xf\in X_t f\}\). Consider all retained marks in \(U\). The endpoint allowance of Lemma~\ref{move} is \(2a+1\le h\). Its monochromatic bound \eqref{mono} is at most \(hK_U(t)+6h^2\), since \((a+1)n\le h^2\). Both directions of every earlier positive-positive mark are among at most \((2a+1)n\) incidences. Lemma~\ref{sample} therefore bounds the number of retained marks in any such \(U\) by
+\[
+                         D=3\,145\,984\,hr .
+\]
+
+\subsection{Counting at one vertex}
+Choose an integer \(k\) satisfying
+\begin{equation}\label{starpars}
+ (1+\pos{r-2b})r\le k^2,\quad (a+1)n^2\le k^3,\quad a+1\le k.
+\end{equation}
+We claim that in each \(U\) at most \(10k\) of its retained marks are incident with a fixed \(x\in U\). Order these \(M\) marks as before, writing \(y_i\) for their distinct other ends. Put
+\[
+    A_i=N_i^U(y_i)\setminus S_i,\qquad H=\sum_i|A_i|,\qquad z=\pos{m-2b},
+\]
+where the indices \(i\) are the original times. At most \(|A_i|+2a+1\) partners precede \(y_i\), since they are current neighbors of \(x\) and \(K_U(i)\le |A_i|+2a+1\). Furthermore
+\[
+      \sum_{j<i}|A_i\cap A_j|\le z|A_i|+11(a+1)n.
+\]
+Indeed at most \(2a+1\) of the earlier partners belong to \(S_i\), contributing at most \((2a+1)n\). For the other partners, each intersection point \(w\) gives a distinct ordered incidence \((y_j,w)\) in the negative side, by growth of the lists. Apply \eqref{mono} and the same bound on \(K_U(i)\).
+
+Sum the partner counts and apply Cauchy--Schwarz to the numbers of occurrences of each vertex in the \(A_i\). This gives
+\[
+ M^2\le 2H+(4a+3)M,\qquad
+ H^2\le m\big((1+2z)H+22(a+1)nM\big).
+\]
+If \(M>10k\), \eqref{starpars} and the first inequality give \(M^2\le4H\) and \(H\ge2m(1+2z)\). The second now yields \(H^2\le44k^3M\), whence \(M^3\le704k^3\), a contradiction.
+
+\subsection{What a second image adds}
+\begin{proof}[Proof of Theorem~\ref{second}]
+Form the graph of all retained marks in \(Q\). For every \(x\in Q\), choose \(U_x=Qvu_x\) containing \(x\), with \(|u_x|\le n\), by strong connectivity. Among these \(n\) images choose \(V\) maximizing \(d=|V\setminus Y|\). Write \(q=n-|Y\cup V|=C-d\). Since \(|U_x|\ge r-e\), each \(U_x\) misses at most \(d+e\) points of \(Y\). Every \(x\) has at most \(10k+d+e\) marked neighbors in \(Y\).
+
+The edges within \(Y\) and within \(V\) cost at most \(2D\) together. All other edges in \(Y\cup V\) join \(Y\setminus V\) to \(V\setminus Y\), so there are at most \(d(d+e)\) of them. Each of the \(q\) outsiders has at most \(10k+2d+e\) neighbors in the union. Count edges among the outsiders separately. The number of retained marks is bounded by
+\begin{align*}
+  2D+d(d+e)+q(10k+2d+e)+q^2/2
+    &=2D+C^2+eC+10kq-q^2/2\\
+    &\le 2D+C^2+eC+50k^2.
+\end{align*}
+In particular the error from the one-vertex estimate is now quadratic in \(k\), independent of the size of the exterior.
+
+Take \(k=\lfloor\sqrt{2hn}\rfloor+1\). Then \(k\ge h\), \(2hn<k^2\le7hn\), and \((a+1)n^2\le h^2 n\le k^3\), giving \eqref{starpars}. Add the \(B'(j+1)\) excluded times once. Since \(e\le h\) and \(r+C=n\), this yields \eqref{twoimages}.
+\end{proof}
+
+\paragraph{The order in Lemma~\ref{sample}.}
+Take \(g\) disjoint bipartite blocks with \(s\) vertices on each side, \(s\ge3\). Optionally add \(2(s-2)\) blocks with left and right sizes \(s+1,s\). Start with closed lists consisting of the vertices themselves. For \(t=0,\ldots,s-1\), in each block join right index \(j\) to left index \(j+t\) modulo the left size, indexing from zero. Complete this round in every block before the next. Insert the edges individually, marking just before insertion all edges of the original blocks.
+
+At a mark take its two ends and the full left side of every other block. This side is independent and has constant size \(b\). Each open degree is at least the maximum closed degree \(K\) minus three, including partway through a round. With \(m\) total vertices and \(z=m-2b\ge0\), there are at most \(zK+3m\) monochromatic directed incidences. Thus \(h=\max(3,z,\lceil\sqrt{2m}\rceil)\) suffices. There are \(gs^2\) marks. Without added blocks \(m=2gs\), \(z=2s-4\), so \(gs^2\ge mz/4\), even with \(g=\lfloor\sqrt{s}\rfloor\) and \(z/m\to0\). With the added blocks and \(g=s\), \(m=2b\le6s^2\) and \(s^3\ge(m/6)^{3/2}\). These examples establish the order in the abstract list problem. Realizability by words would impose further constraints.
+
+\section{Verification and limits}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/ordered-pairs-rank-bounds/code}{\underline{Lean sources}} use Lean~4.35.0 and Mathlib. Start with \word{RankBounds.lean}. The declaration \word{Cerny114.uniform} states Theorem~\ref{main} with the premise that some word has rank at most the requested threshold. The direct reset statement \word{Cerny114.reset\_bound} gives \(90|w|\le13n^3\) for sufficiently large \(n\). A finite proof of the threshold summation, including rounding, is in \word{Cerny114.Plan.total}. The exact coefficient of the quadratic error in the integer inequality can be taken to be
+\[
+   U=P(P+1)+1\,080\,000\big[7+(2H+1)(P^2+1)+H\big],
+   \quad P=10\,800\,000,\quad H=4^{P^2},
+\]
+as in \word{Cerny114.all\_components} and \word{Cerny114.overhead}.
+
+In the namespace \word{Cerny117}, \word{Sparse.linear} proves Lemma~\ref{sample} by finite sums, \word{double\_cover} proves the two-image count, and \word{first\_linear} states Theorem~\ref{second}. The examples illustrating the order of growth are paper arguments. Controlling the entire rank range at quadratic cost remains open.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with mathematical exploration, proofs, Lean formalization, computational checks and preparation of this manuscript.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{cerny} J. \v Cern\'y, Pozn\'amka k homog\'ennym experimentom s kone\v cn\'ymi automatmi, \emph{Matematicko-fyzik\'alny \v casopis} \textbf{14} (1964), 208--216. \href{https://dml.cz/dmlcz/126647}{DML-CZ}.
+\bibitem{frankl} P. Frankl, An extremal problem for two families of sets, \emph{European Journal of Combinatorics} \textbf{3} (1982), 125--127. \href{https://doi.org/10.1016/S0195-6698(82)80025-5}{doi:10.1016/S0195-6698(82)80025-5}.
+\bibitem{pin} J.-E. Pin, On two combinatorial problems arising from automata theory, \emph{Combinatorial Mathematics}, North-Holland Mathematics Studies \textbf{75} (1983), 535--548. \href{https://doi.org/10.1016/S0304-0208(08)73432-7}{doi:10.1016/S0304-0208(08)73432-7}.
+\bibitem{kks} A. Kisielewicz, J. Kowalski and M. Szyku{\l}a, Experiments with synchronizing automata, \href{https://arxiv.org/abs/1607.04025}{arXiv:1607.04025} (2016).
+\bibitem{szy} M. Szyku{\l}a, Improving the upper bound on the length of the shortest reset words, \emph{STACS 2018}, LIPIcs \textbf{96}, 56:1--56:13. Numbering follows \href{https://arxiv.org/pdf/1702.05455v5}{arXiv:1702.05455v5}.
+\bibitem{shitov} Y. Shitov, An improvement to a recent upper bound for synchronizing words of finite automata, \emph{Journal of Automata, Languages and Combinatorics} \textbf{24} (2019), 367--373. \href{https://arxiv.org/abs/1901.06542}{arXiv:1901.06542}.
+\bibitem{hong} S. Hong, A uniform \(7/48\) cubic upper bound for reset thresholds, preprint, \href{https://hexagonmath.org/pdf/2611.00506v1}{Hexagon 2611.00506v1} (2026).
+\bibitem{borisov} A. Borisov, Breaking the \((7/48)n^3\) barrier for synchronizing automata, preprint, \href{https://hexagonmath.org/pdf/2611.00932v1}{Hexagon 2611.00932v1} (2026).
+\bibitem{tanaka} T. Tanaka, Sub-\(7/48\) asymptotic, explicit all-\(n\), and corank-gap reset-threshold bounds for synchronizing automata, preprint, \href{https://isitsolved.com/journal/2612.01250/sub-7-48-asymptotic-explicit-all-n-and-corank-gap-reset}{Is it solved? 2612.01250} (2026).
+\end{thebibliography}
+\end{document}

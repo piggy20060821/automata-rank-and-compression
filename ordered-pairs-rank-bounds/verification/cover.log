@@ -1,0 +1,12 @@
+n=2 r=1 graphs_families=2 exact=1 above_without_star=0
+n=3 r=1 graphs_families=8 exact=0 above_without_star=0
+n=3 r=2 graphs_families=24 exact=5 above_without_star=0
+n=4 r=1 graphs_families=64 exact=0 above_without_star=0
+n=4 r=2 graphs_families=1600 exact=17 above_without_star=0
+n=4 r=3 graphs_families=448 exact=21 above_without_star=0
+n=5 r=1 graphs_families=1024 exact=0 above_without_star=0
+n=5 r=2 graphs_families=437248 exact=0 above_without_star=0
+witness n=5 r=3 edges 01 02 03 13 23 04 14 24 34 sets 7 14 22 D=2 A=2
+n=5 r=3 graphs_families=508928 exact=847 above_without_star=3
+n=5 r=4 graphs_families=15360 exact=86 above_without_star=0
+rare sample n=800 edges=120000 no_star=41198 degree=599
