@@ -10,7 +10,7 @@ The general quadratic Černý conjecture remains open in this work. Each article
 
 If a letter has just one cycle, a word of length at most (n − r)² attains the true minimum rank r. The automaton may be nonsynchronizing. For a cyclic permutation letter and r < n, the bound improves by r(r − 1)/2. The six-state automaton on page 2 attains this sharper bound.
 
-[PDF · 8 pages](one-cluster-minimum-rank/paper/one-cluster-minimum-rank.pdf) · [LaTeX](one-cluster-minimum-rank/paper/main.tex) · [Figure](one-cluster-minimum-rank/paper/pairs.pdf)
+[PDF · 8 pages](one-cluster-minimum-rank/paper/one-cluster-minimum-rank.pdf) · [DOI 10.5281/zenodo.25299738](https://doi.org/10.5281/zenodo.25299738) · [Download source archive](https://zenodo.org/records/25299738/files/one-cluster-minimum-rank-lean-sources.zip?download=1) · [LaTeX](one-cluster-minimum-rank/paper/main.tex) · [Figure](one-cluster-minimum-rank/paper/pairs.pdf)
 
 [34 Lean modules](one-cluster-minimum-rank/code/Proofs/ClusterRank.lean) · [Square bound](one-cluster-minimum-rank/code/Proofs/OneClusterRank133.lean#L69) · [Circular case](one-cluster-minimum-rank/code/Proofs/OneClusterRank133.lean#L79) · [Replay log](one-cluster-minimum-rank/verification/replay.log)
 
