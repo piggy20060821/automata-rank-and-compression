@@ -1,0 +1,13 @@
+name = "ClusterRank"
+version = "1.0.0"
+defaultTargets = ["ClusterRank"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ClusterRank"
+srcDir = "Proofs"
+roots = ["Basin133", "Bill132", "Capacity132", "Ceiling128", "ClusterRank", "Connected104", "Curve123", "Cycle133", "Difference133", "Escape132", "Exit104", "Fibres132", "Launch132", "Minimum106", "MinimumHub132", "Motion128", "Observation133", "OneClusterRank133", "Orbit133", "Partners132", "PencilDescent133", "PencilExtension133", "PencilLayer133", "PencilWords133", "Prior123", "Reach105", "Readings128", "Refill132", "Residual132", "Returns132", "Shape133", "Span133", "Split133", "Steer132"]

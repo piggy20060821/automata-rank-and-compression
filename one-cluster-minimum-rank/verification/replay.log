@@ -1,0 +1,190 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Connected104
+Checking PencilLayer133
+Checking Span133
+Checking Exit104
+Checking PencilWords133
+Checking PencilDescent133
+Checking Reach105
+Checking Curve123
+Checking Minimum106
+Checking PencilExtension133
+Checking Prior123
+Checking Returns132
+Checking Split133
+Checking Fibres132
+Checking Readings128
+Checking Capacity132
+Checking Ceiling128
+Checking Motion128
+Checking Partners132
+Checking Escape132
+Checking Residual132
+Checking Steer132
+Checking Launch132
+Checking Refill132
+Checking Bill132
+Checking MinimumHub132
+Checking Cycle133
+Checking Orbit133
+Checking Difference133
+Checking Basin133
+Checking Shape133
+Checking Observation133
+Checking OneClusterRank133
+'Cerny133.OneCluster.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny133.OneCluster.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny133.OneCluster.circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny133.OneCluster.synchronizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny133.OneCluster.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny133.OneCluster.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny132.Hub.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny132.Capacity.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClusterRank
+structure Cerny106.Minimum.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] (δ : A → Q → Q)
+  (r : ℕ) : Prop
+number of parameters: 6
+fields:
+  Cerny106.Minimum.lower : ∀ (w : List A), r ≤ (Cerny105.out δ w).card
+  Cerny106.Minimum.hit : ∃ w, (Cerny105.out δ w).card = r
+constructor:
+  Cerny106.Minimum.mk.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {r : ℕ}
+    (lower : ∀ (w : List A), r ≤ (Cerny105.out δ w).card) (hit : ∃ w, (Cerny105.out δ w).card = r) :
+    Cerny106.Minimum δ r
+@[expose] def Cerny104.run.{u_1, u_2} : {X : Type u_1} → {A : Type u_2} → (A → X → X) → List A → X → X :=
+fun {X} {A} δ w x => List.foldl (fun s a => δ a s) x w
+@[expose] def Cerny105.out.{u_1, u_2} : {X : Type u_1} →
+  {A : Type u_2} → [DecidableEq X] → [Fintype X] → (A → X → X) → List A → Finset X :=
+fun {X} {A} [DecidableEq X] [Fintype X] δ w => Cerny105.go δ Finset.univ w
+@[expose] def Cerny133.OneCluster.{u_1} : {Q : Type u_1} → (Q → Q) → Prop :=
+fun {Q} σ => ∀ (x y : Q), ∃ i j, σ^[i] x = σ^[j] y
+Cerny133.OneCluster.square.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {a : A}
+  {r : ℕ} [Fintype A] (H : Cerny133.OneCluster (δ a)) [Nonempty Q] (M : Cerny106.Minimum δ r) :
+  ∃ w, (Cerny105.out δ w).card = r ∧ w.length ≤ (Fintype.card Q - r) ^ 2
+'Cerny133.OneCluster.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.OneCluster.sharp.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {a : A}
+  {r e : ℕ} [Fintype A] (H : Cerny133.OneCluster (δ a)) [Nonempty Q] (M : Cerny106.Minimum δ r)
+  (l : Cerny133.Entry (δ a) e) (he : e ≤ Fintype.card Q - (Cerny133.loopSet (δ a)).card)
+  (k : r < (Cerny133.loopSet (δ a)).card) :
+  ∃ w,
+    (Cerny105.out δ w).card = r ∧
+      w.length + r * (r - 1) / 2 +
+            (Fintype.card Q - (Cerny133.loopSet (δ a)).card) * (Fintype.card Q - (Cerny133.loopSet (δ a)).card - 1) +
+          (Fintype.card Q - (Cerny133.loopSet (δ a)).card - e) * ((Cerny133.loopSet (δ a)).card - r + 1) ≤
+        (Fintype.card Q - r) ^ 2
+'Cerny133.OneCluster.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.OneCluster.synchronizing.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {a : A} [Fintype A] (H : Cerny133.OneCluster (δ a)) [Nonempty Q]
+  (sync : ∃ w, ∀ (x y : Q), Cerny104.run δ w x = Cerny104.run δ w y) :
+  ∃ w, w.length ≤ (Fintype.card Q - 1) ^ 2 ∧ ∀ (x y : Q), Cerny104.run δ w x = Cerny104.run δ w y
+'Cerny133.OneCluster.synchronizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.OneCluster.circular.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {a : A} {r : ℕ} [Fintype A] (H : Cerny133.OneCluster (δ a)) [Nonempty Q] (M : Cerny106.Minimum δ r)
+  (p : Function.Injective (δ a)) (k : r < Fintype.card Q) :
+  ∃ w, (Cerny105.out δ w).card = r ∧ w.length + r * (r - 1) / 2 ≤ (Fintype.card Q - r) ^ 2
+'Cerny133.OneCluster.circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.OneCluster.shorten.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {a : A}
+  {e : ℕ} [Fintype A] (H : Cerny133.OneCluster (δ a)) (l : Cerny133.Entry (δ a) e) (v : Q → ℚ)
+  (escape :
+    ∃ w,
+      Cerny133.sample δ (Cerny133.loopSet (δ a)) (v ∘ Cerny104.run δ (List.replicate e a)) [] <
+        Cerny133.sample δ (Cerny133.loopSet (δ a)) (v ∘ Cerny104.run δ (List.replicate e a)) w) :
+  ∃ w,
+    w.length ≤ Fintype.card Q ∧
+      Cerny133.sample δ (Cerny133.loopSet (δ a)) (v ∘ Cerny104.run δ (List.replicate e a)) [] <
+        Cerny133.sample δ (Cerny133.loopSet (δ a)) (v ∘ Cerny104.run δ (List.replicate e a)) w
+'Cerny133.OneCluster.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.OneCluster.price.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {a : A}
+  {r e : ℕ} [Fintype A] (H : Cerny133.OneCluster (δ a)) [Nonempty Q] (M : Cerny106.Minimum δ r)
+  (l : Cerny133.Entry (δ a) e) (k : r < (Cerny133.loopSet (δ a)).card) :
+  ∃ w,
+    (Cerny105.out δ w).card = r ∧
+      2 * w.length ≤
+        2 * e + 2 * ((Cerny133.loopSet (δ a)).card - 2 * r) * (Fintype.card Q + e) +
+            2 * r * (Fintype.card Q - (Cerny133.loopSet (δ a)).card + e) +
+          r * (r + 1)
+'Cerny133.OneCluster.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.OneCluster.short_test.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {a : A} {S : Finset Q} {e : ℕ} [Fintype A] (H : Cerny133.OneCluster (δ a)) (l : Cerny133.Entry (δ a) e)
+  (s : S ⊆ Cerny133.loopSet (δ a))
+  (escape : ∃ u, S.card < (Cerny132.back δ (Cerny133.loopSet (δ a)) (u ++ List.replicate e a) S).card) :
+  ∃ u, u.length ≤ Fintype.card Q ∧ S.card < (Cerny132.back δ (Cerny133.loopSet (δ a)) (u ++ List.replicate e a) S).card
+'Cerny133.OneCluster.short_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny132.Hub.twice.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {t : List A}
+  {C : Finset Q} {r : ℕ} (H : Cerny132.Hub δ C r) (ht : Cerny105.out δ t = C) (st : Cerny105.go δ C t = C)
+  (e : C.card = 2 * r) :
+  ∃ v,
+    (Cerny105.out δ v).card = r ∧
+      2 * v.length ≤ 2 * t.length + 2 * r * (Fintype.card Q - C.card + t.length) + r * (r + 1)
+'Cerny132.Hub.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny132.Hub.high.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {t : List A}
+  {C : Finset Q} {r : ℕ} (H : Cerny132.Hub δ C r) (ht : Cerny105.out δ t = C) (st : Cerny105.go δ C t = C)
+  (l : t.length ≤ Fintype.card Q - C.card) (hi : C.card < 3 * r) :
+  ∃ v, (Cerny105.out δ v).card = r ∧ v.length ≤ (Fintype.card Q - r) ^ 2
+'Cerny132.Hub.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny132.Capacity.total.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {t : List A} {C : Finset Q} {r K B : ℕ} (P : Cerny132.Capacity δ C r K) (E : Cerny132.Repair δ C K B)
+  (ht : Cerny105.out δ t = C) (st : Cerny105.go δ C t = C) (k : r < C.card) :
+  ∃ v,
+    (Cerny105.out δ v).card = r ∧
+      2 * v.length ≤
+        2 * t.length + 2 * (C.card - 2 * r) * B + 2 * r * (Fintype.card Q - C.card + t.length) + r * (r + 1)
+'Cerny132.Capacity.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny132.Capacity.sharp.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {t : List A} {C : Finset Q} {r K : ℕ} (P : Cerny132.Capacity δ C r K) (ht : Cerny105.out δ t = C)
+  (st : Cerny105.go δ C t = C) (l : t.length ≤ Fintype.card Q - C.card) (k : r < C.card)
+  (E : Cerny132.Repair δ C K (Fintype.card Q + t.length)) :
+  ∃ v,
+    (Cerny105.out δ v).card = r ∧
+      v.length + r * (r - 1) / 2 + (Fintype.card Q - C.card) * (Fintype.card Q - C.card - 1) +
+          (Fintype.card Q - C.card - t.length) * (C.card - r + 1) ≤
+        (Fintype.card Q - r) ^ 2
+'Cerny132.Capacity.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny132.Capacity.steer_tail.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {z : Q}
+  {w : List A} {C Y : Finset Q} {r K : ℕ} [Fintype Q] (P : Cerny132.Capacity δ C r K) (h : Cerny132.Filled δ C K w Y)
+  (a : Cerny132.Fits δ C w) (s : ∀ y ∉ Y, Cerny132.mass δ C w y ≤ 1) (j : Y.card < r) (hz : z ∈ C) :
+  ∃ v, Cerny132.Spin δ C v ∧ v.length ≤ Y.card ∧ Cerny104.run δ v z ∈ Cerny132.rest δ C w Y
+'Cerny132.Capacity.steer_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny133.Pencil.short_extension.{u_1, u_2} {K : Type u_1} {I : Type u_2} [DecidableEq K] [Fintype K] [Fintype I]
+  [DecidableEq I] (M : K → Matrix I I ℚ) (a : K) (x : K → I → ℚ) (y : I → ℚ) (F : List K → ℚ)
+  (realize : ∀ (b : K) (u : List K), x b ⬝ᵥ (List.map M u).prod.mulVec y = F (b :: u) - F u) (t m : ℕ) (hm : 0 < m)
+  (width : Fintype.card I + 1 = t + m) (shape : ∀ j ≤ Fintype.card I, (M a).charpoly.coeff j = if t ≤ j then 1 else 0)
+  (left : ∀ (u : List K), F (a :: u) = F u) (periodic : ∀ (u : List K), F (u ++ List.replicate m a) = F u)
+  (escape : ∃ w, F [] < F w) : ∃ w, w.length ≤ Fintype.card I + 1 ∧ F [] < F w
+'Cerny133.Pencil.short_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+All local sources compiled with warnings fatal.
+replaying Bill132
+replaying Basin133
+replaying Ceiling128
+replaying Capacity132
+replaying Connected104
+replaying ClusterRank
+replaying Cycle133
+replaying Curve123
+replaying Escape132
+replaying Difference133
+replaying Fibres132
+replaying Exit104
+replaying Minimum106
+replaying Launch132
+replaying Motion128
+replaying MinimumHub132
+replaying OneClusterRank133
+replaying Observation133
+replaying Partners132
+replaying Orbit133
+replaying PencilExtension133
+replaying PencilDescent133
+replaying PencilWords133
+replaying PencilLayer133
+replaying Reach105
+replaying Prior123
+replaying Refill132
+replaying Readings128
+replaying Returns132
+replaying Residual132
+replaying Span133
+replaying Shape133
+replaying Steer132
+replaying Split133
+Kernel replay complete for 34 local modules. Package dependencies from cache.

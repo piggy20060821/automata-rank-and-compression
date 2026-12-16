@@ -1,0 +1,10 @@
+n 1 first-map listings 1 {'tested': 1, 'minimum>1': 0, 'active-rank>1': 0, 'equality': 1}
+n 2 first-map listings 2 {'tested': 8, 'minimum>1': 2, 'active-rank>1': 0, 'equality': 8, 'largest': 1}
+n 3 first-map listings 5 {'tested': 135, 'minimum>1': 24, 'active-rank>1': 0, 'equality': 83, 'largest': 4}
+n 4 first-map listings 16 {'tested': 4096, 'minimum>1': 544, 'active-rank>1': 32, 'equality': 1974, 'largest': 9}
+n 5 first-map listings 65 {'tested': 203125, 'minimum>1': 19373, 'active-rank>1': 1072, 'equality': 88008, 'largest': 16}
+exhaustive listings, up to 5 states 207365
+structured 176 {'tested': 400, 'active': 391, 'trees, K>=3': 204, 'largest': 16}
+example ((1, 2, 3, 4, 5, 0), (0, 1, 2, 3, 4, 1)) m 6 e 0 r 2 optimum 9 word babaaabab bound 15
+example ((1, 2, 3, 4, 5, 0, 0), (0, 1, 2, 3, 4, 1, 6)) m 6 e 1 r 2 optimum 10 word ababaaabab bound 24
+example ((1, 2, 3, 4, 5, 0), (0, 2, 1, 0, 5, 4)) m 6 e 0 r 3 optimum 6 word baabab bound 6
