@@ -20,7 +20,7 @@ To compile the [Hexagon preprint](https://hexagonmath.org/pdf/2612.02394v1) loca
 
 A proper monolith obstructs simplicity of the complex augmentation algebra. An irreducible eight-state binary circular automaton has exactly the word ranks 1, 3 and 8. The paper also establishes sharp order bounds and studies radical products.
 
-[PDF · 38 pages](monolith-ranks-and-radicals/paper/monolith-ranks-and-radicals.pdf) · [DOI 10.5281/zenodo.25242807](https://doi.org/10.5281/zenodo.25242807) · [Download source archive](https://zenodo.org/records/25242807/files/monolith-ranks-and-radicals-lean-sources.zip?download=1) · [LaTeX](monolith-ranks-and-radicals/paper/main.tex)
+[PDF · 38 pages](monolith-ranks-and-radicals/paper/monolith-ranks-and-radicals.pdf) · [DOI 10.5281/zenodo.25242807](https://doi.org/10.5281/zenodo.25242807) · [Download source archive](https://zenodo.org/records/25242807/files/monolith-ranks-and-radicals-lean-sources.zip?download=1) · [Hexagon 2612.00308v2](https://hexagonmath.org/abs/2612.00308v2) · [LaTeX](monolith-ranks-and-radicals/paper/main.tex)
 
 [52 Lean modules](monolith-ranks-and-radicals/code/Proofs/CircularAutomata.lean) · [Monolith obstruction](monolith-ranks-and-radicals/code/Proofs/ProperMonolith102.lean#L50) · [Eight-state witness](monolith-ranks-and-radicals/code/Proofs/EightIrreducible103.lean#L73) · [Replay log](monolith-ranks-and-radicals/verification/lean.log)
 
@@ -28,7 +28,7 @@ A proper monolith obstructs simplicity of the complex augmentation algebra. An i
 
 If a word can omit at least one member of a nonempty target set P from its image, there is one of length at most 2(1 − ln 2)N² + N + 2, where N = n − |P| + 1. No connectivity assumption is needed.
 
-[PDF · 5 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [DOI 10.5281/zenodo.25242850](https://doi.org/10.5281/zenodo.25242850) · [Download source archive](https://zenodo.org/records/25242850/files/avoiding-a-state-lean-sources.zip?download=1) · [LaTeX](avoiding-a-state/paper/main.tex)
+[PDF · 5 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [DOI 10.5281/zenodo.25242850](https://doi.org/10.5281/zenodo.25242850) · [Download source archive](https://zenodo.org/records/25242850/files/avoiding-a-state-lean-sources.zip?download=1) · [Hexagon 2612.02734v1](https://hexagonmath.org/abs/2612.02734v1) · [LaTeX](avoiding-a-state/paper/main.tex)
 
 [11 Lean modules](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Target set](avoiding-a-state/code/Proofs/General112.lean#L101) · [One state](avoiding-a-state/code/Proofs/General112.lean#L120) · [Replay log](avoiding-a-state/verification/lean.log)
 
@@ -36,7 +36,7 @@ If a word can omit at least one member of a nonempty target set P from its image
 
 In a strongly connected synchronizing automaton, a specified state merges with some other initial state in n²/4 + O(n^(5/3)) letters. A separate square-root estimate can give a better bound at finite sizes.
 
-[PDF · 6 pages](merging-a-specified-state/paper/merging-a-specified-state.pdf) · [DOI 10.5281/zenodo.25242883](https://doi.org/10.5281/zenodo.25242883) · [Download source archive](https://zenodo.org/records/25242883/files/merging-a-specified-state-lean-sources.zip?download=1) · [LaTeX](merging-a-specified-state/paper/main.tex)
+[PDF · 6 pages](merging-a-specified-state/paper/merging-a-specified-state.pdf) · [DOI 10.5281/zenodo.25242883](https://doi.org/10.5281/zenodo.25242883) · [Download source archive](https://zenodo.org/records/25242883/files/merging-a-specified-state-lean-sources.zip?download=1) · [Hexagon 2612.02740v1](https://hexagonmath.org/abs/2612.02740v1) · [LaTeX](merging-a-specified-state/paper/main.tex)
 
 [33 Lean modules](merging-a-specified-state/code/Proofs/MergingState.lean) · [One-quarter estimate](merging-a-specified-state/code/Proofs/Quarter113.lean#L88) · [Square-root estimate](merging-a-specified-state/code/Proofs/Quadratic113.lean#L95) · [Replay log](merging-a-specified-state/verification/lean.log)
 
