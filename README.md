@@ -2,9 +2,17 @@
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-These four preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+These five preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
 
-The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below point to the archived versions released on 15 December 2026.
+The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below identify each paper and the precise scope of its Lean proofs.
+
+### [The minimum-rank conjecture for one-cluster automata](one-cluster-minimum-rank/)
+
+If a letter has just one cycle, a word of length at most (n − r)² attains the true minimum rank r. The automaton may be nonsynchronizing. For a cyclic permutation letter and r < n, the bound improves by r(r − 1)/2. The six-state automaton on page 2 attains this sharper bound.
+
+[PDF · 8 pages](one-cluster-minimum-rank/paper/one-cluster-minimum-rank.pdf) · [LaTeX](one-cluster-minimum-rank/paper/main.tex) · [Figure](one-cluster-minimum-rank/paper/pairs.pdf)
+
+[34 Lean modules](one-cluster-minimum-rank/code/Proofs/ClusterRank.lean) · [Square bound](one-cluster-minimum-rank/code/Proofs/OneClusterRank133.lean#L69) · [Circular case](one-cluster-minimum-rank/code/Proofs/OneClusterRank133.lean#L79) · [Replay log](one-cluster-minimum-rank/verification/replay.log)
 
 ### [Ordered pairs and a uniform cubic bound for minimum-rank words](ordered-pairs-rank-bounds/)
 
@@ -53,7 +61,7 @@ python3 -B verify.py
 
 The verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-The four projects contain 172 local module copies, including 153 distinct Lean source files. For a map of the formalized statements, open the relevant article directory. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+The five projects contain 206 local module copies, including 183 distinct Lean source files. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
 
 ## Provenance
 

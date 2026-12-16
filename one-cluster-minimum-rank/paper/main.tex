@@ -1,0 +1,329 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hmargin=1in,top=.88in,bottom=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The minimum-rank conjecture for one-cluster automata},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\mn}{\operatorname{mrt}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ch}{\mathbf{1}}
+\newcommand{\cern}{\v Cern\'y}
+\newcommand{\proofid}[1]{\texttt{\small #1}}
+\newcommand{\coldef}{\mathrel{:=}}
+\setlength{\parindent}{1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.073}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000
+\begin{document}
+\begin{center}
+{\LARGE The minimum-rank conjecture\\[3pt] for one-cluster automata\par}
+\vspace{.7em}
+Xinping Su\\[-1pt]
+\small Independent researcher, Wuhan, China\\[-1pt]
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\\[4pt]
+17 December 2026
+\end{center}
+
+\begin{abstract}
+Let a complete deterministic automaton have $n$ states and minimum rank $r$.
+If the functional graph of one letter has a unique cycle, we prove that a word of rank $r$ exists within $(n-r)^2$ letters. When the cycle contains all states and $r<n$, the bound improves to $(n-r)^2-\binom r2$. The main step concerns the cost of starting a new fibre after $j$ others have reached their maximum size. If every remaining fibre is a singleton, the remaining origins contain all their mergeable partners. This gives a route of at most $j$ letters to a fresh fibre. We combine this argument with a polynomial proof of relative extension. Both steps and the resulting bounds are formalized in Lean~4.
+\end{abstract}
+
+\noindent{\small\textit{Keywords.} One-cluster automata, minimum rank, word length.\quad\textit{MSC 2020.} 68Q45, 20M35.}
+
+\section{Introduction}
+How many letters suffice to reach the smallest possible image of a finite automaton? A reset word brings all states to one point. Even when no reset word exists, one can ask how quickly the automaton attains its minimum rank.
+
+Let $\Sigma$ be a finite alphabet of total maps. Its words act on the right on a nonempty finite set $Q$, with the empty word acting identically. Put $n=|Q|$, $Sw=\{xw:x\in S\}$ and
+\[
+ r=\min_{w\in\Sigma^*}|Qw|,\qquad
+ \mn=\min\{|w|: |Qw|=r\}.
+\]
+The minimum-rank conjecture asks whether $\mn\le(n-r)^2$ holds for every such automaton. For $r=1$ this is the \cern{} conjecture. Kari's six-state example~\cite{kari} disproves Pin's earlier formulation for intermediate targets. Kari, Ryzhikov and Varonka~\cite[\S1]{krv} credit Pribavkina with the restriction to the actual minimum. See also Rystsov~\cite[Conjecture~3.2]{rys}.
+
+\begin{theorem}\label{main}
+Suppose some letter $a$ has exactly one cycle $C$. Write $m=|C|$, $q=n-m$, and let $e$ be the least integer with $Qa^e=C$. Then $r\mid m$ and $\mn\le(n-r)^2$. If $r=m$ we have $\mn\le e$. If $r<m$ we have
+\begin{align}
+\mn &\le e+(m-2r)(n+e)+r(q+e)+\binom{r+1}{2} \label{price}\\
+    &=(n-r)^2-\binom r2-q(q-1)-(q-e)(m-r+1). \label{save}
+\end{align}
+\end{theorem}
+
+A letter as in the theorem is called \emph{one-cluster}. Its trees give $e\le q$. The other letters are arbitrary. In particular, strong connectivity of the automaton is unnecessary.
+
+\newpage
+\subsection*{Comparison and proof idea}
+\noindent
+The words $a^e,\ldots,a^{e+m-1}$ send each state once to each point of $C$. They form an independent set in the sense of Carpi and D'Alessandro~\cite{carpi}. Their Proposition~6 (preprint) yields $r\mid m$ and
+\[
+  \mn\le e+(m-r)(n+m+e)-rm\log(m/r).
+\]
+For $r<m$ this upper bound exceeds~\eqref{price} by $m^2-rm\log(m/r)-\binom{r+1}{2}$, which is positive since $\log x\le x-1$ and $m>r$.
+
+For a \emph{circular} automaton one may take $C=Q$. Kari, Ryzhikov and Varonka~\cite[Theorem~3]{krv} proved, for $r<n$,
+\[
+ \mn\le (2n-r-1)(n-r-1)+1
+       =(n-r)^2+(n-2)(n-r-1).
+\]
+Theorem~\ref{main} removes the last summand and saves an additional $\binom r2$ letters. Their Eulerian result~\cite[Theorem~2]{krv} uses a separate balance hypothesis and can give a stronger bound when it applies.
+
+At $r=1<m$, \eqref{price} reduces to $(m-1)(n-1)+me$. The circular case goes back to Dubuc~\cite{dubuc}. Zhu~\cite{zhu} proved the positive-level one-cluster result by annular spectral descent. Thompson~\cite{thompson} proved a relative extension theorem for synchronizing automata with a regular cluster. We give a polynomial proof of the shortening step tailored to arbitrary minimum rank. Section~\ref{reg} also explains the precise change needed to use Thompson's argument.
+
+For $r>1$, a single output can absorb only $K=m/r$ origins from $C$. A bound of $n+e$ to add an origin would charge roughly $(m-r)(n+e)$ in total. Even for $q=0$ this exceeds the square by $r(n-r)$. The saving must recur. We show that a full output remains full under every admissible prefix. The first merger at each new output then costs at most $q+1+e+j$ when $j$ outputs have been filled. The proof uses the locations of the remaining origins.
+
+\subsection*{An equality case with three final outputs}
+Consider the following two letters on six states.
+\[
+\begin{array}{c|rrrrrr}
+ x&0&1&2&3&4&5\\ \hline
+ xa&1&2&3&4&5&0\\
+ xb&0&2&1&0&5&4
+\end{array}
+\]
+On the antipodal pairs $A=\{0,3\}$, $B=\{1,4\}$, $D=\{2,5\}$, the action of $a$ is a cycle. The letter $b$ collapses $A$ and swaps $B,D$ bijectively. Every image meets all three pairs. The word $baabab$ reaches rank three.
+\begin{center}
+\includegraphics[width=.95\linewidth]{pairs.pdf}\\[-1pt]
+\small Two dots indicate an occupied pair of size two. A ring indicates a singleton.
+\end{center}
+Each effective $b$ reduces the size by one. Between successive effective occurrences there must be an $a$, since $b$ fixes the block $A$. Five letters could therefore work only as $babab$, which still has two points in $B$. The minimum length is six, as in~\eqref{save}.
+
+\newpage
+\section{Full fibres on a transitive subset}\label{counts}
+
+For the next two sections let $C\subseteq Q$ be any nonempty subset of size $m$. Assume $Qt=Ct=C$ for a word $t$ of length $e$, and that letters acting on $C$ as permutations generate a transitive action there. We call such letters \emph{permutation letters on $C$}. They may be singular on $Q$. Write $q=n-m$. A \emph{return} is a word $w$ with $Cw\subseteq C$. Put
+\[
+ w^*S=\{x\in C:xw\in S\},\qquad b_w(y)=|w^*\{y\}|.
+\]
+The first definition also applies if $w$ is not a return. Since $Cw=Qtw$, we have $|Cw|\ge r$. For any minimum-rank word $f$, it follows that $Cf=Qf$.
+
+For independent sets of words, compare Carpi and D'Alessandro~\cite[Propositions 2 and 6]{carpi} on maximal reducible sets and minimum rank. Here we use transitivity on $C$ to count minimum images directly.
+
+\begin{lemma}\label{full}
+There is a positive integer $K$ with $m=rK$. Every $b_w(y)$ is at most $K$. If $b_w(y)=K$ and $u$ is a return, then $b_{uw}(y)=K$. For any nonempty $S\subseteq C$ of size less than $K$, there exists a word $v$ with $|(vt)^*S|>|S|$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal I$ consist of the minimum images $Qf$ contained in $C$. It is nonempty, since appending $t$ to a minimum word gives such an image. Every word acts injectively on each $I\in\mathcal I$ by minimality of $r$. A return sends $I$ to a member of $\mathcal I$.
+
+Each point of $C$ belongs to the same positive number $h$ of members of $\mathcal I$. Indeed, if a word of permutation letters on $C$ takes $x$ to $y$, its action on subsets injects the images containing $x$ into those containing $y$. The reverse inequality follows by transitivity. Each fibre of $w$ in $C$ meets a member of $\mathcal I$ at most once. Thus
+\[
+       h b_w(y)=|\{I\in\mathcal I:y\in Iw\}|\le|\mathcal I|.
+\]
+For a minimum word $f$, each $If$ equals $Qf$. Hence all $r$ fibres over $Qf$ have the same size $K=|\mathcal I|/h$, proving $m=rK$. The displayed equality characterizes a full fibre by membership of $y$ in every $Iw$. Since $Iu\in\mathcal I$ for a return $u$, fullness persists.
+
+Finally, choose $x\in C$ with $xt\in S$, and choose $I=Qv\in\mathcal I$ containing $x$. Then $vt$ is minimum and $xt\in Qvt$. Its fibre has size $K>|S|$.
+\end{proof}
+
+\begin{lemma}\label{first}
+If $r<m$, some return of length at most $q+1+e$ has a fibre with at least two points.
+\end{lemma}
+
+\begin{proof}
+We use the ascending-chain argument of Steinberg~\cite[Claim~2]{steinberg} in the form of Thompson~\cite[Lemma~7.1]{thompson}. Write $p=\ch_C$ as a row and $[u]$ for the transition matrix of $u$. If every $ut$ with $|u|\le q+1$ is injective on $C$, then $p[ut]=p=p[t]$. Thus
+\[
+ V_i=\operatorname{span}_{\Q}\{p[u]-p:|u|\le i\},\qquad 0\le i\le q+1,
+\]
+lies in the left kernel of $[t]$, of dimension $q$. As $V_0=0$, some $V_i=V_{i+1}$. The identity
+$(p[u]-p)[b]=(p[ub]-p)-(p[b]-p)$ makes $V_i$ invariant under all letters $b$. It contains every difference, by induction. Consequently $p[ut]=p$ for every $u$, contradicting $|Cut|\le r$ for a minimum word $u$.
+\end{proof}
+
+\newpage
+\section{The price of reaching a new fibre}\label{priceSec}
+
+Call $x,y\in C$ \emph{partners} if some word merges them. Each point is its own partner. Denote the partner set by $P(x)$. No transitivity of the relation is needed. A permutation letter on $C$ preserves the relation in both directions, since its inverse on $C$ is a power of that letter. Thus all $P(x)$ have the same size. For arbitrary $w$, the implication we use is
+\[
+     xw,yw\in C,\quad yw\in P(xw)\quad\Longrightarrow\quad y\in P(x).
+\]
+
+This direction matters even in a circular automaton. Take $a=(0\ 1\ 2\ 3)$ and let $b$ have image list $(0,0,2,2)$. The points $1,2$ merge under $ab$, yet $1b=0$ and $2b=2$ never merge. Both letters send opposite points to opposite points. Also $0,1$ merge under $b$, so the partner relation need not be transitive.
+
+\begin{lemma}\label{partners}
+Let $w$ be a return. Suppose $Y$ consists of $j<r$ full outputs and $b_w(y)\le1$ for $y\notin Y$. Put $R=\{x\in C:xw\notin Y\}$. Then $P(x)\subseteq R$ for all $x\in R$.
+\end{lemma}
+
+\begin{proof}
+Put $Z=Rw$. The restriction $R\to Z$ is bijective and $|Z|=m-jK$. Each $Iw$, $I\in\mathcal I$, contains $Y$. For any $z\in Z$ choose $I$ containing an antecedent of $z$. Then $Y\cup\{z\}\subseteq Iw$. Every minimum word $f$ acts injectively on this set. Thus $|Yf|=j$ and
+\[
+               Z\subseteq \{x\in C:xf\notin Yf\}.
+\]
+The right side has size $m-jK$ by Lemma~\ref{full}, so equality holds for every minimum $f$. A pair of partners can be merged by a minimum word, by appending one to any merging word. It follows that $P(z)\subseteq Z$ for $z\in Z$.
+
+For $x\in R$ pull back $P(xw)$ along the bijection $R\to Z$. This gives $|P(xw)|$ distinct members of $P(x)\cap R$. Since $|P(xw)|=|P(x)|$, this accounts for every partner of $x$.
+\end{proof}
+
+\begin{lemma}\label{steer}
+Under the hypotheses of Lemma~\ref{partners}, each point of $C$ can be sent into $R$ by at most $j$ permutation letters on $C$.
+\end{lemma}
+
+\begin{proof}
+Start with $R$, which has size $(r-j)K>0$ and contains all partners of its members. If the current set $U$ differs from $C$, transitivity gives a permutation letter $b$ on $C$ with $b^*U\not\subseteq U$. Indeed, take an entering edge on a path from the complement. Replace $U$ by $U\cup b^*U$. It still contains the partners of all its members. Each new point brings its entire fibre under any fixed minimum word. That fibre has size $K$ and is disjoint from the old set, since all its points are partners. The process ends within $j$ steps. Every point added at step $i$ can be sent to $R$ in at most $i$ letters.
+\end{proof}
+
+\newpage
+\subsection*{Adding the costs across fibres}
+\begin{theorem}[Transfer to minimum rank]\label{transfer}
+In the setting of Section~\ref{counts}, suppose $r<m$. Let $B$ be a nonnegative integer. Assume that whenever a return $w$ has $2\le b_w(y)<K$, some return $u$ satisfies
+\[
+        g=b_{uw}(y)-b_w(y)>0,\qquad |u|\le Bg .
+\]
+Then
+\begin{equation}\label{transferBill}
+  \mn\le e+(m-2r)B+r(q+e)+\binom{r+1}{2}.
+\end{equation}
+If $K=2$, the hypothesis is empty and the estimate is independent of $B$.
+\end{theorem}
+
+\begin{proof}
+Start with the empty return and no designated outputs. Suppose $w$ has $j<r$ designated full outputs $Y$. If some other output already has two or more origins, select it. Otherwise Lemma~\ref{first} gives a return $d$ with a doubled point $z$. Use Lemma~\ref{steer} to send $z$ by a word $v$ of length at most $j$ into $R$. In $dvw$, the output $zvw$ is outside $Y$ and has at least two origins. Fullness of the designated outputs persists by Lemma~\ref{full}.
+
+Use the hypothesis on the selected output until it is full. Its increments sum to at most $K-2$. The full cost of this stage is at most
+\[
+             q+1+e+j+(K-2)B .
+\]
+Designate the new output and continue. After the $r$ stages, the $r$ full fibres cover all $m$ origins. Prepend $t$ to the resulting word to start from $Q$. The sum over $0\le j<r$ plus $e$ gives~\eqref{transferBill}.
+\end{proof}
+
+It suffices that every $S\subseteq C$ with $2\le |S|<K$ have a return $u$ of length at most $B$ with $|u^*S|>|S|$. Apply this to $S=w^*\{y\}$.
+
+For example, suppose $m<3r$ and $e\le q$. Since $m=rK$, either $t$ attains rank $r$ or $K=2$. In the latter case we can take $B=n+e$ without checking any enlargement. Thus the square holds here for an arbitrary transitive permutation action on $C$ with such a word $t$. The action need not be cyclic or regular.
+
+\section{Shortening a change on a single cycle}\label{short}
+
+We prove a relative extension lemma for arbitrary rational observations. The range of lengths in the proof is the annulus of Zhu~\cite{zhu}. Here it arises as the support of a single characteristic polynomial.
+
+\begin{lemma}\label{shorten}
+In the setting of Theorem~\ref{main}, let $h:Q\to\Q$ and set
+\[
+               F(u)=\sum_{x\in C} h(xua^e).
+\]
+If some word $u$ has $F(u)>F(\varepsilon)$, one such word has length at most $n$.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Write $d=n-1$. On the space of columns modulo constant columns, let $M_b$ be the matrix induced by $v(x)\mapsto v(xb)$. In this notation $M_{bu}=M_bM_u$. If $p=\ch_C$ is a row and $y$ is the class of the column $x\mapsto h(xa^e)$, the row $p[b]-p$ vanishes on constants. It induces a functional $x_b$ satisfying
+\[
+   D_b(u)\coldef F(bu)-F(u)=x_bM_u y .
+\]
+On the full column space the cycle block has characteristic polynomial $X^m-1$ and the off-cycle block is nilpotent of dimension $q$. Passing to the quotient removes the factor $X-1$. Therefore
+\[
+            \det(XI-M_a)= X^q(1+X+\cdots+X^{m-1}).
+\]
+Also $F(au)=F(u)$ and $F(ua^m)=F(u)$, since $a$ permutes $C$ and $a^{m+e}=a^e$.
+
+Suppose $F(w)\le F(\varepsilon)$ for $|w|\le d+1$. We show $D_b(u)=0$ for all $b$ and $|u|\le d$, by strong induction on the number $s$ of letters in $u$ different from $a$. For any $u$ with at most $s$ such letters and $|u|\le d$, we already have $F(u)=F(\varepsilon)$. Indeed, delete leading $a$'s by left invariance, and delete each other leading letter by the induction hypothesis on its suffix, which has fewer than $s$ such letters. At $s=0$ only left invariance is needed. Thus
+\[
+        D_b(u)\le0 \qquad (|u|\le d,\ \nu(u)=s),
+\]
+where $\nu$ counts the letters different from $a$.
+
+Introduce an indeterminate $z$ and write
+\[
+  T(z)=M_a+z\!\sum_{b\ne a} M_b,\qquad
+  \det(XI-T(z))=\sum_{j=0}^{d} c_j(z) X^j .
+\]
+In $x_b T(z)^j y$, the coefficient of $z^i$ is the sum of $D_b(u)$ over literal words $u$ with $|u|=j$ and $\nu(u)=i$, with all multiplicities.
+
+For $j\le d$ all coefficients of degree below $s$ in that scalar vanish by induction. Apply $x_b$ and $y$ to Cayley--Hamilton over $\Q[z]$ and take the coefficient of $z^s$. Only $c_j(0)$ can contribute. This yields
+\[
+  0=[z^s]\sum_{j=0}^{d} c_j(z)x_b T(z)^j y
+   =\sum_{j=q}^{d}\ \sum_{\substack{|u|=j\\\nu(u)=s}} D_b(u).
+\]
+Every term is nonpositive, so every term vanishes. For $|u|<q$, append copies of $a^m$ until the length is in $[q,d]$. This is possible since $d=q+m-1$, and it changes neither $\nu$ nor $D_b$. This proves the induction.
+
+If $y=0$ every $D_b$ vanishes. Otherwise the span of $\{M_u y:|u|\le i\}$ starts at dimension one and stabilizes permanently at the first equality of successive spaces. It therefore spans the full orbit by $i=d$. Each $x_b$ vanishes on that span. Deleting letters from the left now gives $F(w)=F(\varepsilon)$ for all $w$, a contradiction.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $t=a^e$. The powers of $a$ on $C$ give the transitivity of Section~\ref{counts}. Lemma~\ref{full} gives $m=rK$. If $r=m$, the word $t$ reaches the minimum with $e\le q\le q^2=(n-r)^2$.
+
+Suppose $r<m$. Given $S\subseteq C$ with $2\le |S|<K$, take $h=\ch_S$ in Lemma~\ref{shorten}. Then $F(\varepsilon)=|S|$ and $F(u)=|(ut)^*S|$. Lemma~\ref{full} supplies the strict rise needed by Lemma~\ref{shorten}. Consequently there is a return $ut$ of length at most $n+e$ enlarging $S$. Apply Theorem~\ref{transfer} with $B=n+e$. Substituting $n=m+q$ gives~\eqref{save}.
+\end{proof}
+
+\section{A consequence for regular clusters}\label{reg}
+Suppose a nonempty set $\Gamma$ of letters acts on $C$ by right translations generating a regular group. Suppose also that every word in $\Gamma^e$ sends $Q$ into $C$. Such a word is a \emph{tail}. The next application uses the proof of Thompson's relative extension theorem~\cite[Theorem~1.1]{thompson}. The stated theorem there assumes synchronization, so we spell out the change of hypothesis.
+
+\begin{corollary}\label{regular}
+The bounds of Theorem~\ref{main} hold for a regular cluster, with $e$ the least common tail length.
+\end{corollary}
+
+\begin{proof}
+Take any tail $t$. As $Ct=C$, we have $Qt=C$. Every path using only $\Gamma$ outside $C$ has no repeated vertex, since otherwise arbitrarily long paths could stay outside $C$. Thus $e\le n-m$. It remains to handle the growth hypothesis in Theorem~\ref{transfer} for $r<m$.
+
+Let $S\subseteq C$ with $2\le |S|<K$. In the notation of~\cite[\S3.1]{thompson}, set $\nu_\tau(v)=|(v\tau)^*S|$ for each tail $\tau$. The use of a reset word immediately after (3.5) there gives a word $v$ and a tail $\tau$ with $\nu_\tau(v)\ne|S|$. Here Lemma~\ref{full} gives $\nu_t(v)>|S|$. Telescoping along $v$ gives a letter $f$ and a suffix $w$ with $\nu_t(fw)-\nu_t(w)\ne 0$. This supplies exactly the nonzero triple used to start the minimization over all tails in that proof. The remainder of Sections~3--6 there uses the regular action, the common tail property, that triple and the assumed failure of short extension. It yields $u$ and a possibly different tail $\tau$ with $|u|\le n$ and $\nu_\tau(u)>|S|$. Thus $u\tau$ is a return of length at most $n+e$. Theorem~\ref{transfer} applies.
+\end{proof}
+
+\section{Verification and scope}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a178bb8d34af489464c7111325d15d3f099a2e0a/one-cluster-minimum-rank/code}{\underline{Lean~4.35.0 project}} proves Theorem~\ref{main}, Theorem~\ref{transfer} and the rational shortening lemma from definitions of words and images. The separate deduction of Corollary~\ref{regular} uses the cited paper. Our main proof is independent of that deduction.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Lean declaration\\ \hline
+Minimum rank and the one-cluster condition & \proofid{Cerny106.Minimum}, \proofid{Cerny133.OneCluster}\\
+Theorem~\ref{main} & \proofid{Cerny133.OneCluster.square}, \proofid{.sharp}\\
+Lemmas~\ref{partners} and~\ref{steer} & \proofid{Cerny132.Capacity.solid\_origins}, \proofid{.steer}\\
+Theorem~\ref{transfer} & \proofid{Cerny132.Capacity.total}\\
+Lemma~\ref{shorten} & \proofid{Cerny133.OneCluster.shorten}\\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+The code defines the single-cycle condition by intersection of every pair of forward orbits at possibly different times. In a finite functional graph each orbit eventually reaches a cycle. This makes the two formulations equivalent. To compute on the quotient by constants the code fixes a cycle point $z$ and uses coordinates $v(x)-v(z)$ for $x\ne z$. The resulting matrix has entries $[xb=y]-[zb=y]$ indexed by $x,y\ne z$.
+
+For the cycle block, the formal proof reads one entry of Cayley--Hamilton at a time. Let $p_i$ be the coefficient of degree $i$ in the characteristic polynomial of that block. For $i<m-1$, set $y=za^{m-1}$ and choose the unique $x\in C$ with $xa^i=y$. Both $x$ and $y$ differ from $z$. The $(x,y)$ entry gives $p_i-p_{m-1}=0$, since an orbit hits $y$ once in the first $m$ positions. Monicity gives $p_{m-1}=1$. The off-cycle block contributes $X^q$. This verifies the coefficient identity used in Lemma~\ref{shorten} even when $m=1$.
+
+An independent breadth-first search on images checks~\eqref{price} for all binary one-cluster automata with at most five states. The search orders the cycle first and the remaining states by distance to it. Each remaining state can then choose an earlier state as parent. The second letter ranges over all maps. The resulting 207,365 listings include isomorphic copies. The six-state equality case on page~2 is also included separately.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with the research, proofs, Lean formalization and computations, and generated most of the manuscript.
+
+\begin{thebibliography}{10}\small
+\bibitem{carpi} A. Carpi and F. D'Alessandro,
+Independent sets of words and the synchronization problem,
+\emph{Adv. in Appl. Math.} \textbf{50} (2013), 339--355.
+\href{https://doi.org/10.1016/j.aam.2012.07.003}{doi:10.1016/j.aam.2012.07.003}.
+\href{https://arxiv.org/abs/1111.5467}{arXiv:1111.5467}.
+
+\bibitem{dubuc} L. Dubuc,
+Sur les automates circulaires et la conjecture de \cern{},
+\emph{RAIRO Inform. Th\'eor. Appl.} \textbf{32} (1998), 21--34.
+\href{https://doi.org/10.1051/ita/1998321-300211}{doi:10.1051/ita/1998321-300211}.
+
+\bibitem{kari} J. Kari,
+A counter example to a conjecture concerning synchronizing words in finite automata,
+\emph{Bull. EATCS} \textbf{73} (2001), 146.
+
+\bibitem{krv} J. Kari, A. Ryzhikov and A. Varonka,
+Words of minimum rank in deterministic finite automata,
+\emph{Developments in Language Theory}, DLT 2019, 74--87.
+\href{https://doi.org/10.1007/978-3-030-24886-4_5}{doi:10.1007/978-3-030-24886-4\_5}.
+
+\bibitem{rys} I. Rystsov,
+\cern{} type automata and rank conjecture, preprint, 2025.
+\href{https://arxiv.org/abs/2501.19166}{arXiv:2501.19166}.
+
+\bibitem{steinberg} B. Steinberg,
+The \cern{} conjecture for one-cluster automata with prime length cycle,
+\emph{Theoret. Comput. Sci.} \textbf{412} (2011), 5487--5491.
+\href{https://doi.org/10.1016/j.tcs.2011.06.012}{doi:10.1016/j.tcs.2011.06.012}.
+
+\bibitem{thompson} J. Thompson,
+Regular clusters and the \cern{} bound, preprint, November 2026.
+\href{https://hexagonmath.org/pdf/2611.01512v2}{Hexagon 2611.01512v2}.
+
+\bibitem{zhu} Y. Zhu,
+The \cern{} conjecture for one-cluster automata via annular spectral descent, preprint, July 2026.
+\href{https://arxiv.org/abs/2607.19675v1}{arXiv:2607.19675v1}.
+\end{thebibliography}
+\end{document}
