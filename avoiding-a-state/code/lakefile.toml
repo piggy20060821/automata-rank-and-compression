@@ -1,5 +1,5 @@
 name = "AvoidingState"
-version = "1.0.0"
+version = "2.0.0"
 defaultTargets = ["AvoidingState"]
 
 [[require]]
@@ -10,4 +10,4 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "AvoidingState"
 srcDir = "Proofs"
-roots = ["Account112", "AvoidingState", "Connected104", "Contest112", "Drop112", "Entry112", "Exit104", "General112", "Reach105", "Rows105", "Suffix112"]
+roots = ["Account112", "Advance146", "AvoidingState", "Connected104", "Contest112", "Convert146", "Counting146", "Deadline105", "Drop112", "Entry112", "Exit104", "General112", "Guards146", "Initial146", "Omit146", "Reach105", "Rows105", "Stop146", "Suffix112", "TestBoth146"]

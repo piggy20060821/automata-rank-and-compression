@@ -1,0 +1,58 @@
+✔ [1993/1997] Built Connected104 (782ms)
+✔ [1994/1999] Built Exit104 (825ms)
+✔ [1995/1999] Built Account112 (1.3s)
+✔ [1996/2044] Built Reach105 (952ms)
+✔ [2119/2138] Built Suffix112 (839ms)
+✔ [2123/2138] Built Entry112 (829ms)
+✔ [2124/2138] Built Rows105 (1.1s)
+✔ [2125/2138] Built Drop112 (1.1s)
+ℹ [2126/2138] Built Deadline105 (1.2s)
+info: Proofs/Deadline105.lean:135:0: 'Cerny105.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2127/2138] Built Contest112 (1.3s)
+info: Proofs/Contest112.lean:112:0: 'Cerny112.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2128/2138] Built General112 (1.3s)
+info: Proofs/General112.lean:131:0: 'Cerny112.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/General112.lean:132:0: 'Cerny112.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2129/2138] Built TestBoth146 (1.2s)
+info: Proofs/TestBoth146.lean:94:0: 'Cerny146.short_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2130/2138] Built Guards146 (1.2s)
+info: Proofs/Guards146.lean:107:0: 'Cerny146.Guard.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Guards146.lean:108:0: 'Cerny146.Guard.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2131/2138] Built Convert146 (1.2s)
+info: Proofs/Convert146.lean:103:0: 'Cerny146.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2132/2138] Built Advance146 (1.2s)
+info: Proofs/Advance146.lean:73:0: 'Cerny146.Front.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Advance146.lean:74:0: 'Cerny146.Back.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2133/2138] Built Counting146 (1.3s)
+info: Proofs/Counting146.lean:82:0: 'Cerny146.race' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Counting146.lean:83:0: 'Cerny146.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2134/2138] Built Initial146 (1.4s)
+info: Proofs/Initial146.lean:101:0: 'Cerny146.both_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2135/2138] Built Stop146 (1.2s)
+info: Proofs/Stop146.lean:117:0: 'Cerny146.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2136/2138] Built Omit146 (1.2s)
+info: Proofs/Omit146.lean:110:0: 'Cerny146.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Omit146.lean:111:0: 'Cerny146.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Omit146.lean:112:0: 'Cerny146.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2137/2138] Built AvoidingState (1.1s)
+info: Proofs/AvoidingState.lean:8:0: Cerny146.avoid.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
+  (possible : Cerny112.CanMiss δ P) : Cerny146.Miss δ P (Cerny146.allowance (Cerny112.size P))
+info: Proofs/AvoidingState.lean:9:0: Cerny146.one.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {x : Q}
+  (possible : ∃ w, x ∉ Cerny105.out δ w) :
+  ∃ u, u.length ≤ Fintype.card Q * (Fintype.card Q + 1) / 2 - min 2 (Fintype.card Q - 1) ∧ x ∉ Cerny105.out δ u
+info: Proofs/AvoidingState.lean:10:0: Cerny146.triangle.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
+  (possible : ∃ w, ¬P ⊆ Cerny105.out δ w) :
+  ∃ u, u.length ≤ (Fintype.card Q - P.card + 1) * (Fintype.card Q - P.card + 2) / 2 ∧ ¬P ⊆ Cerny105.out δ u
+info: Proofs/AvoidingState.lean:11:0: Cerny112.general_bound.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
+  [Fintype Q] (possible : Cerny112.CanMiss δ P) : Cerny112.Within δ P (Cerny112.budget (Cerny112.size P))
+info: Proofs/AvoidingState.lean:12:0: Cerny112.avoid_point.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {p : Q} [Fintype Q]
+  (possible : ∃ w, p ∉ Cerny105.out δ w) :
+  ∃ w,
+    ↑w.length ≤ 2 * ↑(Fintype.card Q) * ↑(Fintype.card Q) * (1 - Real.log 2) + ↑(Fintype.card Q) + 2 ∧
+      p ∉ Cerny105.out δ w
+info: Proofs/AvoidingState.lean:14:0: 'Cerny146.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/AvoidingState.lean:15:0: 'Cerny146.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/AvoidingState.lean:16:0: 'Cerny146.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/AvoidingState.lean:17:0: 'Cerny112.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/AvoidingState.lean:18:0: 'Cerny112.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2138 jobs).

@@ -5,6 +5,8 @@ Checking Exit104
 Checking Reach105
 Checking Rows105
 Checking Suffix112
+Checking Deadline105
+'Cerny105.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Drop112
 Checking Entry112
 Checking Contest112
@@ -12,7 +14,36 @@ Checking Contest112
 Checking General112
 'Cerny112.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerny112.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TestBoth146
+'Cerny146.short_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Guards146
+'Cerny146.Guard.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.Guard.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Convert146
+'Cerny146.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Advance146
+'Cerny146.Front.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.Back.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counting146
+'Cerny146.race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Initial146
+'Cerny146.both_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stop146
+'Cerny146.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Omit146
+'Cerny146.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.one' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking AvoidingState
+Cerny146.avoid.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
+  (possible : Cerny112.CanMiss δ P) : Cerny146.Miss δ P (Cerny146.allowance (Cerny112.size P))
+Cerny146.one.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {x : Q}
+  (possible : ∃ w, x ∉ Cerny105.out δ w) :
+  ∃ u, u.length ≤ Fintype.card Q * (Fintype.card Q + 1) / 2 - Min.min 2 (Fintype.card Q - 1) ∧ x ∉ Cerny105.out δ u
+Cerny146.triangle.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
+  (possible : ∃ w, ¬P ⊆ Cerny105.out δ w) :
+  ∃ u, u.length ≤ (Fintype.card Q - P.card + 1) * (Fintype.card Q - P.card + 2) / 2 ∧ ¬P ⊆ Cerny105.out δ u
 Cerny112.general_bound.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {P : Finset Q}
   [Fintype Q] (possible : Cerny112.CanMiss δ P) : Cerny112.Within δ P (Cerny112.budget (Cerny112.size P))
 Cerny112.avoid_point.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {δ : A → Q → Q} {p : Q} [Fintype Q]
@@ -20,18 +51,30 @@ Cerny112.avoid_point.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {�
   ∃ w,
     ↑w.length ≤ 2 * ↑(Fintype.card Q) * ↑(Fintype.card Q) * (1 - Real.log 2) + ↑(Fintype.card Q) + 2 ∧
       p ∉ Cerny105.out δ w
+'Cerny146.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny146.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerny112.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerny112.avoid_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 All local sources compiled with warnings fatal.
-replaying AvoidingState
+replaying Advance146
 replaying Account112
-replaying Contest112
 replaying Connected104
+replaying AvoidingState
+replaying Convert146
+replaying Contest112
+replaying Deadline105
+replaying Counting146
 replaying Entry112
 replaying Drop112
 replaying General112
 replaying Exit104
-replaying Rows105
+replaying Initial146
+replaying Guards146
 replaying Reach105
+replaying Omit146
+replaying Stop146
+replaying Rows105
+replaying TestBoth146
 replaying Suffix112
-Kernel replay complete for 11 local modules. Package dependencies from cache.
+Kernel replay complete for 20 local modules. Package dependencies from cache.

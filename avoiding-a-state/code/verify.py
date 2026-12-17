@@ -11,7 +11,7 @@ project = Path(__file__).resolve().parent
 lake = shutil.which("lake") or str(Path.home()/".elan/bin/lake")
 sources = project/"Proofs"
 allowed = {"propext", "Classical.choice", "Quot.sound"}
-expected = ('Cerny112.general_bound', 'Cerny112.avoid_point')
+expected = ('Cerny146.avoid', 'Cerny146.one', 'Cerny146.triangle', 'Cerny112.general_bound', 'Cerny112.avoid_point')
 
 def run():
     local = {f.stem:f for f in sources.glob("*.lean")}
@@ -42,11 +42,11 @@ def run():
     # No output directory from a previous build of this project is an input.
     paths = [(project/p).resolve() for p in raw.split(os.pathsep) if p]
     paths = [str(p) for p in paths if p != (project/".lake/build/lib/lean").resolve()]
-    with TemporaryDirectory(prefix="rank-proof-") as temp, ThreadPoolExecutor(max_workers=3) as threads:
+    with TemporaryDirectory(prefix="rank-proof-") as temp, ThreadPoolExecutor(max_workers=2) as threads:
         env = {**os.environ, "LEAN_PATH":os.pathsep.join([temp,*paths])}
         def check(name):
             target = Path(temp)/(name+".olean")
-            return name,subprocess.run([lean,"-DwarningAsError=true","-Dpp.fullNames=true","-o",str(target),
+            return name,subprocess.run([lean,"-j1","-DwarningAsError=true","-Dpp.fullNames=true","-o",str(target),
                                         local[name].name],cwd=sources,env=env,text=True,stdout=subprocess.PIPE,
                                         stderr=subprocess.STDOUT)
         done = set()
