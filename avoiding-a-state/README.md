@@ -2,18 +2,24 @@
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-[Read the 5-page preprint](paper/avoiding-a-state.pdf) · [LaTeX](paper/main.tex) · [Lean entry point](code/Proofs/AvoidingState.lean) · [Verification log](verification/lean.log)
+[Read the 7-page revision](paper/avoiding-a-state.pdf) · [LaTeX](paper/main.tex) · [Lean entry point](code/Proofs/AvoidingState.lean) · [Verification log](verification/lean.log)
 
-Let P be a nonempty set of states and N = n − |P| + 1. If some word omits at least one member of P from its image, such a word exists of length at most 2(1 − ln 2)N² + N + 2. This includes a single prescribed avoidable state. The theorem requires neither strong connectivity nor synchronization.
+## The result
 
-The proof compares a low-rank word with a second word that forces many outputs via its suffixes. A logarithmic potential pays for replacements. Lean proves the word-length assertions. The running time of the algorithm is justified in the paper. Avoiding all members of P simultaneously is a different problem.
+In a complete deterministic automaton on n states, let P be a nonempty target set and N = n − |P| + 1. If a word omits at least one member of P from the image of the whole automaton, some such word has length at most **N(N + 1)/2 − min(2, N − 1)**. The automaton can be disconnected and need not synchronize. For a single avoidable state when n = 100, the guarantee improves from 6,239 to 5,048 letters.
+
+A short path back to the target may shrink the image of a prefix. If every chosen path is injective there, the prefix itself can serve as a suffix that detects missing outputs. This gives two units of progress for a single increase of the common length allowance. The argument leaves the linear avoidance conjecture open. It gives no guarantee of simultaneously avoiding all members of P.
+
+Version 2.0.0 replaces the estimate and proof from [version 1 on Zenodo](https://doi.org/10.5281/zenodo.25242850) and [Hexagon v1](https://hexagonmath.org/abs/2612.02734v1). The old sources and the original search scripts remain available.
 
 ## Reproducing the proofs
 
-The source cited in the paper is [pinned to this commit](https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/avoiding-a-state/code). The local project contains 11 Lean modules, the Lean 4.35.0 toolchain specification and the Mathlib dependency manifest. The main checks in `AvoidingState.lean` are
+The [pinned sources](https://github.com/piggy20060821/automata-rank-and-compression/tree/1aec7e3b318eb690a108e116e86186a58093ad45/avoiding-a-state/code) include 19 proof modules and one entry point, for Lean 4.35.0 with pinned Mathlib dependencies. Lean verifies the existence and length statements. The paper gives the polynomial-time implementation and its consequence for dropping rank.
 
-- `Cerny112.general_bound`
-- `Cerny112.avoid_point`
+- [Arbitrary target](code/Proofs/Omit146.lean#L69) — `Cerny146.avoid`
+- [Single state](code/Proofs/Omit146.lean#L100) — `Cerny146.one`
+- [Prefix conversion](code/Proofs/Convert146.lean), [length accounting](code/Proofs/Counting146.lean), [last step](code/Proofs/TestBoth146.lean), [small cases](code/Proofs/Initial146.lean)
+- [First version](code/Proofs/General112.lean) — `Cerny112.general_bound` and `Cerny112.avoid_point`
 
 Install [elan](https://github.com/leanprover/elan) and Python 3.10 or newer. From this article directory run
 
@@ -28,19 +34,18 @@ The independent verifier compiles the entire local import graph in a fresh direc
 
 ## Reproducing the finite checks
 
-The breadth-first search checks the local step on finite examples. The additional queue search and sample runs are exploratory and are unnecessary for the proof.
-
-From the article directory run
+From this article directory run
 
 ```sh
-cd checks
-python3 -B verify_bound.py
+python3 -B checks/triangle.py
 ```
 
-The outputs are in [verification](verification/). These finite checks supplement the mathematical proofs. To typeset the article, run `pdflatex main.tex` twice in `paper/` and rerun if cross-references change. To check the distributed files, use `shasum -a 256 -c SHA256SUMS` in the article directory.
+The script constructs a word on inputs satisfying the theorem's promise and compares it with breadth-first search on subsets. It checks all pairs of letter tables up to interchange for 2 to 4 states, including repeated letters, and every nonempty feasible target. It also runs 968 sampled and classical examples on 5 to 12 states. The [test output](verification/triangle.log) includes counts for N = 2. The older `verify_bound.py` and queue experiments concern the first version.
+
+To typeset the article, run `pdflatex main.tex` twice in `paper/` and rerun if cross-references change. To check the distributed files, use `shasum -a 256 -c SHA256SUMS` in the article directory.
 
 ## Attribution
 
-OpenAI Codex assisted with mathematical exploration, proof development, formalization, computation and manuscript preparation. The manuscript text was primarily AI-generated. The author reports that parts of the work have been checked and understood by a human.
+OpenAI Codex assisted with mathematical exploration, proof development, formalization, computation and manuscript preparation. The manuscript text was primarily AI-generated. The author personally checked and understood the problem and the revised main theorem statement. The detailed proofs and Lean source have not been human-checked.
 
 Original material is licensed under [CC BY 4.0](LICENSE). The author is [Xinping Su](https://orcid.org/0009-0000-5308-3012).

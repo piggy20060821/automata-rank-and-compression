@@ -34,11 +34,11 @@ A proper monolith obstructs simplicity of the complex augmentation algebra. An i
 
 ### [Avoiding a state by counting suffix images](avoiding-a-state/)
 
-If a word can omit at least one member of a nonempty target set P from its image, there is one of length at most 2(1 − ln 2)N² + N + 2, where N = n − |P| + 1. No connectivity assumption is needed.
+For N = n − |P| + 1, some word of length at most N(N + 1)/2 − min(2, N − 1) omits at least one member of P whenever this is possible. No connectivity or synchronization hypothesis is needed.
 
-[PDF · 5 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [DOI 10.5281/zenodo.25242850](https://doi.org/10.5281/zenodo.25242850) · [Download source archive](https://zenodo.org/records/25242850/files/avoiding-a-state-lean-sources.zip?download=1) · [Hexagon 2612.02734v1](https://hexagonmath.org/abs/2612.02734v1) · [LaTeX](avoiding-a-state/paper/main.tex)
+[PDF · 7 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [LaTeX](avoiding-a-state/paper/main.tex) · [First version on Zenodo](https://doi.org/10.5281/zenodo.25242850) · [Hexagon v1](https://hexagonmath.org/abs/2612.02734v1)
 
-[11 Lean modules](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Target set](avoiding-a-state/code/Proofs/General112.lean#L101) · [One state](avoiding-a-state/code/Proofs/General112.lean#L120) · [Replay log](avoiding-a-state/verification/lean.log)
+[20 Lean modules](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Target set](avoiding-a-state/code/Proofs/Omit146.lean#L69) · [One state](avoiding-a-state/code/Proofs/Omit146.lean#L100) · [Replay log](avoiding-a-state/verification/lean.log) · [Finite checks](avoiding-a-state/checks/triangle.py)
 
 ### [A one-quarter bound for merging a specified state](merging-a-specified-state/)
 

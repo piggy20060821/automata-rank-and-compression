@@ -1,188 +1,243 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{amsmath,amsthm,amssymb}
-\usepackage[hmargin=1in,top=0.93in,bottom=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1.02in,top=.92in,bottom=.97in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Avoiding a state by counting suffix images},pdfauthor={Xinping Su}}
+\hypersetup{pdftitle={Avoiding a state by counting suffix images},pdfauthor={Xinping Su},pdfsubject={A triangular bound for avoiding words in complete deterministic automata}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
 \newcommand{\rk}{\operatorname{rk}}
-\newcommand{\B}{\mathcal B}
-\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\miss}{\nsubseteq}
+\newcommand{\Qrat}{\mathbb Q}
+\newcommand{\src}[2]{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/1aec7e3b318eb690a108e116e86186a58093ad45/avoiding-a-state/code/Proofs/#1.lean}{\underline{\texttt{#2}}}}
+\linespread{1.07}
 \raggedbottom
-\setlength{\emergencystretch}{1.7em}
-\clubpenalty=9000
-\widowpenalty=9000
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
 \begin{document}
 \begin{center}
 {\LARGE Avoiding a state by counting suffix images\par}
-\vspace{.72em}
+\vspace{.7em}
 Xinping Su\\[-1pt]
 \small Independent researcher, Wuhan, China\\[-1pt]
 \href{mailto:13124268021@163.com}{13124268021@163.com}\quad\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\\[4pt]
-13 December 2026
+18 December 2026
 \end{center}
 \begin{abstract}
-An input word avoids a state if that state is missing from the image of the whole automaton. We reduce the quadratic coefficient in the upper bound on the length of a shortest avoiding word from \(1\) to \(2(1-\log 2)=0.6137056\ldots\). The bound holds for every avoidable state of a complete deterministic automaton. We build two words independently. One has small rank. The other forces many different outputs, because all suffix images of a state that has yet to be avoided must occur together. If the second word itself has small rank, it can replace the first. A logarithmic potential bounds the total length after all replacements.
+If a state of an $n$-state complete deterministic automaton can be avoided, it can be avoided in at most $n(n+1)/2-2$ letters for $n\ge3$. This reduces the leading coefficient of the bound in the first version from $2(1-\log 2)$ to $1/2$. The argument works without connectivity or synchronization. We look for short paths back to the target from the image of a prefix. If none of the paths reduces the size of that image, each distinguishes a point whose absence would certify avoidance. The prefix itself can then serve as a suffix forcing many outputs. We give a polynomial-time construction and a Lean proof of the length bound.
 \end{abstract}
 \noindent{\small\textit{Keywords.} Avoiding words, finite automata, rank, suffix images.\quad\textit{MSC 2020.} 68Q45, 20M35.}
 
 \section{Introduction}
-Let a finite alphabet act on the right by total functions on an \(n\)-element set \(Q\). We write \(Xw=\{xw:x\in X\}\) and \(\rk(w)=|Qw|\). The empty word acts as the identity. For nonempty \(P\subseteq Q\), let
+A word avoids a state if no initial state ends there. This matters for synchronization. If $q$ is the only preimage of one output of a word $w$, then prepending any word that avoids $q$ removes that output and lowers the rank of $w$. When there are many such singleton fibres, losing just one of their sources is enough.
+
+Let a finite alphabet $\Sigma$ act on the right by total maps on a set $Q$ of $n$ states. Write $Xw=\{xw:x\in X\}$, $\rk(w)=|Qw|$ and $X\eps=X$. For $\varnothing\ne P\subseteq Q$ put
 \[
- A(P)=\min\{|w|:P\nsubseteq Qw\},
+ A(P)=\min\{|w|:P\miss Qw\},\qquad p=|P|,\quad N=n-p+1,\quad T(j)=j(j+1)/2,
 \]
-with the minimum of an empty set equal to infinity. This asks for the disappearance of \emph{at least one} member of \(P\). All logarithms are natural.
+where $\min\varnothing=\infty$. We require the absence of \emph{at least one} member of $P$. Simultaneous avoidance of every member is a different problem~\cite{fsv}.
 
 \begin{theorem}\label{thm}
-If \(A(P)<\infty\) and \(N=n-|P|+1\), then
+If $A(P)<\infty$, then
 \[
- A(P)\le \B(N):=2(1-\log 2)N^2+N+2.
+ \boxed{\displaystyle A(P)\le L(N):=T(N)-\min\{2,N-1\}.}
 \]
-There is a polynomial-time algorithm producing such a word.
+A witnessing word can be constructed in polynomial time from the transition table and $P$, without a given avoiding word.
 \end{theorem}
+For a single specified state $N=n$. The three bounds below apply to the same input and are rounded down to whole letters. The improvement concerns worst-case guarantees.
 
-In particular, any avoidable state can be avoided in at most \(\lfloor\B(n)\rfloor\) letters. Strong connectivity and synchronization are unnecessary. For \(P\subsetneq Q\), Szyku{\l}a's Corollary~5~\cite{orig} gives \((N-2)(N-1)+2\) under the same hypotheses. Theorem~\ref{thm} gives a strictly smaller real bound for every \(N\ge10\). Both estimates can be used. For instance, when \(n=100\) and \(P\) is a singleton, the earlier bound is \(9704\) and the new bound rounds down to \(6239\).
-
-Avoidance enters reset bounds because avoiding a singleton fibre of a word by a prefix lowers its rank. The problem of avoiding a given state in \(2n-2\) steps in a strongly connected synchronizing automaton remains open here~\cite[\S2.2]{survey}. Avoiding \emph{all} states of a prescribed subset is a separate question~\cite{fsv}.
+\begin{center}
+\small
+\begin{tabular}{r@{\qquad}r@{\qquad}r@{\qquad}r}
+\hline
+$n$ & Szyku{\l}a~\cite[Cor.~5]{orig} & First version~\cite{vone} & Theorem~\ref{thm}\\
+\hline
+10 & 74 & 73 & 53\\
+50 & 2354 & 1586 & 1273\\
+100 & 9704 & 6239 & 5048\\
+\hline
+\end{tabular}
+\end{center}
 
 \newpage
-\section{Why two words help}
-
-For a word \(w\) define the set of required outputs
+\section{Where the improvement comes from}
+For a nonempty proper $P$, Szyku{\l}a~\cite[Corollary~5 and Theorem~6]{orig} gives a polynomial-time construction with length at most $(N-2)(N-1)+2$. The estimates agree for $N=2,3,4$. For $N\ge3$ the difference is
 \[
- T(w)=\bigcup_{w=ab} P b ,
+ (N-2)(N-1)+2-L(N)=\tfrac12(N-3)(N-4).
 \]
-including both the full and the empty suffix. Prepending a word preserves every old suffix. Thus \(T(w)\subseteq T(uw)\) for every \(u\).
+Thus the saving is strict from $N=5$ onwards. The first version of this paper~\cite{vone} used a logarithmic potential to obtain $2(1-\log 2)N^2+N+2$, where $\log$ denotes the natural logarithm. We replace that potential by an integer count. The conjectured $2n-2$ bound for a single target in strongly connected synchronizing automata~\cite[\S2.2]{survey} is still out of reach. For comparison, Ferens, Szyku{\l}a and Vorel~\cite[Theorem~4]{fsv} give a binary family with avoiding threshold $2n-3$ for $n\ge7$.
 
-\begin{lemma}\label{cross}
-If \(\rk(v)<|T(w)|\), some prefix of \(vw\) misses a member of \(P\).
-\end{lemma}
-\begin{proof}
-If \(P\subseteq Qva\) for every prefix \(a\) of \(w\), then \(Pb\subseteq Qvw\) for every factorization \(w=ab\). Consequently \(|T(w)|\le|Qvw|\le|Qv|\).
-\end{proof}
+\paragraph{From suffix images to a certificate.}
+Suppose that every prefix of $bw$ has image containing $P$. For any split $w=ac$ we have $P\subseteq Qba$, and hence $Pc\subseteq Qbw$. Thus all suffix images $Pc$ have to occur together. A small image $Qb$ may leave too little room for them.
 
-\begin{example}
-Take the states \(0,1,2,3\), a cyclic shift \(a:i\mapsto i+1\bmod 4\), and a letter \(b\) sending \(3\) to \(0\) and fixing every other state. For \(P=\{0\}\) take \(v=b\) and \(w=a^3\). We have \(T(w)=Q\) and \(\rk(v)=3\). State \(0\) belongs both to \(Qv\) and to \(Qvw\), but it is missing from \(Qba\). The successful prefix can end strictly inside the second word.
+\begin{example}\label{ex}
+Let $a$ rotate $0,1,2,3$ in that order and let $b$ send $3$ to $0$, fixing the other states. With $P=\{0\}$ and $w=a^3$, the four suffix images cover $Q$, whereas $|Qb|=3$. Indeed $0$ occurs in both $Qb$ and $Qbw$ but disappears from $Qba$. The successful word can end inside the proposed suffix.
 \end{example}
 
-Call the action \emph{rooted at \(P\)} if every state is reachable from some member of \(P\). The next lemma is the reason to keep the rank of the second word available.
+A \emph{certificate at cost $t$} consists of a word $w$, a set $D$ and an extraction rule. We require $|w|\le t$, $P\subseteq D\subseteq Qw$, and, for every word $b$,
+\begin{equation}\label{cert}
+ D\miss Qbw\quad\Longrightarrow\quad
+ \text{the rule returns $y$ with $P\miss Qy$ and $|y|\le |b|+t$.}
+\end{equation}
+For the suffix images just discussed, the rule can search the prefixes of $bw$ when the union of the suffix images lies in $Qw$. More generally the rule may append a short test word. We charge that test to $t$.
+
+\paragraph{Two words with a common length allowance.}
+We keep a prefix $v$ whose image is small and a certificate $(w,D)$ with many required outputs. If $|Qv|<|D|$, then $D\miss Qvw$ and the certificate applies to $b=v$. When equality holds, a short intervening word suffices by Lemma~\ref{bridge} below.
+
+The key point is what to do while $|Qv|$ is larger. Look for short paths from $Qv$ back to $P$. A path merging two points of $Qv$ reduces its size. If all chosen paths are injective there, the loss of any one of their starting points is detectable at $P$. Then $v$ itself works as a new suffix. In either case one increase of the common allowance will close the gap by two. The final length estimate pays for both words.
+
+\newpage
+\section{Closing the gap by two}\label{sec:main}
+For now assume that each state is reachable from some member of $P$ and that each state can reach some member of $P$. The two members may differ. Section~\ref{sec:graph} removes these assumptions. Throughout the proof $A(P)<\infty$.
+
+If $N=1$, then $P=Q$ and a letter of rank less than $n$ suffices. Such a letter exists because a product of permutations cannot avoid a state. If $N=2$, take any such letter $a$. Unless it succeeds, $Qa=P$ by cardinality. Some letter $b$ satisfies $Pb\ne P$, since otherwise $P$ persists in every image. Then $ab$ succeeds. Two letters can be necessary. On $\{0,1\}$ take the constant map to $0$ and the transposition, with $P=\{0\}$. These small cases use no reachability assumptions.
+
+\paragraph{Initialization for $N\ge3$.}
+Keep integers $C,k,t\ge0$, a word $v$ and a certificate $(w,D)$ at cost $t$, with
+\[
+ |v|\le t,\quad |Qv|\le n-C,\quad |D|\ge k\ge p,\quad
+ g=n-C-k\ge0,\quad j=N-g=C+k-p+1.
+\]
+We will maintain
+\begin{equation}\label{budget}
+                        2t+C+1\le T(j)-2 .
+\end{equation}
+Take a letter of deficient rank as $v$. By reachability from $P$ there is a letter $a$ with $Pa\miss P$. If either letter already avoids a member of $P$, stop. Otherwise $w=a$ and $D=P\cup Pa$ give a certificate at cost one. If $Qba$ misses a member of $P$, return $ba$. If it misses a member of $Pa$, then $Qb$ misses a member of $P$, so return $b$. Set $t=C=1$ and $k=p+1$. Then $j=3$ and $2t+C+1=4=T(3)-2$.
+
+\paragraph{Free improvements.}
+At any stage stop if $P\miss Qv$. While $g>0$, if $|Qv|<n-C$ or $|Qw|<n-C$, use the corresponding word as $v$ and increase $C$ by one. If $|D|>k$ and $g>0$, increase $k$ by one. Each update increases $j$ by one and the left side of~\eqref{budget} by at most one. Repeat until $g=0$ or
+\begin{equation}\label{tight}
+ P\subseteq Qv,\qquad |Qv|=n-C,\qquad |Qw|\ge n-C,\qquad |D|=k .
+\end{equation}
 
 \begin{lemma}\label{grow}
-Assume the action is rooted at \(P\). Suppose \(|T(w)|=k<r\le\rk(w)\). There exists a word \(u\) of length at most \(N-r+k\) with \(|T(uw)|>k\).
+Under~\eqref{tight}, if $g\ge1$, one can either find a solution of length at most $t+j$ or obtain a certificate of cost $t+j$ with at least $k+1$ required outputs.
 \end{lemma}
 \begin{proof}
-The set \(D=\{x:xw\notin T(w)\}\) has at least \(r-k\) members. It is disjoint from \(P\). A shortest path from \(P\) to \(D\) has no repeated vertex and all its internal vertices are outside \(P\cup D\). Its label \(u\) has length at most
-\(n-|P|-|D|+1\le N-r+k\). Its endpoint supplies a new member of \(Puw\), hence of \(T(uw)\).
+There are at least $g$ points in $Y=\{x:xw\notin D\}$, since $w$ has at least $g$ distinct outputs outside $D$. Take a shortest path $a$ from $P$ to $Y$. It may be empty. Otherwise its interior avoids both sets and has no repetitions, whence
+\[
+                       |a|\le n-p-|Y|+1\le j .
+\]
+If $D\miss Qaw$, use~\eqref{cert} with $b=a$. Otherwise take $w'=aw$ and $D'=D\cup Paw$. At least one output is new. If $Qbaw$ misses an old output, apply the old rule to $ba$. If it misses a point of $Paw$, return $b$, since $P\subseteq Qb$ would imply $Paw\subseteq Qbaw$. Both returns meet the new cost.
 \end{proof}
 
-The other word uses a familiar linear-algebraic step. We include a proof with one letter of slack to handle all starting sets by one rule.
-
-\begin{lemma}[Avoidance or compression, cf.~{\cite[Lemma~2]{orig}}]\label{shrink}
-Assume \(A(P)<\infty\). For every \(X\subseteq Q\) there exists \(u\) of length at most \(N\) such that \(P\nsubseteq Xu\) or \(|Xu|<|X|\).
+\newpage
+\begin{lemma}\label{two}
+Under~\eqref{tight}, if $g\ge2$, one can either solve the problem within $t+j+1$ letters or increase $j$ by two, preserving~\eqref{budget}.
 \end{lemma}
 \begin{proof}
-Let \(f\) be the indicator row of \(X\) and \(M_u\) the transition matrix with \(e_xM_u=e_{xu}\). Let \(V_i\) be the span over \(\mathbb Q\) of \(fM_u-f\) for \(|u|\le i\). If \(V_i=V_{i+1}\), the identity
+Put $\ell=j+1$, $X=Qv$ and
 \[
- fM_{ua}-f=(fM_u-f)M_a+(fM_a-f)
+ B=\{x\in X:\text{some word $z_x$ of length at most $\ell$ has $xz_x\in P$}\}.
 \]
-for a letter \(a\) implies invariance of \(V_i\) under each \(M_a\) and stabilization forever.
+In $Q$ the set of states reaching $P$ in at most $i$ steps grows by at least one at each step until it covers $Q$. Indeed, a path from outside the current set to $P$ must enter it. Intersecting the set at step $\ell$ with $X$ loses at most $C$ states. Consequently
+\[
+ P\subseteq B,\qquad |B|\ge\min\{n-C,p+\ell-C\}=k+2.
+\]
+Choose one witness $z_x$ for each $x\in B$.
 
-\newpage
-\noindent
-Suppose neither conclusion holds up to \(N\). Then \(P\subseteq X\), and each row \(fM_u\) in that range is an indicator equal to one on \(P\). All vectors in \(V_N\) vanish on \(P\), so \(\dim V_N\le n-|P|=N-1\). Since \(V_0=0\), stabilization has occurred. Yet any word witnessing \(A(P)<\infty\) gives a difference with entry \(-1\) somewhere on \(P\). This contradicts stabilization.
+\emph{Some $z_x$ decreases $|X|$.} Set $v'=vz_x$. Apply Lemma~\ref{grow} to the old certificate. Unless it gives a solution, increase both $C$ and $k$ by one. The new prefix and the new certificate each cost at most $t+\ell$.
+
+\emph{All chosen words are injective on $X$.} Use $v$ as the new suffix and $B$ as its required set. If $x\in B$ is missing from $Qbv\subseteq X$, injectivity of $z_x$ on $X$ implies
+\[
+                       xz_x\in P\setminus Qbvz_x .
+\]
+Thus $bvz_x$ is the required word, of length at most $|b|+t+\ell$. Keep $v$ also as the prefix, leave $C$ unchanged and increase $k$ by two. The paths need not agree for different $x$.
+
+In both cases $g$ falls by two and the common allowance becomes $t+\ell$. The left side of~\eqref{budget} increases by at most
+\[
+                   2(j+1)+1=T(j+2)-T(j).
+\]
+This proves the claim. An early return also costs at most $T(j+2)-2\le L(N)$.
 \end{proof}
 
-\section{Controlling the sum of the lengths}
-
-First suppose the action is rooted at \(P\). Maintain two words \(v,w\), together with bounds
+\section{The last gap}\label{sec:last}
+Every update increases $j\le N$, so eventually $g\in\{0,1\}$ unless we have finished. When $g=0$ put $h=0$. When $g=1$, exhaust free improvements first. If the gap is still one, apply Lemma~\ref{grow} once and set $h=j$. Unless it succeeds we now have
 \[
- |v|\le s,\qquad \rk(v)\le r,\qquad
- |w|\le t,\qquad |T(w)|\ge k .
+               |v|\le t,\qquad |Qv|\le K:=n-C\le |D|,
 \]
-We can stop whenever \(P\nsubseteq Qv\). Initially both words are empty, \(s=t=0,\ r=n,\ k=|P|\). While \(r>k\), put
-\[
- j=N-r+k,\qquad b=t-s .
-\]
-Exactly one of the following steps applies.
+where the certificate $(w,D)$ costs $t+h$. If $|Qv|<|D|$, use~\eqref{cert} with $b=v$. In the equality case $|Qv|=|D|=K$ we need to break the tie.
 
-\begin{enumerate}
-\item If \(b\ge N\), decrease \(r\) by one and increase \(s\) by \(N\). When the current rank is too large for the new bound, append the word in Lemma~\ref{shrink} with \(X=Qv\). Either the new rank bound holds or we have an avoiding word.
-\item If \(b<N\) and \(\rk(w)<r\), replace \(v\) by \(w\), set \(s=t\) and decrease \(r\) by one. The second word is retained as well.
-\item Otherwise increase \(k\) by one and increase \(t\) by \(j\). If necessary prepend the word supplied by Lemma~\ref{grow} to \(w\).
-\end{enumerate}
-
-The bounds may exceed actual lengths. Each step adds one to \(j\), which starts at \(1\) and ends at \(N\). The update of \(b\) is respectively \(b-N,\ 0,\ b+j\), so \(0\le b\le2N\). When \(r=k\), one last application of Lemma~\ref{shrink} in the first word, if needed, either succeeds or gives \(\rk(v)<k\). Apply Lemma~\ref{cross}. The total length is at most \(s+t+N\) at the last stage.
-
-\paragraph{Accounting.}
-Put \(d=N^2\), \(z=Nj+b\) and
-\[
- F(z)=z-d\log(1+z/d).
-\]
-We claim that \(t\le F(z)\) throughout. This holds initially because \(F(0)=0\) and \(F'(z)=z/(d+z)\ge0\) on the nonnegative half-line. The first two updates leave \(t\) unchanged and never decrease \(z\). The third increases \(z\) by \(N+j\). Convexity gives
-\[
- F(z+N+j)-F(z)\ge (N+j)\frac{z}{d+z}
- \ge (N+j)\frac{Nj}{N^2+Nj}=j .
-\]
+The following argument uses the linear span of differences of image rows, as in the avoidance-or-compression method of Szyku{\l}a~\cite[Lemma~2]{orig}. The extra constraints come from testing all fibres of $w$ over $D$ at once.
 
 \newpage
-\noindent
-For \(0\le b\le 2N\), the tangent at \(d+b\) gives
-\[
- 2F(d+b)-b\le 2F(d)+\frac{b^2}{2d+b}
- \le 2d(1-\log 2)+2 .
-\]
-Thus at every stage, including the last,
-\[
- s+t+N=2t-b+N\le 2F(d+b)-b+N\le \B(N).
-\]
-This also covers termination inside a step of the first kind. The inequalities use the integer bounds themselves, without passage to a continuous limit.
-
-\section{Arbitrary actions and implementation}
-
-Let \(S\) be the forward closure of \(P\) and \(m=n-|S|\). The restriction to \(S\) is rooted at \(P\). Every word avoiding a member of \(P\) on \(Q\) also does so on \(S\). The rooted result gives a word \(w\) with \(P\nsubseteq Sw\) and \(|w|\le\B(N-m)\).
-
-Let \(G\) consist of \(S\) and all states from which \(S\) is unreachable. This is a closed set reachable from every state. To send \(Q\) into \(G\), suppose \(k>0\) current outputs lie outside \(G\). A shortest path from this set of \(k\) points to \(G\) costs at most \(n-|G|-k+1\le m-k+1\). Its label decreases \(k\), by closure. Hence a word \(v\) with \(Qv\subseteq G\) costs at most \(m(m+1)/2\). Now \(P\nsubseteq Qvw\) since no state of \(G\setminus S\) can reach \(P\). The inequality
-\[
- \B(N)-\B(N-m)=2(1-\log 2)m(2N-m)+m\ge m(m+1)/2
-\]
-follows from \(m\le N\) and \(\log 2\le3/4\). This proves the length bound.
-
-\paragraph{Implementation.}
-Shortest paths use breadth-first search. In Lemma~\ref{shrink}, store at most \(n\) independent differences, keeping a witness word for each. Test the empty word first. Starting with the one-letter words, extend each retained word by each letter in breadth-first order. Test every candidate for the two conclusions before discarding dependent differences. The displayed identity in the proof shows by induction that the retained rows up to each depth span all the differences at that depth or less. If no test succeeds, the same dimension contradiction applies. The entries of the differences have absolute value at most \(n\), so exact elimination has polynomial bit complexity. The main loop uses at most \(N-1\) steps. The successful prefix in Lemma~\ref{cross} can be found by direct inspection. This proves the algorithmic assertion in Theorem~\ref{thm}.
-
-\paragraph{Verification.}
-The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/avoiding-a-state/code}{\underline{Lean sources}} include \texttt{Cerny112.general\_bound}, which proves the length assertion for finite state types and arbitrary alphabet types. The polynomial running time is proved above. The independent finite tests use breadth-first search on subsets for the local step.
-
-\newpage
-\section{What the two-word argument measures}
-
-The same suffix test yields a restriction on a possible long delay. Write \(D(t)=\max_{|w|\le t}(n-\rk(w))\). Suppose \(A(P)>H\) and write \(M_i=\bigcap_{|u|\le i}Qu\) for \(0\le i\le H\). For a word \(w\) of length \(t\le H\) consider
-\[
- \F_H(w)=\bigcup_{w=ab} M_{H-|b|}\,b .
-\]
-Every prefix \(va\) with \(|v|\le H-t\) hits every point of \(M_{H-|b|}\), so \(\F_H(w)\subseteq Qvw\) for every such \(v\). We use these intersections for analysis only. The algorithm in Theorem~\ref{thm} needs just the fixed set \(P\).
-
-\begin{lemma}\label{more}
-For \(t=|w|\le H\) set \(E=\{x:xw\in\F_H(w)\}\). Then
-\[
- M_{H-t}\subseteq E,\qquad |E\setminus M_{H-t}|\le 2D(t).
-\]
-If the action is rooted at \(P\), \(E\ne Q\) and \(t+2D(t)+1\le H\), there is a word \(u\) with \(|u|\le2D(t)+1\) and \(|\F_H(uw)|>|\F_H(w)|\).
+\begin{lemma}\label{bridge}
+Suppose $X=Qv$ and $|X|=|D|=K=n-C$, with $D\subseteq Qw$. There exists a word $u$ of length at most $C+1$ such that
+\begin{equation}\label{test}
+                   P\miss Xu\quad\text{or}\quad D\miss Xuw .
+\end{equation}
 \end{lemma}
 \begin{proof}
-The first inclusion uses the whole suffix \(w\). A singleton fibre of \(w\) over a point of \(\F_H(w)\) has its unique source in every \(Qv\) with \(|v|\le H-t\). All other fibres of size \(c\ge2\) together use at most \(2\sum(c-1)=2(n-\rk(w))\) points. For the last assertion, take a shortest path from \(M_{H-t}\supseteq P\) to \(Q\setminus E\). Its interior lies in \(E\setminus M_{H-t}\). Its initial point belongs to \(M_{H-|uw|}\), and all previous suffixes are retained.
+Suppose both inclusions hold for all $|u|\le C+1$. Let $M_u$ denote the transition matrix of $u$ acting on rows. Write $x=\mathbf 1_X$ and $x_u=xM_u$. Each $x_u$ is a nonnegative integer row of sum $K$. Each of the $K$ disjoint nonempty fibres $w^{-1}(d)$, $d\in D$, receives mass at least one because $D\subseteq Xuw$. Hence each receives exactly one and there is no mass outside these fibres. In particular every entry is zero or one, and $x_u$ is one on $P$ since $P\subseteq Xu$. This includes $u=\eps$.
+
+Let $V_i$ be the $\Qrat$-linear span of $x_u-x$ over $|u|\le i$. For $i\le C+1$, all these differences have sum zero on each fibre. The $K$ constraints are independent since their supports are nonempty and disjoint. Thus $\dim V_i\le n-K=C$. As $V_0=0$, some $i\le C$ has $V_i=V_{i+1}$. For a letter $a$,
+\begin{equation}\label{identity}
+                x_{ua}-x=(x_u-x)M_a+(x_a-x).
+\end{equation}
+It follows that $V_iM_a\subseteq V_i$ and $x_a-x\in V_i$. Induction now places every difference, of arbitrary word length, in $V_i$. The coordinates in $P$ vanish on this space. Thus $P\subseteq Xu$ for every $u$, contradicting $Xz\subseteq Qz$ for a word $z$ with $P\miss Qz$.
 \end{proof}
 
-The lemma bounds the cost of enlarging the suffix set by the actual losses of short words. This last lemma is a paper argument. It leaves open how to control the losses at all relevant lengths. In particular the quadratic estimate does not yield a linear avoidance theorem or a quadratic reset theorem.
+In the first case of~\eqref{test}, return $vu$. In the second, apply~\eqref{cert} to $vu$. The cost is at most
+\begin{equation}\label{total}
+                  2t+C+1+h\le T(j)-2+h\le T(N)-2 .
+\end{equation}
+For $g=0$ we have $j=N$ and $h=0$. For $g=1$ we have $j=N-1$ and $h=j$, and $T(j)+j=T(N)-1$. The earlier exits in this last step fit the same bound. This proves the estimate under the two reachability assumptions.
 
-\paragraph{AI assistance.}
-OpenAI Codex assisted with mathematical exploration, proofs, Lean formalization, computations and preparation of this research note.
+\paragraph{Finding the intervening word.}
+Start with $\eps$. Test~\eqref{test} on each candidate \emph{before} discarding dependent rows. Keep a nonempty word if its difference increases the current span. Extend the empty word and each kept word by every letter, in breadth-first order. If no test succeeds, at most $C$ differences are kept by the fibre constraints. When the queue empties,~\eqref{identity} makes their span invariant under letters and it contains all one-letter differences. The contradiction above applies. Every proper nonempty prefix of a tested word was kept, so its length is at most $C+1$. There are at most $1+(C+1)|\Sigma|$ tests.
+
+\newpage
+\section{Arbitrary transition graphs}\label{sec:graph}
+Let $S$ be the set reachable from $P$, including $P$ itself, and put $m=n-|S|$. The set $S$ is closed under every letter. Of the states outside $S$, let $G$ consist of those that can reach $S$. The remaining states form another closed set $R$. We first ensure that no state of $G$ is present in the image.
+
+\paragraph{Clearing the states that can enter $S$.}
+If the image currently contains $b>0$ points of $G$, take a shortest path to $S$ from the set of those $b$ points. All interior points lie in $G$ outside the starting set and are distinct. Thus the length is at most $|G|-b+1$. Applying its label reduces $b$ by at least one, since neither $S$ nor $R$ can feed $G$. Starting at $Q$, the total cost is at most $T(|G|)\le T(m)$. Write $c$ for the resulting word. Then $Qc\subseteq S\cup R$.
+
+\paragraph{Making return possible within $S$.}
+Let $Z$ be the states of $S$ unable to reach $P$. This is a closed set disjoint from $P$. On $S$ change each letter only on $Z$, making every point of $Z$ fixed, and use the enlarged target $P'=P\cup Z$. Every state is reachable from $P'$ in the altered action. Indeed a path from $P$ to a point outside $Z$ never visits $Z$. Every state also reaches $P'$.
+
+For any word, the original and altered images of $S$ agree on $P$, since a path entering $Z$ can never return to $P$. The altered image always contains $Z$. Therefore a word misses a member of $P'$ in the altered action exactly when its original image of $S$ misses a member of $P$. Such a word exists since $Sz\subseteq Qz$ for an original witness $z$.
+
+Apply the preceding argument in the altered action with
+\[
+                  N'=|S|-|P'|+1=N-m-|Z|\ge1 .
+\]
+Read the resulting word $w$ after $c$ in the original automaton. We have $Qcw\subseteq Sw\cup R$, which misses a member of $P$. If $m=0$, the bound follows from monotonicity of $L$. Otherwise, for $N\ge3$,
+\[
+ |cw|\le T(m)+T(N-m)=T(N)-m(N-m)\le T(N)-2,
+\]
+since $1\le m\le N-1$. Section~\ref{sec:main} already settled $N=1,2$ on arbitrary graphs.
+
+\paragraph{Running time.}
+All path searches use breadth-first search in the transition graph or its reversal. There are at most $N-1$ increases of $j$. A certificate stores one previous rule and a path, or the current prefix with at most $n$ return paths. Each extraction calls at most one previous rule. Word evaluations therefore require only polynomial time. In Lemma~\ref{bridge} each difference is integral with entries of absolute value at most $n$. All minors of order $d\le n$ have absolute value at most $d!\,n^d$, so exact rank tests by fraction-free elimination take polynomial time. This proves Theorem~\ref{thm}.\hspace*{\fill}\nobreak\hspace{.5em}$\square$
+
+\newpage
+\section{Consequences and verification}
+\paragraph{A rank decrease at a prescribed word.}
+Let $w$ have rank $r$, and let $P$ consist of the unique sources of its singleton fibres. If at least one such source is avoidable, Theorem~\ref{thm} supplies a prefix $b$ with
+\[
+              \rk(bw)<r,\qquad |b|\le L(n-|P|+1)\le L(2(n-r)+1).
+\]
+Indeed, the output belonging to a missing source is lost, and $Qbw\subseteq Qw$. The last inequality follows by counting sources, since $n\ge |P|+2(r-|P|)$. For instance, at rank $n-2$ the extra length is at most $L(5)=13$ whenever an avoidable singleton source exists. This estimate depends on the rank loss already incurred, even if the automaton has many states.
+
+\paragraph{Limits of the argument.}
+The conversion in Lemma~\ref{two} uses a separate test for each missing point. Those tests can give different words. They do not force one word to miss the entire target, and the rank argument need not apply when every fibre has at least two sources.
+
+\paragraph{Formal proof and computation.}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/1aec7e3b318eb690a108e116e86186a58093ad45/avoiding-a-state/code}{\underline{Lean 4 project}} contains the complete length proof. The general statement is \src{Omit146}{Cerny146.avoid}, with the single-state case in \src{Omit146}{Cerny146.one}. The prefix conversion is \src{Convert146}{convert}, the two-step count is \src{Counting146}{race}, and the last intervention is \src{TestBoth146}{short\_bridge}. The algorithm, its bit complexity and the rank consequence above are paper arguments.
+
+An accompanying \href{https://github.com/piggy20060821/automata-rank-and-compression/blob/1aec7e3b318eb690a108e116e86186a58093ad45/avoiding-a-state/checks/triangle.py}{\underline{Python check}} compares the construction with breadth-first search on subsets. For $2\le n\le4$ we enumerated all pairs of letter tables up to interchange, allowing repeated letters, and every nonempty target admitting a solution. All $466\,999$ resulting instances met the bound. Of the $130\,295$ with $N=2$, exactly $5\,123$ had shortest length two. The construction need not give a shortest word.
+
+\paragraph{Version and assistance.}
+This revision replaces the length estimate and proof in~\cite{vone}. OpenAI Codex assisted with mathematical exploration, proof development, Lean formalization and computation, and generated most of the manuscript text.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{fsv} R. Ferens, M. Szyku{\l}a and V. Vorel, Lower bounds on avoiding thresholds, \emph{MFCS 2021}, LIPIcs \textbf{202} (2021), 46:1--46:14. \href{https://doi.org/10.4230/LIPIcs.MFCS.2021.46}{doi:10.4230/LIPIcs.MFCS.2021.46}.
-\bibitem{orig} M. Szyku{\l}a, Improving the upper bound on the length of the shortest reset words, \href{https://arxiv.org/pdf/1702.05455v5}{arXiv:1702.05455v5} (2018), Lemmas 2--4 and Corollary 5.
-\bibitem{survey} M. Szyku{\l}a, Synchronizing automata: Open problems, \emph{EPTCS} \textbf{451} (2026), 33--47. Numbering follows \href{https://arxiv.org/pdf/2608.24245}{arXiv:2608.24245}.
+\bibitem{vone} X. Su, Avoiding a state by counting suffix images, first version, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.25242850}{doi:10.5281/zenodo.25242850}.
+\bibitem{orig} M. Szyku{\l}a, Improving the upper bound on the length of the shortest reset word, \emph{STACS 2018}, LIPIcs \textbf{96} (2018), \href{https://doi.org/10.4230/LIPIcs.STACS.2018.56}{article 56}. Numbering follows the full version, \href{https://arxiv.org/pdf/1702.05455v5}{arXiv:1702.05455v5}.
+\bibitem{survey} M. Szyku{\l}a, Synchronizing automata: Open problems, \emph{EPTCS} \textbf{451} (2026), 33--47. \href{https://arxiv.org/abs/2608.24245}{arXiv:2608.24245}.
 \end{thebibliography}
 \end{document}
