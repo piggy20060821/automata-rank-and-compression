@@ -36,7 +36,7 @@ A proper monolith obstructs simplicity of the complex augmentation algebra. An i
 
 For N = n − |P| + 1, some word of length at most N(N + 1)/2 − min(2, N − 1) omits at least one member of P whenever this is possible. No connectivity or synchronization hypothesis is needed.
 
-[PDF · 7 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [LaTeX](avoiding-a-state/paper/main.tex) · [First version on Zenodo](https://doi.org/10.5281/zenodo.25242850) · [Hexagon v1](https://hexagonmath.org/abs/2612.02734v1)
+[PDF · 7 pages](avoiding-a-state/paper/avoiding-a-state.pdf) · [LaTeX](avoiding-a-state/paper/main.tex) · [Zenodo v2 · DOI 10.5281/zenodo.25337336](https://doi.org/10.5281/zenodo.25337336) · [Download source archive](https://zenodo.org/records/25337336/files/avoiding-a-state-lean-sources.zip?download=1) · [Hexagon · first version](https://hexagonmath.org/abs/2612.02734v1)
 
 [20 Lean modules](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Target set](avoiding-a-state/code/Proofs/Omit146.lean#L69) · [One state](avoiding-a-state/code/Proofs/Omit146.lean#L100) · [Replay log](avoiding-a-state/verification/lean.log) · [Finite checks](avoiding-a-state/checks/triangle.py)
 
