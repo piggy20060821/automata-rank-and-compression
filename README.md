@@ -10,7 +10,7 @@ The general quadratic Černý conjecture remains open in this work. Each article
 
 On 5m states, two letters suffice to force exactly 9m² − 21m + 13 steps to reach rank three at period three. This disproves the estimate proposed at the end of §3.3 by Kari, Ryzhikov and Varonka (DLT 2019). The more general constructions in Sections 3 and 4 are proved on paper.
 
-[PDF · 6 pages](period-three-minimum-rank/paper/period-three-minimum-rank.pdf) · [DOI 10.5281/zenodo.25550741](https://doi.org/10.5281/zenodo.25550741) · [LaTeX](period-three-minimum-rank/paper/main.tex) · [Lean theorem](period-three-minimum-rank/code/Proofs/PeriodThree.lean#L247) · [Unbounded gap](period-three-minimum-rank/code/Proofs/PeriodThree.lean#L232) · [Replay log](period-three-minimum-rank/verification/lean.log)
+[PDF · 6 pages](period-three-minimum-rank/paper/period-three-minimum-rank.pdf) · [DOI 10.5281/zenodo.25550741](https://doi.org/10.5281/zenodo.25550741) · [Download source archive](https://zenodo.org/records/25550741/files/period-three-minimum-rank-lean-sources.zip?download=1) · [Hexagon 2612.06392v1](https://hexagonmath.org/2612.06392v1) · [LaTeX](period-three-minimum-rank/paper/main.tex) · [Lean theorem](period-three-minimum-rank/code/Proofs/PeriodThree.lean#L247) · [Unbounded gap](period-three-minimum-rank/code/Proofs/PeriodThree.lean#L232) · [Replay log](period-three-minimum-rank/verification/lean.log)
 
 ### [The minimum-rank conjecture for one-cluster automata](one-cluster-minimum-rank/)
 
