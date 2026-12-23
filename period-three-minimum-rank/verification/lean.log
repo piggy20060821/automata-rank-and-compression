@@ -1,0 +1,31 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking ClassicalReset
+'CycleFold.word_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ClassicalOptimal
+'CycleFold.Optimal.classical_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OperationCost
+'PeriodRanks.Serial.charge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreePhases
+'PeriodRanks.Serial.solved_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeriodThree
+PeriodRanks.Serial.family (m : ℕ) : PeriodRanks.Serial.Profile m
+PeriodRanks.Serial.exact_threshold (m : ℕ) (hm : 2 ≤ m) :
+  PeriodRanks.Serial.Profile (m - 2) ∧
+    Fintype.card (PeriodRanks.Serial.Point (m - 2)) = 5 * m ∧
+      PeriodRanks.Serial.target (m - 2) + 21 * m = 9 * m ^ 2 + 13
+PeriodRanks.Serial.gap (K N : ℕ) :
+  ∃ m,
+    PeriodRanks.Serial.Profile m ∧
+      N ≤ Fintype.card (PeriodRanks.Serial.Point m) ∧
+        (Fintype.card (PeriodRanks.Serial.Point m) - 3) ^ 2 + 3 * K * Fintype.card (PeriodRanks.Serial.Point m) <
+          3 * PeriodRanks.Serial.target m
+'PeriodRanks.Serial.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodRanks.Serial.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodRanks.Serial.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+All local sources compiled with warnings fatal.
+replaying ClassicalReset
+replaying ClassicalOptimal
+replaying PeriodThree
+replaying OperationCost
+replaying ThreePhases
+Kernel replay complete for 5 local modules. Package dependencies from cache.
