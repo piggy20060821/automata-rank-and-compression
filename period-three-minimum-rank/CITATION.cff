@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint if you use these proofs."
+title: "A binary counterexample to the conjectured minimum-rank bound at period three"
+authors:
+  - family-names: Su
+    given-names: Xinping
+    orcid: "https://orcid.org/0009-0000-5308-3012"
+version: "1.0.0"
+date-released: 2026-12-23
+license: CC-BY-4.0
+doi: "10.5281/zenodo.25550741"
+repository-code: "https://github.com/piggy20060821/automata-rank-and-compression"
+url: "https://doi.org/10.5281/zenodo.25550741"

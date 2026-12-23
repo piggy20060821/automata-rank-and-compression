@@ -2,9 +2,15 @@
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-These five preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+These six preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
 
 The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below identify each paper and the precise scope of its Lean proofs.
+
+### [A binary counterexample to the conjectured minimum-rank bound at period three](period-three-minimum-rank/)
+
+On 5m states, two letters suffice to force exactly 9m² − 21m + 13 steps to reach rank three at period three. This disproves the estimate proposed at the end of §3.3 by Kari, Ryzhikov and Varonka (DLT 2019). The more general constructions in Sections 3 and 4 are proved on paper.
+
+[PDF · 6 pages](period-three-minimum-rank/paper/period-three-minimum-rank.pdf) · [DOI 10.5281/zenodo.25550741](https://doi.org/10.5281/zenodo.25550741) · [LaTeX](period-three-minimum-rank/paper/main.tex) · [Lean theorem](period-three-minimum-rank/code/Proofs/PeriodThree.lean#L247) · [Unbounded gap](period-three-minimum-rank/code/Proofs/PeriodThree.lean#L232) · [Replay log](period-three-minimum-rank/verification/lean.log)
 
 ### [The minimum-rank conjecture for one-cluster automata](one-cluster-minimum-rank/)
 
@@ -61,7 +67,7 @@ python3 -B verify.py
 
 The verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-The five projects contain 206 local module copies, including 183 distinct Lean source files. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+The six projects contain 220 local module copies, including 196 distinct Lean source files. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
 
 ## Provenance
 

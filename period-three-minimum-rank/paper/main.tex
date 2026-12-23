@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1.04in,top=.91in,bottom=.98in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{14,70,87}
+\definecolor{soft}{RGB}{231,242,243}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={A binary counterexample to the conjectured minimum-rank bound at period three},pdfauthor={Xinping Su},pdfsubject={Minimum-rank words in strongly connected deterministic finite automata}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cn}{\v Cern\'y}
+\newcommand{\mrt}{\operatorname{mrt}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\scmax}{F_{\mathrm{sc}}}
+\newcommand{\code}[1]{\mathtt{#1}}
+\newcommand{\leanfile}[2]{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/281fcd2916dd49109def3a96d53f94d6a45c9891/period-three-minimum-rank/code/Proofs/#1.lean}{\texttt{#2}}}
+\newcommand{\prooflink}{\href{https://github.com/piggy20060821/automata-rank-and-compression/tree/281fcd2916dd49109def3a96d53f94d6a45c9891/period-three-minimum-rank}{\texttt{281fcd2916dd}}}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.05}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}A binary counterexample to the conjectured\\[3pt]minimum-rank bound at period three\par}
+\vspace{.8em}
+Xinping Su\\[1pt]
+{\small Independent researcher, Wuhan, China\\
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad
+\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\\[4pt]
+23 December 2026\quad$\cdot$\quad
+\href{https://doi.org/10.5281/zenodo.25550741}{doi:10.5281/zenodo.25550741}}
+\end{center}
+\begin{abstract}
+Kari, Ryzhikov and Varonka conjectured that when the period and minimum rank of an $n$-state automaton both equal $r$, some word of length at most $(n-r)^2/r+O(n)$ attains this rank. We disprove the estimate at $r=3$. For every $m\ge2$ we construct a strongly connected binary automaton on $5m$ states with period and minimum rank three and exact threshold $9m^2-21m+13$. Its leading coefficient is $9/25$, exceeding $1/3$. The construction makes the three cyclic classes compete for occurrences of two binary words. Counting the possible overlaps gives a sharp lower bound. We also determine the largest threshold when the period and the size of the smallest cyclic class are fixed.
+\end{abstract}
+\noindent{\small\textit{Keywords.} Minimum rank, synchronizing words, period, finite automata.\\
+\textit{MSC 2020.} 68Q45, 20M35.}
+
+\section{Introduction}
+In a complete deterministic automaton $\mathcal A$, a finite alphabet acts by total maps on a set $Q$ of $n$ states. Write $Xw=\{xw:x\in X\}$, reading words from left to right. The rank of $w$ is $|Qw|$. The minimum rank $r$ and its threshold are
+\[
+ r=\min_w |Qw|,\qquad \mrt(\mathcal A)=\min\{|w|:|Qw|=r\}.
+\]
+For $r=1$ these words are reset words. The period of a strongly connected automaton is the greatest common divisor of the lengths of its directed cycles.
+
+When the period is $r$, the states split into $r$ cyclic classes. Every letter advances each class by one position cyclically, so points in different classes cannot meet. If the minimum rank is also $r$, one input must collapse all the classes at once. How much time can this require?
+
+Kari, Ryzhikov and Varonka~\cite[\S3.2, Proposition~2 and Corollary~1]{krv} construct $r$ copies of a synchronizing automaton. On a \cn{} base of size $m$ this gives $n=rm$ and threshold $r(m-1)^2=(n-r)^2/r$. They conjecture at the end of \S3.3 that an additive $O(n)$ term suffices in general. Our answer is negative.
+
+\begin{theorem}\label{th:main}
+For every integer $m\ge2$ there is a strongly connected binary automaton on $n=5m$ states of period and minimum rank three with
+\[
+                    \mrt(\mathcal A)=9m^2-21m+13 .
+\]
+\end{theorem}
+
+\newpage
+\section{Why the three classes have to wait}\label{sec:gate}
+
+The excess in Theorem~\ref{th:main} over the conjectured leading term is
+\begin{equation}\label{eq:diff}
+ 9m^2-21m+13-\frac{(5m-3)^2}{3}
+       =\frac{2n^2}{75}-\frac{11n}{5}+10 .
+\end{equation}
+Dividing by $n$ gives an unbounded quantity, even if $m$ is restricted to multiples of three. This contradicts the proposed estimate for every choice of the linear error constant. The example stays below $(n-3)^2$, the bound in the general minimum-rank conjecture~\cite[Conjecture~3.2]{rys}. It also leaves the \cn{} conjecture for synchronizing automata unchanged~\cite{volkov}.
+
+In the construction of~\cite[Proposition~2]{krv}, a letter acts on the data of one class at each step. Our construction makes a class wait for a complete instruction. The extra states that remember a partial instruction have a cost. At period three, two additional copies of the base suffice to make the delay outweigh that cost.
+
+\subsection*{The binary transitions}
+Let $X=\{0,\ldots,m-1\}$. Use the two maps of the \cn{} automaton~\cite{cerny},
+\[
+ xa=(x+1)\bmod m,\qquad (m-1)b=0,\qquad xb=x\quad(0\le x<m-1).
+\]
+Call $a$ a rotation and $b$ a fold. Each state consists of a control position and a datum $x\in X$. The positions are $C$ at phase zero, $U_0,U_1$ at phase one and $V_0,V_1$ at phase two. The following table gives the entire transition function.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{c@{\qquad}cc}
+\hline
+State & Input $\code{0}$ & Input $\code{1}$\\ \hline
+$(C,x)$ & $(U_0,x)$ & $(U_1,x)$\\
+$(U_0,x)$ & $(V_0,x)$ & $(V_0,x)$\\
+$(U_1,x)$ & $(V_1,x)$ & $(V_0,x)$\\
+$(V_0,x)$ & $(C,x)$ & $(C,x)$\\
+$(V_1,x)$ & $(C,xa)$ & $(C,xb)$\\ \hline
+\end{tabular}
+\end{center}
+A block starting at $C$ rotates on $\code{100}$ and folds on $\code{101}$. The other six blocks preserve the datum. Each occurrence belongs to just one initial phase, determined by its starting position modulo three.
+
+\subsection*{A ten-state example}
+For $m=2$ each class needs one fold. The three occurrences of $\code{101}$ below share their endpoints. Read each highlighted block from left to right.
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r@{\quad}ccccccc}
+Initial phase $0$ &\multicolumn{3}{c}{\colorbox{soft}{\(\code{1\;0\;1}\)}}&0&1&0&1\\
+Initial phase $1$ &1&0&\multicolumn{3}{c}{\colorbox{soft}{\(\code{1\;0\;1}\)}}&0&1\\
+Initial phase $2$ &1&0&1&0&\multicolumn{3}{c}{\colorbox{soft}{\(\code{1\;0\;1}\)}}\\
+\end{tabular}
+\end{center}
+Thus $\code{1010101}$ works. Two folds cannot start one place apart, so three folds require at least seven letters. For larger $m$ the rotations also have to be counted.
+
+\newpage
+\section{Counting rotations and folds}
+
+\begin{lemma}\label{lem:cost}
+Every reset word on the base $X$ uses at least $m-1$ folds and at least $(m-1)(m-2)$ rotations. The word
+\[
+                     b(a^{m-1}b)^{m-2}
+\]
+attains both bounds.
+\end{lemma}
+\begin{proof}
+A fold decreases the size of an image by at most one. For rotations, start at the final singleton and take preimages under the letters in reverse order. The sets stay nonempty because the reset word maps all of $X$ to that singleton. They are cyclic intervals. Indeed, a rotation shifts the interval back one place. A fold can only add $m-1$ just before $0$, or remove $m-1$ at the end of an interval missing $0$.
+
+Give a proper interval of length $\ell$ and first point $s\in\{0,\ldots,m-1\}$ the value
+\[
+                      (m-1-\ell)(m-1)+s,
+\]
+and give $X$ value zero. An inverse rotation decreases the value by at most one. An expanding inverse fold starts at $s=0$. It increases $\ell$ by one and moves the start to $m-1$, preserving the value, or fills $X$ from an interval of value zero. A shrinking inverse fold increases the value. The initial singleton has value at least $(m-1)(m-2)$, which proves the rotation bound.
+
+The first $b$ in the displayed word leaves $0,\ldots,m-2$. On this set $a^{m-1}b$ fixes zero and subtracts one from every positive point. This proves attainment.
+\end{proof}
+
+\begin{theorem}\label{th:all}
+For any integers $r,m\ge2$ there is a strongly connected binary automaton on $(2r-1)m$ states of period and minimum rank $r$ with threshold
+\begin{equation}\label{eq:target}
+                   T=r^2(m-1)^2-r(m-1)+1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use one copy of $X$ at phase zero and two copies, distinguished by a bit, at each phase $1,\ldots,r-1$. Every input advances the phase by one modulo $r$. The first bit read at phase zero sets the stored bit to its value. In phases $1,\ldots,r-2$, input $\code{0}$ preserves the bit and $\code{1}$ clears it. The last transition discards the bit. Only on that transition, and only with bit one, does $\code{0}$ apply $a$ and $\code{1}$ apply $b$. All other transitions preserve $x$. Thus the complete instructions, starting at phase zero, are
+\[
+                A=\code{1}\code{0}^{r-1},\qquad
+                B=\code{1}\code{0}^{r-2}\code{1}.
+\]
+One can reach phase zero, rotate to any datum by repeated $A$, then reach phase $i>0$ with the desired bit by reading $\code{0}^i$ or $\code{1}\code{0}^{i-1}$. This proves strong connectivity. Every closed walk has length divisible by $r$, and $\code{0}^r$ fixes every phase-zero state. The period is $r$. Distinct initial phases stay distinct, giving the rank lower bound $r$.
+
+\newpage
+\emph{Lower bound on length.}
+For each initial phase track the $m$ starting states with distinct data and, where applicable, bit zero. Their first incomplete pass to phase zero changes no datum. After that, record $a$ or $b$ for each complete instruction read by this phase. A word of rank $r$ has to reset each of these $r$ copies, so Lemma~\ref{lem:cost} applies separately to their recorded words.
+
+Number the input positions from zero. An occurrence starting at position $j$ belongs to the initial phase $-j\bmod r$. Count all occurrences in increasing order of their starts. After $A$ the next start is at least $r$ places later, since every proper suffix starts with zero. After $B$ the next start is at least $r-1$ places later. A fold must occur. Stop at the end of the last fold. All selected copies have already been reset there because the remaining operations on their data are bijections.
+
+If $u$ rotations and $v$ folds have been counted up to that point, the last fold uses $r$ letters in full. Thus the length is at least
+\begin{align*}
+ ru+(r-1)(v-1)+r
+ &\ge r^2(m-1)(m-2)+(r-1)r(m-1)+1\\
+ &=r^2(m-1)^2-r(m-1)+1.
+\end{align*}
+
+\emph{A word of this length.}
+To reuse the last $\code{1}$ of $B$, put $B'=\code{1}\code{0}^{r-2}$ and form the word
+\begin{equation}\label{eq:program}
+                    (B')^r\,(A^{m-1}B')^{r(m-2)}\,\code{1}.
+\end{equation}
+Each $\code{1}$ except the last starts a scheduled instruction. Hence there are no extra complete instructions. A rotation preserves the next starting residue modulo $r$. A fold moves it back one. The first $r$ folds visit every residue once. Each successive group $A^{m-1}B'$ gives $a^{m-1}b$ to one phase, and the groups visit each phase $m-2$ times. Every phase therefore receives the reset word of Lemma~\ref{lem:cost}.
+
+A state initially carrying bit one may undergo an extra operation on the way to its first visit to phase zero. This only changes its initial datum for the scheduled reset. Once they reach phase zero, the controls of states from the same initial phase coincide. Thus~\eqref{eq:program} collapses each whole phase, including both bit values. Its length is $r(r-1)+r(m-2)(r(m-1)+r-1)+1=T$.
+\end{proof}
+
+Taking $r=3$ gives precisely the table in Section~\ref{sec:gate} and proves Theorem~\ref{th:main}. More generally, for fixed $r$ the coefficient of $n^2$ in~\eqref{eq:target} exceeds $1/r$ whenever $r\ge3$, since
+\[
+ \frac{r^2}{(2r-1)^2}-\frac1r
+   =\frac{(r-1)(r^2-3r+1)}{r(2r-1)^2}>0 .
+\]
+Thus~\eqref{eq:target} contradicts the proposed estimate for every fixed $r\ge3$. At $r=2$ the displayed difference is negative, so this family gives no such conclusion.
+
+\newpage
+\section{The role of the smallest cyclic class}
+The proof of the upper bound in~\cite[\S3.3, Theorem~1]{krv} works on a smallest cyclic class. Keeping its size as a parameter gives an exact extremal question. We first show how to impose a prescribed delay on the letters of an arbitrary base.
+
+\begin{theorem}\label{th:transfer}
+Let $\mathcal B$ be a strongly connected synchronizing automaton on $m\ge2$ states with alphabet $\Gamma$ and reset threshold $L$. For $2\le h\le r$, adding one letter gives a strongly connected automaton of period and minimum rank $r$ on $(r+h-1)m$ states, with smallest cyclic class of size $m$ and threshold
+\[
+                            rhL+\gcd(r,h)-1 .
+\]
+\end{theorem}
+\begin{proof}
+Introduce a marker $\#$ outside $\Gamma$ and fix $a\in\Gamma$. Advance phases as before. Use one copy of the base in each phase except $1,\ldots,h-1$, where there are two copies. Their bit records whether the input since phase zero matches the corresponding prefix of $\#a^{h-2}$. The transition out of phase $h-1$ discards the bit. A complete block
+\[
+                       \#a^{h-2}\sigma,\qquad \sigma\in\Gamma,
+\]
+starting at phase zero applies $\sigma$ on its last step. A failed match and all steps outside these blocks preserve the datum.
+
+From phase zero each base letter is available by reading its block and filling the remaining $r-h$ positions with $a$. One can thus travel between any two data at phase zero. Both bit values are accessible by a matching prefix or a string of $a$'s. Every phase can reach phase zero, and $a^r$ fixes the phase-zero states. This proves strong connectivity and period $r$. The phases are its cyclic classes, since all transitions advance by one and every class is reached from phase zero at its designated residue.
+
+Distinct complete blocks are disjoint because only their first letter can be $\#$. As in Theorem~\ref{th:all}, track all the data with starting bit zero when present. Reaching rank $r$ requires at least $L$ blocks for each of the $r$ starting residues. Put $g=\gcd(r,h)$. Starts spaced exactly $h$ apart belong to the same residue modulo $g$. To visit all $g$ residues requires at least $g-1$ changes of residue. Each such change costs at least one extra letter between blocks, giving the lower bound.
+
+For equality fix a shortest reset word $\sigma_1\cdots\sigma_L$ of the base. Start at position zero. Successive starts spaced by $h$ visit all $r/g$ positions modulo $r$ in the current residue class modulo $g$ before repeating. Give every one of them the block for $\sigma_1$, then for $\sigma_2$, and so on through $\sigma_L$. Insert one ordinary letter $a$ before proceeding to the next class modulo $g$. The $g$ groups use $rhL+g-1$ letters. Each initial phase receives the full reset word after its first visit to phase zero. Any earlier partial block merely changes a starting datum, as in~\eqref{eq:program}. The final rank is exactly $r$.
+\end{proof}
+
+\paragraph{Example.}
+For $r=3$ and $h=2$ the two-letter \cn{} base gives a ternary automaton on $4m$ states with threshold $6(m-1)^2$. Its leading coefficient is $3/8$. The extra letter makes it possible to recognize an instruction after just two inputs while preventing any overlap.
+
+\newpage
+Let $\scmax(m)$ denote the largest reset threshold of a strongly connected synchronizing automaton on $m$ states. It exists because duplicate letters can be discarded, leaving a subset of the $m^m$ transformations.
+
+\begin{corollary}\label{cor:extreme}
+Fix $r,m\ge2$. Among strongly connected automata with period and minimum rank $r$ and smallest cyclic class of size $m$, allowing the alphabet and the total number of states to vary, the largest minimum-rank threshold is
+\[
+                           r^2\scmax(m)+r-1 .
+\]
+\end{corollary}
+\begin{proof}
+For the upper bound we keep the smallest class $C$ in the argument of~\cite[Theorem~1]{krv}. To see the cyclic partition directly, fix a root and label a vertex by the length modulo $r$ of a path to it from the root. Appending a common return path shows this is well-defined. Each letter adds one to the label.
+
+On $C$ take as local letters the restrictions of all words of length $r$. Any path joining two points of $C$ has length divisible by $r$, so this local automaton is strongly connected. A word of rank $r$ collapses each cyclic class. Append fewer than $r$ letters to make its length divisible by $r$. Its restriction now witnesses synchronization on $C$. A local reset lifts to a word $w$ of length at most $r\scmax(m)$ that preserves the phase and collapses $C$.
+
+For any letter $a$, the word $w(aw)^{r-1}$ brings each initial class into $C$ at the start of one copy of $w$. Once collapsed, a class stays collapsed. This gives the stated bound. For equality apply Theorem~\ref{th:transfer} with $h=r$ to a base attaining $\scmax(m)$.
+\end{proof}
+
+The distinction between the two parameters matters. At $h=r$ the construction has one class of size $m$ and $r-1$ classes of size $2m$. The smallest size stays at $m$ while the average rises to $(2-1/r)m$.
+
+\paragraph{Verification and availability.}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/281fcd2916dd49109def3a96d53f94d6a45c9891/period-three-minimum-rank/code}{Lean 4.35.0 project} at commit \prooflink{} proves Theorem~\ref{th:main} and the failure of every additive linear correction. In \leanfile{PeriodThree}{PeriodThree.lean}, \texttt{family} verifies the state count, connectivity, period, minimum rank and optimality. Theorem \texttt{exact\_threshold} translates the internal parameter $m-2$ to $m$, and \texttt{gap} treats arbitrary integer coefficients and size cutoffs. Rounding up covers real coefficients. The general constructions and Corollary~\ref{cor:extreme} are proved on paper. The \href{https://doi.org/10.5281/zenodo.25550741}{archive} includes the source, replay log and finite checks.
+
+\paragraph{Disclosure.}
+OpenAI Codex assisted with the mathematics, formalization and verification. It generated most of the text. The author checked the problem and the statement of Theorem~\ref{th:main}. The detailed proofs and Lean code have not been checked by a human.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cerny} J. \cn, \href{https://dml.cz/handle/10338.dmlcz/126647}{Pozn\'amka k homog\'ennym experimentom s kone\v cn\'ymi automatmi}, \emph{Matematicko-fyzik\'alny \v casopis} \textbf{14} (1964), 208--216.
+\bibitem{krv} J. Kari, A. Ryzhikov and A. Varonka, \href{https://doi.org/10.1007/978-3-030-24886-4_5}{Words of minimum rank in deterministic finite automata}, \emph{DLT 2019}, LNCS \textbf{11647}, 74--87. \href{https://www.utupub.fi/server/api/core/bitstreams/df55c125-3bb6-4f4f-b3ef-3799b3cff98c/content\#page=8}{Author manuscript, p.~8}.
+\bibitem{rys} I. Rystsov, \cn{} type automata and rank conjecture, \href{https://arxiv.org/abs/2501.19166}{arXiv:2501.19166} (2025).
+\bibitem{volkov} M. V. Volkov, \href{https://doi.org/10.4213/rm10005e}{Synchronization of finite automata}, \emph{Russian Math. Surveys} \textbf{77} (2022), 819--891.
+\end{thebibliography}
+\endgroup
+\end{document}
