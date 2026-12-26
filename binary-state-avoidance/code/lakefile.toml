@@ -1,0 +1,13 @@
+name = "PolynomialAvoidance"
+version = "1.0.0"
+defaultTargets = ["PolynomialAvoidance"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "PolynomialAvoidance"
+roots = ["AllAvoid166", "AllSizes166", "Average166", "Avoid166", "Charges166", "Connect166", "Connected104", "Core166", "Density166", "Every166", "Exit104", "Filter166", "Gate166", "Layer166", "Lottery166", "Pull166", "Query166", "Ratio166", "Reach166", "Reset166", "Routes166", "Row166", "Scores166", "Shift166", "Shrink166", "TargetSize", "Threshold166", "Transpose166", "TypicalSets", "Witness166"]
+moreLeanArgs = ["-DwarningAsError=true"]
