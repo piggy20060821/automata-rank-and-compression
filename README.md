@@ -2,9 +2,37 @@
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-These six preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+These nine preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
 
 The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below identify each paper and the precise scope of its Lean proofs.
+
+## Three preprints of 27 December 2026
+
+### [Polynomially superlinear state avoidance in binary synchronizing automata](binary-state-avoidance/)
+
+For every fixed ε > 0 and all sufficiently large n, we construct a strongly connected synchronizing automaton with two letters in which at least (1 − ε)n states each require $\Omega_{\varepsilon}(n^{3/2}/\sqrt{\log n})$ letters to avoid. Every pair still merges within 3n/2 letters. The construction extends [Abdul-Hadi’s two-cycle examples](https://hexagonmath.org/2612.08258v1). This is a lower bound for a family of automata. The [earlier avoidance paper](avoiding-a-state/) gives an upper bound for arbitrary automata.
+
+[PDF · 7 pages](binary-state-avoidance/paper/binary-state-avoidance.pdf) · [LaTeX](binary-state-avoidance/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666048](https://doi.org/10.5281/zenodo.25666048) · [Source archive](https://zenodo.org/records/25666048/files/binary-state-avoidance-sources.zip?download=1) · [Hexagon 2612.08614v1](https://hexagonmath.org/2612.08614v1)
+
+[30 Lean modules](binary-state-avoidance/code/) · [Hard states](binary-state-avoidance/code/Density166.lean#L95) · [Exact target size](binary-state-avoidance/code/TargetSize.lean#L20) · [Typical sets](binary-state-avoidance/code/TypicalSets.lean#L77) · [Kernel replay](binary-state-avoidance/verification/lean.log) · [Finite checks](binary-state-avoidance/verification/audit.py)
+
+### [A subquadratic bound for merging a prescribed state in synchronizing automata](prescribed-state-merging/)
+
+In every strongly connected synchronizing automaton, each prescribed state can be merged with some other initial state in o(n²) letters, uniformly over the alphabet. This improves [the one-quarter estimate](merging-a-specified-state/). The partner can be chosen in the image of a specified word of length O(n) and rank at least two. A linear bound remains open.
+
+[PDF · 6 pages](prescribed-state-merging/paper/prescribed-state-merging.pdf) · [LaTeX](prescribed-state-merging/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666512](https://doi.org/10.5281/zenodo.25666512) · [Source archive](https://zenodo.org/records/25666512/files/prescribed-state-merging-sources.zip?download=1) · [Hexagon 2612.08622v1](https://hexagonmath.org/2612.08622v1)
+
+[201 Lean modules](prescribed-state-merging/code/) · [Prescribed state](prescribed-state-merging/code/Partner156.lean#L54) · [Partner in a short image](prescribed-state-merging/code/Partner156.lean#L29) · [Extension](prescribed-state-merging/code/Partner156.lean#L68) · [Kernel replay](prescribed-state-merging/verification/lean.log)
+
+### [Subcubic rank reduction to one third in synchronizing automata](one-third-rank-reduction/)
+
+For every sufficiently large n, any synchronizing automaton on n states admits a word of rank at most ⌊n/3⌋ and length o(n³), without a connectivity assumption. A general estimate covers any attainable target rank and improves under strong connectivity. These estimates concern partial compression and give no subcubic bound on the length of a reset word.
+
+[PDF · 9 pages](one-third-rank-reduction/paper/one-third-rank-reduction.pdf) · [LaTeX](one-third-rank-reduction/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666813](https://doi.org/10.5281/zenodo.25666813) · [Source archive](https://zenodo.org/records/25666813/files/one-third-rank-reduction-sources.zip?download=1)
+
+[241 Lean modules](one-third-rank-reduction/code/) · [One third](one-third-rank-reduction/code/ThirdAll157.lean#L78) · [Attainable target](one-third-rank-reduction/code/ThirdAll157.lean#L66) · [Strong connectivity](one-third-rank-reduction/code/ThirdReach157.lean#L83) · [Kernel replay](one-third-rank-reduction/verification/lean.log)
+
+## Earlier preprints
 
 ### [A binary counterexample to the conjectured minimum-rank bound at period three](period-three-minimum-rank/)
 
@@ -56,7 +84,17 @@ In a strongly connected synchronizing automaton, a specified state merges with s
 
 ## Checking a theorem
 
-From the selected paper directory, with [elan](https://github.com/leanprover/elan) and Python 3.10 or later installed, run
+Use [elan](https://github.com/leanprover/elan) and Python 3.10 or later. From the directory of any of the three preprints of 27 December, run
+
+~~~sh
+cd code
+lake exe cache get
+sh check.sh
+~~~
+
+These projects use Lean 4.35.0. The verifier rebuilds the dependency graph locally in an empty directory, checks the listed theorem types and their axiom dependencies, and calls LeanChecker’s `replayFromImports` for each module. Identical sources shared by the three preprints were checked once per distinct file in the archived logs. For the binary avoidance construction, run `python3 -B verification/audit.py` from the paper directory to reproduce the 103 finite tests.
+
+For the six earlier preprints, run the following from the selected paper directory.
 
 ```sh
 cd code
@@ -65,13 +103,37 @@ lake build
 python3 -B verify.py
 ```
 
-The verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
+For those six projects the verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-The six projects contain 220 local module copies, including 196 distinct Lean source files. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+Across the nine projects, 692 Lean module files represent 442 distinct sources after exact duplicates are removed. The three preprints of 27 December use 472 module files, of which 283 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+
+## Rebuilding the three PDFs
+
+Each manuscript has a single self-contained `paper/main.tex`. Compile it three times with pdfLaTeX from its own folder. The public Zenodo sources reproduced all three archived PDFs byte for byte with pdfTeX 1.40.29 (TeX Live 2026) and the following build timestamps. These are the timestamps embedded in the original PDFs. The DOI records give the publication dates.
+
+| Directory | SOURCE_DATE_EPOCH |
+| --- | ---: |
+| `binary-state-avoidance` | 1798312070 |
+| `prescribed-state-merging` | 1798313220 |
+| `one-third-rank-reduction` | 1798313760 |
+
+Run these commands from the repository root to check the binary avoidance preprint on a Unix system.
+
+~~~sh
+cd binary-state-avoidance/paper
+export TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1798312070
+for pass in 1 2 3
+do
+  pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error main.tex || exit 1
+done
+cmp main.pdf binary-state-avoidance.pdf
+~~~
+
+Other TeX distributions can produce a different file hash. Hexagon recompiles the TeX independently and adds its identifier to the first page.
 
 ## Provenance
 
-OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. Human review covered the problem and main theorem statements. The detailed proofs and Lean sources have not been checked by a human. The repository includes kernel replay logs and separate finite checks.
+OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
 
 ## License
 
