@@ -28,7 +28,7 @@ In every strongly connected synchronizing automaton, each prescribed state can b
 
 For every sufficiently large n, any synchronizing automaton on n states admits a word of rank at most ⌊n/3⌋ and length o(n³), without a connectivity assumption. A general estimate covers any attainable target rank and improves under strong connectivity. These estimates concern partial compression and give no subcubic bound on the length of a reset word.
 
-[PDF · 9 pages](one-third-rank-reduction/paper/one-third-rank-reduction.pdf) · [LaTeX](one-third-rank-reduction/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666813](https://doi.org/10.5281/zenodo.25666813) · [Source archive](https://zenodo.org/records/25666813/files/one-third-rank-reduction-sources.zip?download=1)
+[PDF · 9 pages](one-third-rank-reduction/paper/one-third-rank-reduction.pdf) · [LaTeX](one-third-rank-reduction/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666813](https://doi.org/10.5281/zenodo.25666813) · [Source archive](https://zenodo.org/records/25666813/files/one-third-rank-reduction-sources.zip?download=1) · [Hexagon 2612.08625v1](https://hexagonmath.org/2612.08625v1)
 
 [241 Lean modules](one-third-rank-reduction/code/) · [One third](one-third-rank-reduction/code/ThirdAll157.lean#L78) · [Attainable target](one-third-rank-reduction/code/ThirdAll157.lean#L66) · [Strong connectivity](one-third-rank-reduction/code/ThirdReach157.lean#L83) · [Kernel replay](one-third-rank-reduction/verification/lean.log)
 
