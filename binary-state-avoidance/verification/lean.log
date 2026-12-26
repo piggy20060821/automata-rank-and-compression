@@ -1,0 +1,132 @@
+Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Local rebuild from a clean object directory. External libraries were supplied as compiled dependencies.
+Lean: -j1 -DwarningAsError=true. Kernel replay: LeanChecker.replayFromImports.
+Modules shared by multiple articles were rebuilt and replayed once per distinct byte sequence.
+
+7be9918cb1d79409779bac5ce83252a807718d5a40794128619b4ab3da8f9134  Witness166.lean
+db6e31fbf25706b9a45a090ee9d3156b08670f2a0a6d6bec30fa55c9bd8966ff  Connected104.lean
+d9f799f9b535c54176bd10af5ade79c1b7674b24ad79755974045d61bc468163  Shift166.lean
+'Cerny166.Pressure.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5597aa97b30af5b8d882cfaebab86791a86f15bd008f1109a9840ee27393f06  Row166.lean
+'Cerny166.Pressure.row_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.unclear_card_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+7ceebc7ad040ec88a6572cccc49869a850249515ec24dadf949bbf6ee0e0ba99  Exit104.lean
+c7f78ca727f2e677f8f46874a1e5e15d9a42a111537609c7dd8750c96f54315a  Query166.lean
+'Cerny166.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+5074d34ca856530fb727b440b48ace303db06a8121ae65e342e82bac92c14da3  Gate166.lean
+'Cerny166.Pressure.state_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.block_Oa' depends on axioms: [propext, Classical.choice, Quot.sound]
+9ae46e0bda69cd03af6c9102bc8772da5bae7830b87ae432ace697c0712cdca0  Layer166.lean
+'Cerny166.layers_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.layer_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+0c876d544ef00d4d9e09a37d886b5bfdf862a20884c82ed45efbcdb721b1badf  Routes166.lean
+'Cerny166.inbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.damaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+64d52966007e3068e14618686ce4ef1c7a4bacd892ee169237b3a97716ae9716  Transpose166.lean
+'Cerny166.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+da964a6b958a3847602f7b3a31282fab3f89f1e0e74260119963c5d0cc15d6db  Reach166.lean
+'Cerny166.Pressure.step_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.extend_cost' depends on axioms: [propext, Quot.sound]
+09ff56c257ba3938dc8971684fbb792bd9db9205511edd4193f7c828a52f79d5  Filter166.lean
+'Cerny166.simple_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+7d9215c2f9e0a72b2c02b21d9262c3349fa1f57f73acf23d3857640251360a9f  Avoid166.lean
+'Cerny166.Pressure.all_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+54dc51b2e94dd21e486140bbe13196f111325dcae419b87787425631511306a6  Charges166.lean
+'Cerny166.sum_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+4d80aab83545e315ba05969a7ad695e7d55e7ebc251154d4a9f4c72f7ededb65  Core166.lean
+'Cerny166.Pressure.enter_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.core_to_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b7aa69840161f9255534cb0f8d59996f75811bdda4dcd97e394e339539f7277  Ratio166.lean
+'Cerny166.sum_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+f4d9344515b90a438b9045a40f9981228671bbdf148e96530daca0a7f2e62373  Connect166.lean
+'Cerny166.Pressure.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.linear_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+b5ce9704d73b0117255b85eb4104cec07eea17c834042db1cb7fd47ae5ab08d3  Scores166.lean
+'Cerny166.reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+b7274026a2162c66ae2e587155ff3195fccfb4bec3004e43b4ef87e24790e7f8  Reset166.lean
+'Cerny166.Pressure.reset_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.reset_cerny' depends on axioms: [propext, Classical.choice, Quot.sound]
+d9a2d86977584a0a7a508852ad412feddf86f5f3719da09caf9abd62c457ac9d  Average166.lean
+'Cerny166.all_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+a9c8eeda10fe39904daee26f0521789e7363afa2f5246b6e0d473720eb75b29d  Threshold166.lean
+'Cerny166.Pressure.origin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.reset_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+1476b038c75bacc17065964f2bb4807b03c8ddb327877ecf51c7c55387fa382a  Lottery166.lean
+'Cerny166.lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.common_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+739c11ca84045e60365d445434a0e1bea78e674fcba3687dbb15d4cb05ab7d51  Pull166.lean
+'Cerny166.Pressure.rotate_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.probe_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+476013b041b07ab40d1b08506307aac6b98cbacd1560416e03788dc0d9ac6407  Every166.lean
+'Cerny166.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+7ef219ac48baef59a3a36d835fe99396faf055f30410416b3bfd36ae9cdbfb3b  Shrink166.lean
+'Cerny166.Pressure.avoid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+3fe6162559278781f8ed9dfd6d38c5ecaa18db94bacf9f98921789e249fb0bfc  AllSizes166.lean
+'Cerny166.Geometry.avoid_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Geometry.reset_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+08b5cbcca890b5d4a777dc8f0e7c4bebcfc24c8ff95a473ef7c9c05025f02248  AllAvoid166.lean
+'Cerny166.Pressure.avoid_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.avoid_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny166.Pressure.avoid_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+c9601ef746a84e8d446e0e03b823ce139399230ceda736bc2c40b9bfe37e2a74  Density166.lean
+'Cerny166.dense_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+814439464906240bcaeabfb11f53ff80c3a3317544bdb7f3dad31f64825b00ad  TargetSize.lean
+'Cerny166.exact_target_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+db8477b2d2763af32df12e0b05d80111c42a94568ca50f8589138b9b57b4d3a1  TypicalSets.lean
+'Cerny166.typical_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Cerny166.dense_avoidance (b n : ℕ) (p : 2 ≤ b) (a : 640 * b ≤ n) : ∃ Q x δ B, Cerny166.Profile δ B b n
+'Cerny166.dense_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny166.exact_target_size (n p : ℕ) (hp : 1 ≤ p) (hp' : p ≤ n) (hd : 1280 ≤ n - p + 1) :
+  ∃ Q x δ P,
+    Fintype.card Q = n ∧
+      P.card = p ∧
+        (∀ (x y : Q), ∃ w, Cerny104.run δ w x = y) ∧
+          (∀ (x y : Q), ∃ w, 2 * w.length ≤ 3 * n ∧ Cerny104.run δ w x = Cerny104.run δ w y) ∧
+            (∃ w, w.length ≤ (n - 1) ^ 2 ∧ ∃ z, ∀ (x : Q), Cerny104.run δ w x = z) ∧
+              (∃ w, w.length ^ 2 ≤ (n - p + 1) ^ 3 ∧ ∃ y ∈ P, ∀ (x : Q), Cerny104.run δ w x ≠ y) ∧
+                ∀ (w : List Bool),
+                  (∃ y ∈ P, ∀ (x : Q), Cerny104.run δ w x ≠ y) →
+                    (n - p + 1) ^ 3 ≤ 1280 ^ 3 * Nat.log 2 (n - p + 1) * w.length ^ 2
+'Cerny166.exact_target_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny166.typical_avoidance (b n : ℕ) (p : 2 ≤ b) (a : 640 * b ≤ n) :
+  ∃ Q x δ P,
+    Cerny166.Profile δ P b n ∧
+      ∀ k < n,
+        (∀ (X : Finset Q), X.card = k → ∃ w, Cerny166.omitsAll δ w X) ∧
+          b ^ k * (Cerny166.quickSets δ b n k).card ≤ n.choose k
+'Cerny166.typical_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replayed Witness166
+replayed Connected104
+replayed Shift166
+replayed Row166
+replayed Exit104
+replayed Query166
+replayed Gate166
+replayed Layer166
+replayed Routes166
+replayed Transpose166
+replayed Reach166
+replayed Filter166
+replayed Avoid166
+replayed Charges166
+replayed Core166
+replayed Ratio166
+replayed Connect166
+replayed Scores166
+replayed Reset166
+replayed Average166
+replayed Threshold166
+replayed Lottery166
+replayed Pull166
+replayed Every166
+replayed Shrink166
+replayed AllSizes166
+replayed AllAvoid166
+replayed Density166
+replayed TargetSize
+replayed TypicalSets
+KERNEL PASS binary-state-avoidance 30 Sun Dec 27 03:05:00 2026 (local time in Wuhan)

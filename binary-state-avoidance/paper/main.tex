@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomially superlinear state avoidance in binary synchronizing automata},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\dm}{\operatorname{dm}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\1}{\mathbf{1}}
+\DeclareMathOperator{\Bad}{Bad}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\begin{center}
+{\LARGE Polynomially superlinear state avoidance\\[2pt]
+in binary synchronizing automata\par}
+\vspace{.8em}
+{\large Xinping Su}\\[2pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+27 December 2026
+\end{center}
+\begin{abstract}
+For each fixed $\varepsilon>0$ and all sufficiently large $n$, we construct a strongly connected synchronizing binary automaton in which at least $(1-\varepsilon)n$ states each require $\Omega_\varepsilon(n^{3/2}/\sqrt{\log n})$ letters to avoid. For $k=\lceil\log_2 n\rceil$, at least a fraction $1-1/n$ of the $k$-sets in the construction with $\varepsilon=1/2$ require $\Omega(n^{3/2}/\sqrt{\log n})$ letters for simultaneous avoidance. Every pair of states can be merged within $3n/2$ letters, and the reset threshold is quadratic and at most $(n-1)^2$. We extend Abdul-Hadi's two-cycle construction by choosing a permutation within each row of a square array. A switching argument handles repeated queries and gives a single table valid for every short input. Within this family every state can be avoided in $O(n^{3/2})$ letters. The finite estimates are formalized in Lean.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Synchronizing automata, avoiding words, pair compression.\\
+\textbf{MSC 2020.} 68Q45, 20M35.
+
+\section{Introduction}
+Let words act on the right by total transformations of an $n$-element set $Q$. Write
+\[
+ \av(q)=\min\{|w|:q\notin Qw\},\quad
+ \dm(x,y)=\min\{|w|:xw=yw\},\quad
+ \rt=\min\{|w|:|Qw|=1\}.
+\]
+An empty minimum is infinite. A synchronizing automaton has finite $\rt$. It is strongly connected if each state can reach every state. Under these two conditions and $n\ge2$, a reset followed by a suitable path avoids any specified state.
+
+Avoidance is used to control rank reduction in synchronizing automata \cite{sz,open}. The bound $2n-2$ was conjectured in \cite{kk}, and Ferens, Szyku{\l}a and Vorel gave binary examples attaining $2n-3$ \cite{fsv}. Abdul-Hadi \cite{ah} disproved the proposed bound and gave a binary family with avoidance distance $\Omega(n\log n)$ for a specified state along a sequence of orders. This leaves open how frequent hard targets can be. We construct automata of every sufficiently large order in which for every fixed $c>0$, some set containing almost all states stays in the image of every word of length at most $cn$.
+
+\begin{theorem}\label{main}
+For all integers $B\ge2$ and $n\ge640B$ there is a strongly connected synchronizing binary automaton of order $n$ with a set $P\subseteq Q$ of size at least $(1-1/B)n$ such that
+\begin{align}
+ n^3 &\le (640B)^3\lfloor\log_2 n\rfloor\,\av(y)^2 &&(y\in P),\label{lower}\\
+ \av(y)^2 &\le n^3 &&(y\in Q),\label{upper}\\
+ 2\dm(x,y)&\le3n &&(x,y\in Q),\label{pairs}\\
+ \frac{n^2}{18B}&\le\rt\le(n-1)^2. &&\label{reset}
+\end{align}
+\end{theorem}
+
+For a fixed $\varepsilon>0$, choose $B=\max(2,\lceil1/\varepsilon\rceil)$. Thus the hard states can occupy any prescribed fraction below one, even when all pairs merge in linear time. One may also take $B$ tending slowly to infinity, for instance $B=\lceil\log_2 n\rceil$, to obtain a proportion tending to one with avoidance distance $\Omega(n^{3/2}/(\log n)^2)$.
+
+We retain the two rings, clock and reading interval of \cite{ah}. We replace the bit test and doubling by a subset and a permutation, and the single target by a chain. The chain transfers protection of one entry to many states. The improvement in the exponent comes from the permutation. Reading an interval can cut one row of the array. Ignoring this row leaves bijective backward steps, on which we can count answers without independence. The main issue is a trajectory that asks for its own starting value. Section~\ref{switch} handles this by exchanging two possible answers within one row.
+
+\section{The automaton and the cost of a read}\label{model}
+
+For $d\ge1$ write $[i]_d$ for the least nonnegative residue and $[d]=\{0,\ldots,d-1\}$. Take integers $m,L\ge1$, let $D=20m$ and $T=18m$, and choose a permutation $\sigma$ of $[m]$ and $Y\subseteq[m]$. The states are
+\[
+ q_i\ (i\in[L]),\qquad G_i,\ O_i\ (i\in[D]).
+\]
+The clock $b$ fixes every $q_i$ and adds one modulo $D$ to both ring indices. The gate $a$ moves each $q_i$ to its successor, with $q_{L-1}a=G_0$. It sends $G_T$ to $O_0$ and every other $G_i$ to $q_0$. Its remaining transitions are
+\[
+ O_i a=
+ \begin{cases}
+ O_{[i]_m}, & i\notin[T,T+m),\\
+ q_0, & i=T+j,\quad j\in Y,\\
+ O_{\sigma^{-1}(j)}, &i=T+j,\quad j\notin Y .
+ \end{cases}
+\]
+We call $O_i$ with $i<m$ the anchors. The core $\KK$ consists of the chain and $G_0$. After a gate all states are in the core or at anchors.
+
+Factor a word into blocks $b^e a$ followed by clocks. Put $u=[e]_D$. A block is expensive if $17m<u<19m$ and active if $u=T$. Each expensive block uses at least $17m+2$ letters. Starting at anchor $i$, write $z=[i+u]_m$. For $u=T+d$, the reading interval is encountered precisely for
+\begin{equation}\label{read}
+ z\in R_u=
+ \begin{cases}
+ [0,m+d), &-m<d<0,\\
+ [d,m), &0\le d<m,\\
+ \varnothing,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here and below such intervals denote integer positions. In the two nonempty cases there is no wrap on the long ring. In the other cases a wrap can only bring the anchor back near zero. Thus any inexpensive block rotates the anchor indices by $u$ modulo $m$. Every inactive block permutes the core, while an active one sends $G_0$ to $O_0$, leaving $q_0$ to be supplied by an anchor indexed by $Y$.
+
+\subsection{Reverse histories}
+
+From now through Section~\ref{switch}, take $m=V^2$ and divide $[m]$ into $V$ consecutive rows of size $V$. Require $\sigma$ to preserve each row. A history is a list of pairs $(c,u)\in [m]\times[D]$, to be processed in the listed order. Starting at $x\in[m]$, perform these operations at a step.
+\begin{enumerate}
+\item Put $z=[x+c]_m$. Mark the walk as damaged if the row of $z$ meets both $R_u$ and its complement.
+\item If the whole row is in $R_u$, record the answer $j=\sigma(z)$. Otherwise put $j=z$ and record nothing.
+\item Replace $x$ by $[j-u]_m$.
+\end{enumerate}
+Even a damaged walk continues. For a fixed history $H$, let $\A_\sigma(x)$ be the \emph{set} of recorded answers starting at $x$. Call a start intact if the walk never incurs damage. Say that $(\sigma,Y)$ is good through $t$ if for every history of length at most $t$ some intact $x\in Y$ satisfies $\A_\sigma(x)\cap Y=\varnothing$. The start may depend on the history.
+
+\begin{lemma}\label{transfer}
+If $(\sigma,Y)$ is good through $t$, then every word of length less than $(t+2)(17m+2)$ has all $L$ chain states in its full image.
+\end{lemma}
+\begin{proof}
+After complete blocks maintain a history with one entry per expensive block, most recent first. For every intact start $x$ whose answers avoid $Y$, the anchor $O_x$ is present in the current image. This is true for the empty history and the initial full set.
+
+For an expensive block prepend $(0,u)$ to the history. If the row of $x$ is wholly read, the predecessor index is $[\sigma(x)-u]_m$. The answer $\sigma(x)$ is outside $Y$ and in the same row as $x$, so the physical block indeed maps that predecessor to $O_x$. If the row is wholly unread, the predecessor is $[x-u]_m$. The split row requires no verification. For an inexpensive block subtract $u$ from the first shift $c$ modulo $m$, leaving an empty history empty. This accounts for the rotation by taking the previous start $[x-u]_m$.
+
+Inductively the core is also present in full. Its chain supplies all of $\KK$ except $q_0$ at the next gate. An inactive block supplies $q_0$ from $G_0$. Just before an active block the history has at most $t$ entries, since this next block is itself expensive. Goodness provides a present anchor in $Y$, which now supplies $q_0$. Trailing clocks fix the chain.
+\end{proof}
+
+\section{One table for all histories}\label{switch}
+
+Let $\Sigma$ be the set of row-preserving permutations. We prove the following finite existence statement.
+\begin{proposition}\label{table}
+Let $t,k$ be nonnegative integers and $m=V^2>0$. Put
+\[
+ F=3Vt+1+(3k+1)t .
+\]
+If
+\begin{equation}\label{room}
+ 16F\le m,\qquad 2(20m^2+1)^t<2^k ,
+\end{equation}
+then there exist $\sigma\in\Sigma$ and $Y\subseteq[m]$ with $2\le |Y|\le k+1$ that are good through $t$.
+\end{proposition}
+
+Fix one history $H$ of length at most $t$. Each step permutes $[m]$, since between its two translations it applies $\sigma$ to whole rows and the identity elsewhere. At each step at most $V$ starts encounter a split row, by \eqref{read}. Also, any given answer is recorded at that step by at most one start. Thus
+\begin{equation}\label{basic}
+ \#\{\text{damaged starts}\}\le Vt,\qquad
+ |\A_\sigma(x)|\le t,\qquad
+ |\{x:z\in\A_\sigma(x)\}|\le t .
+\end{equation}
+
+For $A\subseteq[m]$ of size at most $k$, define $E_\sigma=\bigcup_{z\in A}\A_\sigma(z)$. Regard $A$ as a set of previously considered candidates. Reject the next candidate $x$ if any of the following holds:
+\begin{enumerate}
+\item[(i)] its walk is damaged or $x=0$,
+\item[(ii)] $x\in E_\sigma$,
+\item[(iii)] $\A_\sigma(x)$ meets $A\cup\{0\}$,
+\item[(iv)] $x\in\A_\sigma(x)$.
+\end{enumerate}
+Write $J_\sigma(A)$ for the set of rejected candidates. By \eqref{basic} the first three conditions account for at most
+\[
+                    Vt+1+kt+(k+1)t
+\]
+rejections. For a single active step with zero shift and the identity permutation, the fourth condition holds everywhere. The bound we need must allow different weights on permutations after earlier candidates have been inspected.
+
+\begin{lemma}\label{charge}
+Let $w_\sigma\ge0$ depend only on the answer sets and intactness flags of starts in $A$. Then
+\[
+              \sum_{\sigma\in\Sigma} w_\sigma |J_\sigma(A)|
+                    \le F\sum_{\sigma\in\Sigma} w_\sigma .
+\]
+\end{lemma}
+\begin{proof}
+Consider the rejections left after (i)--(iii). Each has $x\notin E_\sigma$ and $x\in\A_\sigma(x)$. Count triples $(\sigma,x,y)$ of weight $w_\sigma$ by allowing all $V$ choices of $y$ in the row of $x$.
+
+For fixed $\sigma$, at most $Vkt$ pairs have $y\in E_\sigma$, since each such $y$ has at most $V$ possible partners $x$. At most $mt$ pairs have $y\in\A_\sigma(x)$, by summing over $x$.
+
+For every remaining triple put $\tau=(x\ y)\circ\sigma$. This permutation preserves the rows. No walk starting in $A$ changes, since none of its recorded answers is $x$ or $y$. In particular $w_\tau=w_\sigma$. Follow the original walk from $x$ to its first answer equal to $x$. It has never answered $y$, so the modified walk agrees up to that query and now answers $y$. Hence $y\in\A_\tau(x)$. The map
+\[
+                    (\sigma,x,y)\longmapsto(\tau,x,y)
+\]
+is injective. For each $\tau$ there are at most $mt$ image pairs, again by \eqref{basic}. This contributes at most $mt\sum_\tau w_\tau$. Dividing the three bounds by $V$, the extra cost in the weighted mean is at most $kt+2Vt$. Adding the first three rejection conditions proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{table}]
+Take ordered lists $a=(x_1,\ldots,x_k)$ with repetitions allowed. Inspect in order, multiplying a score initially equal to one by $16$ for each rejection, and by one otherwise. The earlier entries, including rejected ones, form the set $A$ used for the next decision. Denote the resulting score by $S_\sigma(a,H)$.
+
+For a fixed prefix of a list, its score $w_\sigma$ is determined by the answers and intactness flags on that prefix. Summing over the next entry and all permutations gives
+\[
+ \sum_\sigma w_\sigma(m+15|J_\sigma(A)|)
+       \le (m+15F)\sum_\sigma w_\sigma\le 2m\sum_\sigma w_\sigma .
+\]
+Iterating yields $\sum_{\sigma,a} S_\sigma(a,H)\le |\Sigma|(2m)^k$.
+
+Set $Y=\{0,x_1,\ldots,x_k\}$. Suppose no nonzero $x\in Y$ gives an intact walk with answers outside $Y$. Every position must be rejected in at least one of the orders $a$ and $a^{\rm rev}$. Indeed, acceptance in both gives intactness, $x\ne0$, and avoidance of zero, of $x$ itself and of all entries on both sides. Consequently the two scores have product at least $16^k$ and sum at least $4^k$.
+
+There are at most $(20m^2+1)^t$ histories, by padding with blanks. If each pair $(\sigma,a)$ failed on some history, summing both scores over all histories would give
+\[
+  |\Sigma| m^k 4^k\le (20m^2+1)^t\,2|\Sigma|(2m)^k,
+\]
+contrary to \eqref{room}. A successful pair works simultaneously, and the empty history ensures a nonzero candidate. Zero is included by definition.
+\end{proof}
+
+\section{Three costs in the same automaton}\label{costs}
+
+The next bounds require only $|Y|\ge2$. In particular the permutation can now be arbitrary. Write $B_e=b^e a$.
+
+\begin{lemma}\label{paths}
+The automaton is strongly connected. Every pair merges within $L+78m+1$ letters, and
+\[
+ L(18m+1)\le\rt\le 1+20m^2+L(L+38m)\le(40m+L-1)^2 .
+\]
+\end{lemma}
+\begin{proof}
+From anchor $i$ choose $j\in Y$ distinct from $i$. The block $B_{T+j-i}$ takes this anchor to $q_0$, costs at most $20m$, and is inactive. All core points remain in the core. One gate puts any state in the core or at an anchor, so every state can reach the core. Gates rotate the core, clocks from $G_0$ access the $G$ ring, and $B_T$ from $G_0$ reaches $O_0$. This proves strong connectivity.
+
+Take two different core points and let $i<j\le L$ be the times at which they first reach $G_0$ under gates, allowing time zero. Apply $a^i B_T a^{j-i-1}$. The first point is now $O_0$, fixed by each of the last gates, and the second is $G_0$. Use the inactive block just described to send $O_0$ and $G_0$ to $q_0$. No other core point could have left the core at the active block. Thus the resulting word preserves the core as a set in the sense of inclusion and merges the pair for at most $j+38m$ letters. One initial gate and at most two anchor entries give the general pair bound.
+
+For a reset, start with a gate, then bring the images of the $m$ anchors into the core one by one, skipping those already inside. Now $L$ core-preserving mergers suffice. The difference between the square and the stated upper bound is $(42m-2)L+1580m^2-80m\ge0$.
+
+Conversely, a block acts injectively on the core and at most one core point escapes, only on an active block. Following the $L+1$ original core points, those that have never escaped remain distinct. A reset requires at least $L$ active blocks, and trailing clocks are permutations. Each active block costs at least $18m+1$.
+\end{proof}
+
+\begin{lemma}\label{contraction}
+For $m\le s^2$ and $|Y|\ge2$ every state admits an avoiding word of length at most
+\[
+                 2s(19m+2)+18m+L+1 .
+\]
+\end{lemma}
+\begin{proof}
+Start with the suffix $B_T$. No core point reaches $q_0$ under this suffix, and the set $S$ of anchor indices reaching it is $Y$. Write $e=|Y|-1>0$. Prepend $B_{T+1} B_d$ with $d\in[m]$. Both blocks preserve the core. The first reads all shifted positions except zero, sending at least $e$ anchors into the core. The rest have some anchor outputs $f(i)$. The second block rotates these by $d$. Over all $d$, each of the remaining indices contributes exactly $|S|$ successes to the test $[f(i)+d]_m\in S$. For some $d$ the new size $b'$ satisfies
+\[
+                    m b'\le(m-e)b,\qquad b=|S|.
+\]
+The choice costs at most $19m+2$. It works even if the values $f(i)$ coincide.
+
+At positive sizes there is strict decrease, and $(m+e)b'\le mb$. If $b_j$ denotes the size after $j$ choices, induction gives
+$b_j(m+je)\le m(e+1)$, using $b_{j+1}\le b_j$. As $s(m+se)\ge m(e+1)$ we have $b_s\le s$, and after $2s$ choices there is no surviving anchor. Prepend one gate to avoid $q_0$ from the full set. Appending $a^i$ avoids $q_i$, since $q_0$ is its only predecessor under this word. Every ring state is avoided by $a$ or $ab^m$, whose ring outputs are disjoint.
+\end{proof}
+
+\section{All sufficiently large orders}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take
+\[
+ V=\left\lfloor\sqrt{\left\lfloor n/(40B)\right\rfloor}\right\rfloor,
+ \quad m=V^2,\quad L=n-40m,\quad
+ \lambda=\lfloor\log_2 n\rfloor .
+\]
+Then $V\ge4$, $40Bm\le n<160Bm$ and $L\ge(1-1/B)n\ge n/2$. Define
+\[
+ h=\lfloor\sqrt{\lambda}\rfloor+1,\qquad
+ t=\lfloor V/(64h)\rfloor,\qquad k=8h^2t+2.
+\]
+We have $h^2\le4\lambda$ and $n\le2^{h^2}$, so $20m^2+1\le2^{7h^2}$ and the strict inequality in \eqref{room} holds. If $t=0$ then $16F=16\le V^2$. Otherwise $h^2t^2\ge t\ge1$ and
+\[
+ F=3Vt+1+24h^2t^2+7t
+       \le 3V^2/64+32V^2/4096 < V^2/16 .
+\]
+Choose a single table by Proposition~\ref{table} and take $P$ to consist of the chain states. For $y\in P$ write $d=\av(y)$. Lemma~\ref{transfer} gives $d\ge17m(t+1)$. Since $V\le64h(t+1)$,
+\[
+ n^3\le(160B)^3m^2 V^2
+      \le(160B)^3\cdot 16384\,\lambda\,m^2(t+1)^2
+      \le(640B)^3\lambda\,d^2.
+\]
+Lemma~\ref{contraction} with $s=V$ gives $\av(y)\le(V+1)n$ for all $y$, and $(V+1)^2\le n$. Finally $2(L+78m+1)\le3n$ follows from $n\ge80m$. We have $n^2\le(2L)(160Bm)\le18B L(18m+1)$. Lemma~\ref{paths} now yields both reset inequalities.
+\end{proof}
+
+The gap between our two estimates for a protected state within this construction is a factor $O_B(\sqrt{\log n})$. The logarithm in the lower bound enters when paying for all histories. The upper bound uses the full family of cheap rotations available after each read. It gives no such estimate for an arbitrary automaton.
+
+\section{Two problems with a target set}\label{sets}
+
+For a nonempty proper subset $P$ of the state set, put
+\[
+ A(P)=\min\{|w|:P\not\subseteq Qw\},\qquad
+ H(P)=\min\{|w|:P\cap Qw=\varnothing\}.
+\]
+The first task gives the word a choice of one state to omit. The second requires a single word to omit every member of $P$. Both minima are finite in a strongly connected synchronizing automaton, since a reset can be followed by a path to a point outside $P$.
+
+\subsection{Omitting one member of a set of prescribed size}
+
+Write $p=|P|$ and $N=n-p+1$. The upper bound of \cite[Theorem~1]{su} is $A(P)\le N(N+1)/2-2$ for $N\ge3$ whenever $A(P)$ is finite. The lower bound below also depends on $N$ alone. This is useful when $p$ is so close to $n$ that $\log n$ can be much larger than $\log N$.
+
+\begin{corollary}\label{exact}
+For every $1\le p\le n$ with $N=n-p+1\ge1280$, there is a strongly connected synchronizing binary automaton of order $n$ and a set $P$ of exactly $p$ states for which
+\[
+ \frac{N^{3/2}}{1280^{3/2}\sqrt{\lfloor\log_2 N\rfloor}}
+ \ \le\ A(P)\ \le\ N^{3/2}.
+\]
+Every pair merges within $3n/2$ letters and a reset has length at most $(n-1)^2$.
+\end{corollary}
+\begin{proof}
+Choose the parameters of the proof of Theorem~\ref{main} at order $N$ with $B=2$. Write $N=40m+L_0$. Keep $\sigma,Y,V,m,t$ fixed and lengthen the chain to $L=L_0+p-1$. The new order is $n$. Take $P=\{q_0,\ldots,q_{p-1}\}$, which exists since $L_0\ge1$.
+
+The histories in Proposition~\ref{table} do not involve $L$. Lemma~\ref{transfer} therefore keeps the entire longer chain in the image up to the same strict length cutoff. The calculation of \eqref{lower} with $n$ replaced by $N$ applies to every $q_i\in P$.
+
+For the other direction the proof of Lemma~\ref{contraction} already omits $q_0$ in at most $2V(19m+2)+18m+2$ letters, independently of $L$. This is bounded by the estimate in that lemma for $L_0$, hence by $N^{3/2}$. Lemma~\ref{paths} applies to the longer chain. Its pair bound increases by $p-1$, so it is at most $3N/2+p-1\le3n/2$.
+\end{proof}
+
+The upper estimate in Corollary~\ref{exact} concerns the constructed examples. The general gap between the lower bound and the quadratic bound of \cite{su} remains open.
+
+\subsection{Omitting every member of a typical set}
+
+Ferens, Szyku{\l}a and Vorel \cite[Conjecture~15]{fsv} proposed an $O(kn)$ bound for simultaneous avoidance of $k$ states. See also \cite[Conjecture~5]{open}. The single-state lower bound in \cite{ah} already rules this out. Even for $k=\lfloor\sqrt{\log_2 n}\rfloor$, taking a set containing that hard state suffices along the orders in \cite{ah}. We ask how many sets violate a linear-in-$kn$ estimate when $k$ itself grows.
+
+\begin{corollary}\label{typical}
+On the same automaton as in Theorem~\ref{main}, for every $1\le k<n$, at least a fraction $1-B^{-k}$ of all $k$-element sets $X$ satisfy
+\[
+ H(X)\ \ge\ \frac{n^{3/2}}{(640B)^{3/2}\sqrt{\lfloor\log_2 n\rfloor}}.
+\]
+\end{corollary}
+\begin{proof}
+If $X$ intersects the set $P$ from Theorem~\ref{main}, a word omitting $X$ must omit a member of $P$, so \eqref{lower} applies. Put $r=n-|P|\le n/B$. The exceptional fraction is at most $\binom{r}{k}/\binom{n}{k}$. It vanishes for $k>r$. Otherwise every factor $(r-i)/(n-i)$, $0\le i<k$, is at most $1/B$.
+\end{proof}
+
+In particular, take $B=2$ and $k=\lceil\log_2 n\rceil$. For at least a fraction $1-1/n$ of all such sets, the ratio $H(X)/(kn)$ grows at least as fast as a positive constant times $\sqrt{n}/(\log n)^{3/2}$ and hence tends to infinity. More generally this divergence holds for a proportion tending to one whenever $k\to\infty$ and $k=o(\sqrt{n/\log n})$. Whether all logarithmic-size targets can be avoided in subquadratic time remains open here.
+
+\section{Verification and scope}
+\paragraph{Formal verification.}\begingroup\raggedright
+We formalized Theorem~\ref{main} in Lean 4.35.0 as \texttt{Cerny166.dense\_avoidance} in \texttt{Density166.lean}, including the quantifiers over states and words in \eqref{lower}--\eqref{reset}. The switching and existence arguments are in \texttt{Ratio166} and \texttt{Lottery166}. The physical transfer and the three cost estimates use \texttt{Avoid166}, \texttt{Threshold166} and \texttt{AllAvoid166}. The Lean expression \texttt{Nat.log 2 n} denotes the integer base-two logarithm. The files \texttt{TargetSize.lean} and \texttt{TypicalSets.lean} prove the finite forms of Corollaries~\ref{exact} and~\ref{typical}, respectively. Their declarations in \texttt{Cerny166} are \texttt{exact\_target\_size} and \texttt{typical\_avoidance}. The comparison of growth rates is a paper argument. The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/f41b4cf81601747ac1ff0326907b7c74c4c24688/binary-state-avoidance/code}{versioned Lean project} includes all 30 local modules and pinned dependencies. The archive also includes independent finite tests.
+
+\par\endgroup\paragraph{AI assistance.}
+OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed the manuscript and its proofs. The Lean code was machine-checked and has not been reviewed by a human.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ah} N.~Abdul-Hadi, \emph{Superlinear state avoidance in binary synchronizing automata}, Hexagon preprint, \href{https://hexagonmath.org/2612.08258v1}{2612.08258v1}, 2026.
+\bibitem{fsv} R.~Ferens, M.~Szyku{\l}a and V.~Vorel, \emph{Lower bounds on avoiding thresholds}, MFCS 2021, LIPIcs 202, 46:1--46:14. \href{https://doi.org/10.4230/LIPIcs.MFCS.2021.46}{doi:10.4230/LIPIcs.MFCS.2021.46}.
+\bibitem{kk} A.~Kisielewicz, J.~Kowalski and M.~Szyku{\l}a, \emph{Experiments with synchronizing automata}, CIAA 2016, LNCS 9705, 176--188. \href{https://doi.org/10.1007/978-3-319-40946-7_15}{doi:10.1007/978-3-319-40946-7\_15}.
+\bibitem{sz} M.~Szyku{\l}a, \emph{Improving the upper bound on the length of the shortest reset word}, STACS 2018, LIPIcs 96, 56:1--56:13. \href{https://doi.org/10.4230/LIPIcs.STACS.2018.56}{doi:10.4230/LIPIcs.STACS.2018.56}.
+\bibitem{open} M.~Szyku{\l}a, \emph{Synchronizing automata: Open problems}, EPTCS 451 (2026), 33--47. \href{https://arxiv.org/abs/2608.24245v2}{arXiv:2608.24245v2}.
+\bibitem{su} X.~Su, \emph{Avoiding a state by counting suffix images}, version 2, 2026. \href{https://doi.org/10.5281/zenodo.25337336}{doi:10.5281/zenodo.25337336}.
+\end{thebibliography}
+\end{document}
