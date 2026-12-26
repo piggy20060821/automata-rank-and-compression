@@ -1,0 +1,95 @@
+/-
+Copyright (c) 2026 Xinping Su. All rights reserved.
+Authors: Xinping Su
+-/
+module
+
+public import GaugeExtend157
+
+/-!
+# General transport laws — Selecting the graph time and the cost of the frame
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace Cerny157.Gauge
+
+open Cerny156.Rigid (holds forced_app force_point access force_one frameBudget graphBudget doubling slow)
+
+open Finset Cerny104 Cerny105 Cerny110 Cerny112 Cerny151 Cerny154
+
+variable {Q A : Type*} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {𝒞 : Law δ} {W B Y : Finset Q} {a b x y z : Q} {u p v q w : List A}
+  {h j k L H M U t s c d n r : ℕ}
+
+variable {m i : ℕ}
+
+/-- The first fold chooses a graph-time interval; the second chooses the
+cost of the frame. Only the first count depends on n. -/
+theorem choose_span (sc : TransitiveAction δ) (must : holds δ W U)
+    (nw : W.Nonempty) (density : Fintype.card Q ≤ r * W.card)
+    (km : 64*r ≤ k) (mn : Fintype.card Q < 2^m)
+    (mc : Fintype.card Q ≤ M) (money : frameBudget r k M ≤ U)
+    (start : 0 < peak δ 𝒞 W M h) :
+    ∃ c H L d, M ≤ c ∧ h ≤ H ∧
+      L ≤ graphBudget (Fintype.card Q) k m M h U ∧ Span δ 𝒞 W c H U L r d := by
+  let n := Fintype.card Q
+  let V := (3*k+2)*U
+  let j := h+M+n
+  let f := fun i ↦ peak δ 𝒞 W n (j+i*V)
+  have low := (frameBudget.lo r k M).trans money
+  have pos : 0 < f 0 := by
+    have b := peak_bound sc must nw density 𝒞
+      (by omega : M + Fintype.card Q ≤ U) (le_refl (h + M + Fintype.card Q))
+    simp only [f, j, n, Nat.zero_mul, Nat.add_zero]
+    by_contra! a
+    rw [Nat.eq_zero_of_le_zero a, Nat.mul_zero] at b
+    omega
+  obtain ⟨i, im, step⟩ := doubling f pos ((peak_upper ..).trans_lt mn)
+  let y := j+i*V
+  let g := fun l ↦ peak δ 𝒞 W (16^l*M) (y+3*l*U)
+  have iv : (i+1)*V ≤ m*V := Nat.mul_le_mul_right _ im
+  rw [Nat.succ_mul] at iv
+  have iy : h ≤ y := by unfold y j; omega
+  have yz : y+V ≤ graphBudget (Fintype.card Q) k m M h U := by
+    unfold y j n graphBudget
+    exact Nat.add_assoc _ _ _ ▸ Nat.add_le_add_left iv _
+  have big := (frameBudget.big r k M).trans money
+  have v₁ : V = 3*k*U + 2*U := Nat.add_mul _ _ _
+  have outer : peak δ 𝒞 W n (y+V) ≤ 2 * g 0 := by
+    simp only [f, Nat.succ_mul i, ← Nat.add_assoc] at step
+    apply step.trans
+    apply Nat.mul_le_mul_left
+    simp only [g, Nat.pow_zero, Nat.one_mul, Nat.mul_zero, Nat.zero_mul, Nat.add_zero]
+    exact peak_mono nw mc le_rfl
+  have sub : g k ≤ r * (2 * g 0) := by
+    refine le_trans (peak_bound sc must nw density 𝒞 ?_ ?_) (Nat.mul_le_mul_left r outer)
+    · omega
+    · omega
+  have first : 0 < g 0 := by
+    simp only [g, Nat.pow_zero, Nat.one_mul, Nat.mul_zero, Nat.zero_mul, Nat.add_zero]
+    exact start.trans_le (peak_mono nw le_rfl iy)
+  obtain ⟨l, lk, steady⟩ := slow g first sub km
+  have base : M ≤ 16^l*M := by
+    simpa using Nat.mul_le_mul_right M (Nat.one_le_pow l 16 (by decide))
+  have hl : h ≤ y+3*l*U := by omega
+  have nl : 3*(l+1)*U ≤ 3*k*U := Nat.mul_le_mul_right U (Nat.mul_le_mul_left 3 lk)
+  rw [Nat.mul_succ, Nat.add_mul] at nl
+  have large : g 0 ≤ g l := by
+    simp only [g, Nat.pow_zero, Nat.one_mul, Nat.mul_zero, Nat.zero_mul, Nat.add_zero]
+    exact peak_mono nw base (by omega)
+  refine ⟨16^l*M, y+3*l*U, y+V, g l, base, hl, yz,
+    mc.trans base, (frameBudget.mono r lk.le M).trans money, by omega,
+    first.trans_le large, rfl, ?_, outer.trans (Nat.mul_le_mul_left _ large)⟩
+  have pow : 16^(l+1)*M = 16*(16^l*M) := by
+    rw [Nat.pow_succ, Nat.mul_comm (16^l) 16, Nat.mul_assoc]
+  have clk : y+3*(l+1)*U = y+3*l*U+3*U := by rw [Nat.mul_succ, Nat.add_mul]; omega
+  unfold g at steady ⊢
+  rw [pow, clk] at steady
+  exact steady
+
+#print axioms choose_span
+
+end Cerny157.Gauge
