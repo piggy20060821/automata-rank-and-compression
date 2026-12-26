@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A subquadratic bound for merging a prescribed state in synchronizing automata},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9500\widowpenalty=9500
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE A subquadratic bound for merging a prescribed\\[2pt]state in synchronizing automata\par}
+\vspace{.8em}
+{\large Xinping Su}\\[2pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+27 December 2026
+\end{center}
+\begin{abstract}
+In a strongly connected synchronizing automaton on $n$ states, every prescribed state can be merged with some other initial state in $o(n^2)$ letters, uniformly over all alphabets. This improves the previous upper bound $n^2/4+O(n^{5/3})$ for the same problem. The partner may be chosen in the image of any specified word of length $O(n)$ and rank at least two. We prove a local expansion theorem for the graph of pairs that merge within a given time. Failure of expansion would force linearly many well-separated pairs to become close along a single word. Recording these pairs at successive cuts gives induced matchings forbidden by the triangle removal lemma. The finite bounds are formalized in Lean.
+\end{abstract}
+\noindent\textbf{Keywords.} Synchronizing automata, prescribed-state merging, induced matchings.\\
+\textbf{MSC 2020.} 68Q45, 20M35, 05C35.
+
+\section{Introduction}
+A word merges two states if it sends them to the same state. If both initial states are prescribed, a shortest merger can be sought in the graph of unordered pairs, which has $\binom n2$ vertices. How much can one save when only the first state is prescribed? For strongly connected synchronizing automata we show that the worst-case fraction of this quadratic budget tends to zero.
+
+Let an alphabet act by total transformations on a set $Q$ of $n\ge2$ states. Words act on the right, with $x(uv)=(xu)v$ and the empty word acting as the identity. Write $Xv=\{xv:x\in X\}$ and call $|Qv|$ the rank of $v$. Strong connectivity means that every state can reach every other state. A reset word has rank one, and an automaton admitting one is synchronizing. Put
+\[
+ d(x,y)=\min\{|u|:xu=yu\},\qquad \mu(x)=\min_{y\ne x}d(x,y),
+\]
+where an empty minimum is infinite. In particular $d(x,x)=0$. We prove that
+\[
+ \sup_{\mathcal A,\,x\in Q}\mu(x)=o(n^2)
+\]
+over all strongly connected synchronizing automata of order $n$. The result holds simultaneously for all choices of $x$, with the word allowed to depend on $x$.
+
+Szyku{\l}a asks whether this \emph{compress-with-another threshold} is $O(n)$ \cite[Conjecture~6]{survey}. Wang and Dong \cite{wd} establish the exact value $4n/3$ for a distinguished state of a binary family with $n=3p$, $p\ge3$. The author's earlier upper estimate $n^2/4+O(n^{5/3})$ uses a covering of $Q$ by short images \cite{earlier}. The argument here gives a vanishing quadratic coefficient and allows the partner to be chosen in a prescribed short image. The proposed linear upper bound remains open.
+
+The additional restriction on the partner is useful when a word $v$ already maps a set to a single point $x$. To enlarge this set by extending the same word, one needs a merger of $x$ with a second point of $Qv$. A merger with an arbitrary point outside $Qv$ gives no such extension.
+
+\subsection{A local expansion theorem}
+For integral $t\ge0$ let $G_t$ be the simple graph on $Q$ joining distinct $x,y$ when $d(x,y)\le t$. A set is \emph{independent through $t$} if it is independent in $G_t$. Write $\alpha_t(D)$ for the independence number of $G_t[D]$ and put
+\[
+ N_t[R]=\{y\in Q:\exists x\in R,\ d(x,y)\le t\}.
+\]
+This closed neighbourhood contains $R$. All time parameters are nonnegative integers. Each letter costs one.
+\begin{theorem}[Local expansion]\label{thm:local} Fix positive integers \(a,c\). There is an \(N(a,c)\) such that the following holds for every strongly connected synchronizing action on \(n\ge N(a,c)\) states. Choose an arbitrary word \(v\) with \(|v|+n\le cn\), a nonempty independent set \(R\) in \(G_h\), and a time \(L\) with \(L+\lfloor n^2/a\rfloor\le h+|v|\). If \(Qv\not\subseteq N_h[R]\), then \[
+                   \alpha_L(Qv\cap N_h[R])>|R|.                    \tag{1}
+\] In particular \(R\) may lie partly or entirely outside \(Qv\). The size threshold is independent of the alphabet, the chosen word and the sets and times in (1).
+\end{theorem}
+\begin{corollary}\label{cor:partner}
+Under the same assumptions on $a,c,n$ and the automaton, let $v$ satisfy $|v|+n\le cn$ and $|Qv|\ge2$. For each $x\in Q$ there are $y\in Qv\setminus\{x\}$ and a word $u$ such that
+\[
+                   xu=yu,\qquad |v|+|u|\le\lfloor n^2/a\rfloor .
+\]
+\end{corollary}
+\begin{proof}
+Take $N(a,c)\ge ac$, as in Section~5, and put $h=\lfloor n^2/a\rfloor-|v|\ge0$, $L=0$, $R=\{x\}$. If $Qv\subseteq N_h[R]$, any point of $Qv$ other than $x$ works. Otherwise (1) places at least two distinct points of $Qv$ in $N_h[R]$, since $G_0$ has no edges.
+\end{proof}
+
+The empty word $v$ gives the assertion for $\mu(x)$ by taking $c=1$ and then choosing $a$ arbitrarily large. More generally, let $v$ have length at most $Cn$ for fixed $C$ and map a nonempty proper subset $S$ to $x$. Take an integer $c\ge C+1$. If $v$ has rank one it already collapses a strict superset. Otherwise choose $y,u$ as in Corollary~2 and $z$ with $zv=y$. Then $z\notin S$ and $vu$ collapses $S\cup\{z\}$ at total cost $o(n^2)$.
+
+\paragraph{Proof idea.}
+Failure of (1) allows a short word to act on independent sets while replacing a controlled number of lost points. Sections~2--5 show that iterating these replacements over a quadratic interval forces many large induced matchings. The essential constraint is that all surviving labels follow a single word, even though each replacement may depend on the current set. Section~6 uses strong connectivity and synchronization to force the strict growth needed in this argument.
+
+\section{A simultaneous decrease of many merger distances}\label{a-simultaneous-decrease-of-many-merger-distances}
+
+We use the induced matching obstruction of Ruzsa and Szemer\'edi \cite{rs}. In the form of triangle removal used here, a graph on $N$ vertices with $o(N^3)$ triangles can be made triangle-free by removing $o(N^2)$ edges \cite{cf}. The following reduction explains why the cuts of a single word suffice.
+
+\begin{lemma} It is impossible along an unbounded sequence of orders to have a word \(w\), of length \(M=O(n^2)\), and \(r=\Omega(n)\) ordered pairs \((x_i,y_i)\) with \[
+ d(x_i,y_i)>t,\qquad d(x_i w,y_i w)\le l,\qquad
+ d(x_i,y_j)>t+M\quad(i\ne j),\qquad t-l=\Omega(n^2).
+\] No assumption is made about the time needed for two labels on the same side to merge.\end{lemma}
+
+\begin{proof} At any prefix \(p\) of \(w\), the cross distances \(d(x_ip,y_jp)\) for \(i\ne j\) exceed \(t\). In the bipartite relation \(d(s,z)\le t\) on two copies of \(Q\) the displayed pairs with \(d(x_ip,y_ip)\le t\) therefore form an induced matching, including uniqueness of both endpoints on their respective sides. By prepending one letter, a distance can decrease by at most one per step. Every pair reaches each value in \([l,t)\) at a cut of the word. All distances on these paths are finite since the terminal pair can merge.
+
+Choose an integer \(q=\Omega(n)\) small enough that \(nq\le(t-l)/2\) and \((M+1)q\le r(t-l)/2\). Suppose fewer than \(n\) earlier matchings of size \(q\) have been chosen, with no repeated physical edge. For each label \(i\), at most \(nq\) of the distance values above can be represented by earlier physical edges. Each of the remaining values is attained at a different cut for this label. Summing over the labels, some cut has at least \(q\) fresh edges. Choose these as the next matching. Repetition of the cut itself is harmless.
+
+Form a tripartite graph on the two copies of \(Q\) and \(n\) matching indices. Include a triangle for each matching edge and its index. These \(nq\) triangles are edge-disjoint. Any triangle at index \(i\) uses two vertices of that matching together with an edge in the fixed relation. Inducedness forces the edge to belong to the matching, so there are exactly \(nq=O(n^2)\) triangles. The triangle removal lemma permits deletion of \(o(n^2)\) edges to eliminate them, whereas edge-disjointness requires at least \(nq=\Omega(n^2)\). \end{proof}
+
+\section{Transfers}\label{transfers}
+
+Fix $0\le L\le T$. For these two time bounds a \emph{transfer} consists of an actual word \(v\), an inserted set \(R\), and a domain \(P\). It acts on subsets by \[
+                      F(X)=R\cup (X\cap P)v .
+\] It satisfies three requirements.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(R\) is independent through \(T-|v|\).
+\item
+  \(d(x,yv)>T-|v|\) for \(x\in R,\ y\in P\).
+\item
+  Whenever \(X\) is independent through \(L+|v|\), one has \(|F(X)|\ge |X|\).
+\end{enumerate}
+
+We use transfers with \(|v|\le T-L\). An ordinary word of admissible length gives a transfer with \(R=\varnothing,\ P=Q\). If \(X\) is independent through \(h\le T\), \(h\ge |v|\), then \(F(X)\) is independent through \(h-|v|\). This follows by prepending \(v\) for surviving labels and using requirements 1 and 2 for the others.
+
+Two transfers \((u,D,E)\) followed by \((v,R,P)\) compose, provided \(|uv|\le T-L\). Their word is \(uv\), their inserted set is \(F(D)\), and the domain is \(E\cap u^{-1}P\). The first two conditions follow by moving the first inserted points through \(v\) and then separating the new ones. For the third, start with a set independent through $L+|uv|$. Its first output is independent through $L+|v|$, so both size inequalities apply in succession. The surviving range of this composite is contained in \(Pv\). Also deleting \(s\) labels from any input deletes at most \(s\) points of its output. No injectivity on all of \(Q\) is required.
+
+\begin{theorem} Suppose a positive integer \(k\le cn-1\) has the following two properties at time bounds \(L,T\).
+
+\begin{itemize}
+\tightlist
+\item
+  For each \(x\) there is a transfer of length at most \(k\) with \(x\) in its inserted set.
+\item
+  For every set independent through \(L+k\), some transfer of length at most \(k\) increases its size strictly. The transfer can depend on the set.
+\end{itemize}
+
+Then \(T-L=o(n^2)\), uniformly for fixed \(c\). This applies to every finite transformation action, including actions with no synchronizing word.\end{theorem}
+
+\section{Proof of Theorem 4}\label{proof-of-theorem-4}
+
+\begin{proof}Suppose \(T-L\ge\lfloor n^2/a\rfloor\) on an unbounded sequence, for some fixed \(a\). Choose \(b=\Theta(n^2)\) with \(11b+k\le T-L\), and a fixed positive integer \(K\) with \(kn\le bK\). Among all transfers of length at most \(T-L\) minimize \[
+                  K|v|+k|Pv|
+\] and call the resulting sets \(R,P\), with \(J=Pv\). The empty ordinary word gives \(|v|\le b\). For each \(x\in J\), select \(y\in P\) with \(yv=x\). Prepend a transfer that inserts \(y\) at cost at most \(k\). The composite is admissible since $b+k\le T-L$. Its inserted set contains \(x\), and its surviving range \(J'\) is contained in \(J\). Optimality gives \(k|J\setminus J'|\le Kk\). Every member of \(J'\) has distance greater than \(U=L+10b\) from \(x\), by separation. Thus every \textbf{closed} \(G_U\)-neighbourhood in \(J\) has size at most \(K\).
+
+Choose \(j=\Theta(n)\) with \(jk\le b\), then a fixed \(m\) with \(m(\lfloor j/2\rfloor+1)>n\). Divide a portion of \([L+5b,L+8b]\) into \(m\) equal consecutive integer intervals of length \(\lfloor3b/m\rfloor\). Since \(\alpha_s(J)\) is nonincreasing and lies in \([0,n]\), one interval \([l,t]\) satisfies \[
+                 \alpha_l(J)\le\alpha_t(J)+\lfloor j/2\rfloor .
+\] Take \(X\subseteq J\) independent through \(t\) of maximum size. Then \(R\cup X\) is independent through \(t\) and the two sets are disjoint. Apply the strict increase \(j\) times and finally apply the original minimizing transfer once more. After each transfer reduce the independence time by its word length. The successive times never fall below \(L\), and each strict step begins with at least \(L+k\) available. Denote the composite of these \(j+1\) transfers by \(G\) with actual word \(w\), \(M=|w|\le2b\). We have \[
+             G(R\cup X)\subseteq R\cup J,\qquad
+             |G(R\cup X)|\ge |R|+|X|+j .
+\]
+
+If \(Y\subseteq X\) and \(Yw\) is independent through \(l\), the whole set \(G(R\cup Y)\) is independent through \(l\). Indeed initial members of \(R\) are separated from each other and from \(Y\) through \(T-|v|\ge l+M\). Surviving members of \(Y\) are separated at the end by the hypothesis on \(Yw\). The newly inserted points of the composite satisfy the first two transfer conditions. Hence \[
+ |R|+|Y|+j\le |G(R\cup Y)|\le |R|+\alpha_l(J)
+           \le |R|+|X|+\lfloor j/2\rfloor .
+\] The lower bound uses the deletion estimate for this same composite, with the transfers fixed before $Y$ is chosen. On the initial labels of $X$, join distinct $x,y$ if $d(xw,yw)\le l$, including the case $xw=yw$. An independent set in this graph has independent image through $l$. Hence at least $j/2$ initial labels must be deleted to eliminate all these edges.
+
+Greedily choose an edge between remaining initial labels and remove from the available initial labels the two closed \(G_U\)-neighbourhoods of its endpoints at the start. Each choice deletes at most \(2K\) labels. As long as fewer than $j/2$ labels have been deleted an edge remains. This gives at least $j/(4K)$ choices. Distinct chosen pairs have all cross distances at the start greater than \(U\ge t+M\), their own initial distances exceed \(t\), and they end at distances at most \(l\). Lemma 3 gives the contradiction. \end{proof}
+
+\section{A finite threshold}\label{explicit-finite-prices-and-formal-coverage}
+
+Write $\delta(\epsilon)>0$ for the triangle removal constant in Mathlib. If a graph on $N$ vertices needs at least $\epsilon N^2$ edge deletions to destroy all triangles, it contains at least $\delta(\epsilon)N^3$ triangles. Set \[
+ B(d)=1+\left\lfloor 1/\delta(1/(9d))\right\rfloor,\quad
+ K=72ac^2,\quad d=4K^3,\quad N(a,c)=\max\{d,B(d)\}.
+\] For \(n\ge N(a,c)\), take \(n'=cn\), \(q=\lfloor n'/d\rfloor+1\), \(j=12K^2q\), \(b=jn'\), \(r=3Kq\), \(g=12Kqn'\). One has \[
+ n'<qd\le 2n',\quad bK=3(qd)n',\quad
+ 12b\le\left\lfloor (n')^2/(ac^2)\right\rfloor=\lfloor n^2/a\rfloor .
+\] Since $k<n^\prime$, these choices ensure $11b+k\le T-L$, $jk\le b$ and $kn\le bK$. In the interval argument take \(m=K\) intervals of length \(n'q+g\). Their total length is at most \(3b\). We have \(n'<K(\lfloor j/2\rfloor+1)\), \(2Kr=j/2\), and \((2b+1)q\le rg\). The greedy selection in Section~4 therefore supplies at least $r$ pairs. To repeat the proof of Lemma~3 for this finite choice, use \(nq+g\le t-l\) and \((M+1)q\le rg\) directly, leaving at least \(g\) unused distances per label. The \(nq\) selected triangles require at least \(n^2/d\) edge deletions. Their number is at most \(n^2\) by projection to physical edges. The removal bound would give at least \(\delta(1/(9d))(3n)^3>n^2\) triangles. Here $\epsilon=1/(9d)$ and $\delta(\epsilon)n>1$ by the choice of $B(d)$. This contradicts the preceding count. Thus, for $n\ge N(a,c)$, the two hypotheses of Theorem~4 imply $T-L<\lfloor n^2/a\rfloor$.
+
+\section{Local expansion}\label{local-expansion}
+
+\begin{lemma} In a strongly connected synchronizing action of order $n\ge 2$, a transfer \((v,R,P)\) with both \(R,P\) nonempty and \(k=|v|+n-1\le T-L\) implies both hypotheses of Theorem 4.\end{lemma}
+
+\begin{proof} After the transfer a word of length at most \(n-1\) routes a point of \(R\) to any specified point. Composing with this ordinary word gives the first condition. For the second, let \(X\) be independent through \(L+k\). For every \(|u|\le n-1\), the sets \(Xu\) and \(Xuv\) have size \(|X|\). Hence \[
+ |F(Xu)|-|X|=|R|-|Xu\cap (Q\setminus P)|\ge0 .
+\] If each gain is zero, then \(X\) is nonempty. Write $(M_u)_{xy}=\mathbf 1_{\{xu=y\}}$. Every row \(r=\mathbf 1_X M_u\) through length \(n-1\) obeys \[
+  |X|\sum_{y\in Q\setminus P} r_y=|R|\sum_y r_y .
+\] This is a homogeneous linear equation. The increasing spans of these rows start with dimension one, and equality of consecutive spans makes the span invariant under right multiplication by every letter. The equation therefore holds for all words. A reset followed by a route into \(P\) makes the left side zero and the right side $|R||X|>0$. Some \(uv\) thus gives strict growth. \end{proof}
+
+\begin{proof}[Proof of Theorem~1]Set \(T=h+|v|\) and put \(P=\{y:yv\notin N_h[R]\}\), which is nonempty. Suppose (1) fails. For any \(X\) independent through \(L+|v|\), the word \(v\) acts injectively on \(X\), and \((X\setminus P)v\) is independent through \(L\) in \(Qv\cap N_h[R]\). Hence \(|X\setminus P|\le|R|\). The definition of $P$ gives separation. Since $v$ is injective on $X$, the output size is $|R|+|X\cap P|\ge |X|$. Thus \((v,R,P)\) is a transfer. For \(n\ge N(a,c)\) the available time is at least \(cn\), since \(n\ge ac\). Lemma 5 and the finite Theorem 4 give a contradiction. \end{proof}
+
+
+\section{Scope and verification}
+The extension argument starts with a word of length $O(n)$. The first extension can already exceed that budget, so iterating the corollary does not yield a subcubic reset bound. Nor does (1) imply that a larger independent set found in one neighbourhood avoids the neighbourhoods of other specified states. The obstruction of Theorem~4 holds for arbitrary actions. The passage to Theorem~1 uses a reset in Lemma~5.
+
+\paragraph{Formalization.}
+\begingroup\raggedright
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/fc78f4130368324a3e8f93fbf180598fd94f9887/prescribed-state-merging/code}{versioned Lean 4.35.0 project} contains all 201 local modules, a locked dependency manifest and a verification script. In the namespace \texttt{Cerny156.Growth}, \texttt{Local156.lean} proves \texttt{expand} and \texttt{Partner156.lean} proves \texttt{partner}, \texttt{state} and \texttt{enlarge}. The finite obstruction is \texttt{Forcing.impossible} in \texttt{Obstruction156.lean}. The matching argument uses \texttt{RedirectMatching156.lean} and the triangle removal theorem from Mathlib. The asymptotic conclusions follow by choosing the positive integer $a$ before the order threshold and the action.
+\par\endgroup
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed the manuscript and its proofs. The Lean code was machine-checked and has not been reviewed by a human.
+\begin{thebibliography}{9}\raggedright
+\bibitem{survey} M.~Szyku{\l}a, \emph{Synchronizing automata: Open problems}, EPTCS 451 (2026), 33--47. \href{https://arxiv.org/abs/2608.24245v2}{arXiv:2608.24245v2}.
+\bibitem{wd} Q.~Wang and D.~Dong, \emph{An exact compress-with-another threshold in a binary automaton family}, 2026. \href{https://arxiv.org/abs/2610.07044}{arXiv:2610.07044}.
+\bibitem{earlier} X.~Su, \emph{A one-quarter bound for merging a specified state}, 2026. \href{https://doi.org/10.5281/zenodo.25242883}{doi:10.5281/zenodo.25242883}.
+\bibitem{rs} I.~Z.~Ruzsa and E.~Szemer\'edi, \emph{Triple systems with no six points carrying three triangles}, in Combinatorics (Keszthely, 1976), Vol.~II, Colloq. Math. Soc. J.~Bolyai 18, North-Holland, 1978, 939--945.
+\bibitem{cf} D.~Conlon and J.~Fox, \emph{Graph removal lemmas}, in Surveys in Combinatorics 2013, London Math. Soc. Lecture Note Ser. 409, Cambridge University Press, 2013. \href{https://doi.org/10.1017/CBO9781139506748.002}{doi:10.1017/CBO9781139506748.002}.
+\end{thebibliography}
+\end{document}
