@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Subcubic rank reduction to one third in synchronizing automata},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9500\widowpenalty=9500
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Subcubic rank reduction to one third\\[2pt]in synchronizing automata\par}
+\vspace{.8em}
+{\large Xinping Su}\\[2pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+27 December 2026
+\end{center}
+\begin{abstract}
+Every sufficiently large synchronizing automaton on $n$ states has a word of rank at most $\lfloor n/3\rfloor$ and length $o(n^3)$, uniformly over the alphabet and without a connectivity assumption. More generally, if rank at most $r$ is attainable, the same length suffices for rank at most $r+\lfloor\max(0,n-r-2)/3\rfloor$. Under strong connectivity the target improves to $\max(r,\lfloor n/3\rfloor)$. The key estimate bounds successive increases in the shortest length needed to reduce rank above density one third. A quadratic delay would force many fibres of size one or two to meet every short image. We rule this out by keeping the possible origins of each output together and applying triangle removal along one word. The rank bounds are formalized in Lean.
+\end{abstract}
+\noindent\textbf{Keywords.} Synchronizing automata, rank reduction, required sets, triangle removal.\\
+\textbf{MSC 2020.} 68Q45, 20M35, 05C35.
+
+\section{Introduction}
+A synchronizing automaton admits an input sending all initial states to a single output. Instead of asking for the entire cost of synchronization, one can ask how much of the state set can already be removed at a cost negligible compared with $n^3$. We prove that at most one third of the states need remain, with the integer rounding taken down. For each fixed $s\ge1$ the length is at most $n^3/s$ once $n$ is sufficiently large. We use \emph{subcubic} in this little-oh sense throughout, without claiming a fixed power saving.
+
+Let $Q$ be a set of $n$ states. The letters of an arbitrary alphabet act by total maps on $Q$. We write $x(uv)=(xu)v$, $Xw=\{xw:x\in X\}$ and $R(w)=Qw$. The empty word acts as the identity and each letter has cost one. The rank of $w$ is $|R(w)|$. A bound $r$ is \emph{attainable} if some word has rank at most $r$. In particular the automaton is synchronizing when $1$ is attainable. The action is strongly connected if each point can reach every other point.
+
+\begin{theorem}\label{thm:third}
+For every positive integer $s$ there is $N$ such that for every action on $n\ge N$ states and every attainable integer $r$, some word of length at most $n^3/s$ has rank at most
+\[
+           r+\left\lfloor\frac{\max(0,n-r-2)}{3}\right\rfloor .
+\]
+For a strongly connected action the target may be taken to be $\max(r,\lfloor n/3\rfloor)$. For a synchronizing action the first bound gives $\lfloor n/3\rfloor$, whether or not the action is strongly connected.
+\end{theorem}
+
+Even without synchronization, this realizes at least two thirds of any requested rank reduction, up to integer rounding. A word witnessing attainability is used only to specify the target and can have arbitrary length. No bound for reaching rank one in $o(n^3)$ follows from our theorem alone.
+
+\subsection{Rank gaps and relation to earlier work}
+Fix an attainable $r$. For $0\le i\le n$ write
+\[
+        \pi_i=\min\{|w|: |Qw|\le\max(r,n-i)\}.
+\]
+Replacing $r$ by the largest realized rank at most $r$ preserves all these minima. This lets us use the rank of a reference word in the formal proof.
+
+\begin{theorem}\label{thm:gap}
+In strongly connected actions, for each fixed $\epsilon>0$,
+\[
+   \pi_{i+1}-\pi_i=o(n^2) \qquad
+   (0\le i<n,\quad n-i\ge(1/3+\epsilon)n)
+\]
+uniformly in the action, $r$ and $i$.
+\end{theorem}
+
+Szyku{\l}a \cite{survey} describes the role of short avoiding words in rank reduction. A fibre of a word $w$ over $y\in Qw$ is the set $\{x:xw=y\}$. If a prepended word misses this fibre, the output $y$ disappears. Above rank $n/2$, counting alone forces singleton fibres. Between $n/3$ and $n/2$ all fibres can have size at least two. A bound for avoiding one state, such as \cite{avoid}, need not let us omit both elements of a pair with the same word.
+
+Wang and Dong \cite[Sections~2 and~5]{wd} study the full reset threshold and prove that its asymptotic cubic coefficient is below $0.111$. Their Lemma~5.1 uses the density of mergeable tuples to bound the cost of compressing a set. For triples their estimate depends on the threshold $\kappa_3$. Our Theorem~2 gives a vanishing quadratic coefficient for the gaps between optimal rank costs above one third, without a hypothesis on $\kappa_3$. It concerns images of optimal words and makes no such assertion about arbitrary subsets. In the terminology of \cite[Section~2]{wd}, Theorem~1 implies that the subcubic rank density $\alpha$ of a synchronizing family is at most $1/3$. We do not improve the full reset coefficient here.
+
+\paragraph{Proof idea.}
+A long gap makes the image of an optimal word resistant to compression by appending a short word. At the same time, every fibre must meet every short image, by prepending. We show that under these conditions the union of all pairs meeting every short image has size $o(n)$. This is the estimate needed to count fibres of size at most two.
+
+The argument retains a whole block of possible origins for each output until the final comparison. Two alternatives permit an exclusion argument at no additional word cost. The resulting growth produces disjoint comparisons along a common word. A tripartite graph built from cuts of that word then contradicts triangle removal \cite{rs,cf}. Sections~2--5 establish the obstruction for two representatives, Sections~6--7 prove the bound for the union of pairs, and Section~8 derives both theorems. We argue along sequences of unbounded orders, passing to subsequences whenever a uniform assertion fails.
+
+\section{The setting of a long delay}\label{the-setting-of-a-long-delay}
+
+Call \(F\subseteq Q\) required through \(J\) when \(F\cap R(u)\ne\varnothing\) for every \(|u|\le J\), and essential when this holds for every word. A word coalesces a nonempty set if it maps it to a single point. Suppose that
+
+\begin{itemize}
+\tightlist
+\item
+  the action is strongly connected,
+\item
+  \(X=R(w)\) has size at least \(\beta n\) for fixed $\beta>0$ and some rank below $|X|$ is attainable,
+\item
+  every word of length at most \(J\) acts injectively on \(X\), where \(J\ge\gamma n^2\) for fixed \(\gamma>0\).
+\end{itemize}
+
+Take \(h=\lfloor\gamma n^2/4\rfloor\). We will use two elementary facts.
+
+\paragraph{Maximality.} There is a constant \(\lambda>0\) such that no strict superset of any set required through \(h\) coalesces in \(L=\lfloor\lambda n^2\rfloor\) letters. We may take \(L\le h\). The constants here depend only on $\beta,\gamma$.
+
+For a word $u$ and a set $D$ let $u^{-1}D=\{x:xu\in D\}$. Choose constants $d=\eta>32/\gamma$ and \(b\) with \(b\beta-1\ge d\). There is a probability law on words \(u\) of length at most \(h/2\) such that for all \(D\subseteq Q\), \[
+    \mathbb E |u^{-1}D| \le b\,\mathbb E|X\cap u^{-1}D|+\eta.       \tag{1}
+\] Use the transition matrices $(M_u)_{xy}=\mathbf 1_{\{xu=y\}}$. Start from the signed row $a=1_Q-b1_X$. A distribution on words gives the mean row $\mathbb E(aM_u)$, whose sum over $D$ is the difference of the two expectation terms in (1). Its total is at most \(-nd\). Given the mean row so far and its positive mass \(P>\eta\), one point has entry at most \(-d\). With probability \(1/2\) append the empty word. Otherwise append, independently of the word drawn so far, a route from that point along a path of length at most \(n-1\) to a positive entry chosen proportionally to its mass. Before netting the two signs, at each initially positive coordinate at least half the positive mass stays there and negative mass at least \(d/(2P)\) times its positive mass arrives. Thus total positive mass decreases by at least \(\min(d,P)/2\). It starts at most \(n\). After at most $\lceil 2n/d\rceil$ steps the positive mass is at most $\eta$. All words then have length at most $(n-1)\lceil 2n/d\rceil\le h/2$ for large $n$, giving (1).
+
+Suppose a word of cost \(\le L\) merges a required \(S\) with \(y\notin S\). Append a route to \(y\), obtaining a word \(f\) sending \(S\cup\{y\}\) to \(y\). For an integer \(k>b+\eta\) choose \(\lambda\) so small that \(k(L+n)\le h/2\) eventually. The sets \((f^j)^{-1}S\), \(0\le j<k\), are disjoint, since a visit to \(S\) is followed by permanent residence at \(y\) under \(f\). Each meets every \(Qu\) in (1), since $|uf^j|\le h$. Their union \(D\) coalesces under \(f^k\), so at most one member of \(X\) goes to \(D\) under \(u\). Indeed $|uf^k|\le h\le J$ ensures injectivity on $X$. Substituting in (1) gives $k\le b+\eta$, a contradiction.
+
+\paragraph{Essential sets.} If \(E\) is essential and a word \(p\) coalesces it, a continuation of \(w\) of length at most \(n-1+|p|\) lowers its rank. Otherwise every \(Xu\) with \(|u|\le n-1\) meets \(E\) at exactly one point and is reached injectively. The row \(1_X M_u\), where \(M_u\) represents the transformation, therefore takes value 1 on the column \(1_E\). This equality persists for every \(u\). Indeed the spans of these rows stabilize by depth \(n-1\), since the first equality is invariant under right multiplication by letters. Test the column \(1_E-|X|^{-1}1_Q\). Now follow a word reaching a rank \(<|X|\) from \(X\), so some output has multiplicity at least two. Route it to \(E\), contradicting the equality. The actual-image assumption ensures \(Xu\) meets \(E\).
+
+\section{A graph of conflicts}\label{a-graph-of-conflicts}
+
+Fix the budgets \(h,L\) above. Write \(K(p,I)\) when \(R(up)\) meets \(I\) for all \(|u|\le h\). In particular \(K(p,\{x\})\) says the point \(x\) is held after \(p\). In this and the next three sections suppose some \(x_0\) is held after \(p_0\) of length \(o(n^2)\). Put \(B=|p_0|+n\). Any desired point can be held for the same \(h\) by appending a route to \(p_0\), of total cost at most \(B\). The same trick can hold any point of \(R(z)\) after prepending at most \(B\) letters to \(z\).
+
+For \(0\le t\le L\) say \(I\) excludes \(D\) at time \(t\) if for every word $p$ \[
+  |p|+t\le L,\quad K(p,I)\quad\Longrightarrow\quad R(p)\cap D=\varnothing .
+\] Call the blocks joined at \(t\) if both exclusions hold. On singletons denote this symmetric relation by \(G_t\). We always stay at \(t+B\le L\). Thus it has no loops by the routing just described, and no nonempty block is joined to itself. The relations increase with \(t\).
+
+Disjoint nonempty blocks which a common input of length \(\le t\) sends to one point are joined at \(t\). Indeed if \(K(p,I)\) holds then \(p^{-1}I\) is required through \(h\). Another origin sent by \(p\) into the second block would give a strictly larger set coalesced within \(L\) letters. Apply maximality in both directions. Furthermore if \(xu,yu\) are adjacent at time \(t\), then \(x,y\) are adjacent at \(t+|u|\) in the stated range. This follows by appending \(u\) to a word holding one of \(x,y\). For distinct \(x,y\) the same conclusion holds when \(xu=yu\), by the merger rule.
+
+If \(\{a,b\}\) is required through \(h+L\), every neighbour of \(a\) at time \(t\) is adjacent to every neighbour of \(b\) there. To prove one direction, holding a neighbour of \(a\) excludes \(a\) from \(R(p)\). It therefore holds \(b\) after the same \(p\), excluding its neighbours. Reverse the roles. In particular the two open neighbourhoods are disjoint. This rule costs no extra time.
+
+\section{Keeping blocks until the last comparison}\label{keeping-blocks-until-the-last-comparison}
+
+\paragraph{Two-representative lemma.} In the setting of Sections~2--3, suppose \(F\) is required through \(h+L\), a word \(p\) of length \(o(n^2)\) coalesces it, and \(|q|\le Cn\) for some fixed \(C\). Then eventually \[
+                         |F\cap R(q)|\ge3.                           \tag{2}
+\] For this assertion we may take the common activation \(p_0=p\), since \(F\) is required and its image under \(p\) is a single held point. No hypothesis on the number of compulsory pairs is used.
+
+Suppose instead that \(F\cap R(q)=\{a,b\}\), with equality of \(a,b\) allowed. The intersection is nonempty by requiredness. There is a word \(s_0\) with \(R(s_0q)\cap F=\varnothing\). Otherwise \(q^{-1}F\) would be essential, coalesced by \(qp\) of cost \(o(n^2)\), contrary to Section~2.
+
+Fix a time \(T\le L-B\). At a current input \(z\) keep a set \(Y\subseteq R(z)\). To each \(y\in Y\) associate a nonempty block \(D_y\subseteq z^{-1}\{y\}\). The invariant is that no two blocks are joined at \(T\), including each with itself. Initially take \(z\) empty and \(Y\) any independent set of \(G_T\), with singleton blocks. We may append any word as long as the total length is at most \(T\). Two old outputs cannot collide, for this would join their distinct blocks. Keep the blocks, relabelling their endpoints.
+
+\paragraph{One strict gain.} Suppose \(|z|+n+|q|+|p|\le T\). For all \(|u|\le n-1\) at most one point of \(Y\) goes into \(F\) under \(uq\), by the no-collision rule applied also to \(p\). If there were always exactly one such point, the span argument from Section~2 with the column \(1_{q^{-1}F}\) would extend this count to every \(u\), contradicting \(s_0\). For nonempty $Y$ the homogeneous test column is $1_{q^{-1}F}-|Y|^{-1}1_Q$. The empty \(Y\) needs no such argument. Take a word \(u\) of length at most \(n-1\) with zero count and append \(uq\). The current input is now \(z'=zuq\). Neither \(a\) nor \(b\) is an old endpoint. Put \[
+                   D=(z')^{-1}\{a\},\qquad E=(z')^{-1}\{b\}.
+\] If \(|v|+T\le L\), then \(K(v,D\cup E)\) by the hypothesis on \(F\) applied to every \(rvz'\) with \(|r|\le h\). Indeed $|rvz'|\le h+L$, and the suffix $q$ forces any point of $F$ in $R(rvz')$ to be $a$ or $b$.
+
+At least one nonempty candidate is joined to no old block. Otherwise choose old blocks \(I,J\) joined to \(D,E\), respectively. Empty candidates are joined to every block. If there is no old block, requiredness alone supplies a nonempty candidate. Holding \(I\) after \(v\) excludes \(D\) from \(R(v)\), hence holds \(E\) and excludes \(J\). The reverse direction holds by the same argument. This joins \(I,J\) even if they coincide, a contradiction. Add a successful candidate with its \textbf{whole} block. This costs at most \((C+1)n\) letters. All conflict tests so far refer to the same original labels and the same \(T\).
+
+\paragraph{Lifting an endpoint pair.} At any final input as above, and any \(t'\) with \(t'+B\le T\), distinct endpoints \(y,y'\) have original labels \(d\in D_y,e\in D_{y'}\) which are not adjacent at \(t'\). Suppose every cross pair were adjacent. For any \(|v|+T\le L\) holding \(D_y\), let \(e\in R(v)\cap D_{y'}\). Prepend at most \(B\) letters to \(v\) to hold \(e\). Some \(d\in D_y\) remains present since \(B\le h\). This violates their adjacency at \(t'\). Thus \(D_y\) excludes \(D_{y'}\), and interchanging them gives a forbidden join. The origin may be chosen separately for each comparison. For disjoint comparisons the chosen origins are all different.
+
+\section{Why strict gains cannot continue}\label{why-strict-gains-cannot-continue}
+
+We complete the proof of (2). Recall that $B=o(n^2)$, $L$ is a fixed positive fraction of $n^2$ up to rounding, and $C$ is fixed. Write \(\alpha(t)\) for the independence number of \(G_t\). Choose \(j=\lfloor\theta n\rfloor\) for a fixed sufficiently small \(\theta>0\) with \(j(C+1)n\le L/8\) eventually. Divide the interval \([L/3,2L/3]\) into a fixed number \(m>4/\theta\) of nearly equal integral intervals. Since the total change of \(\alpha\) is at most \(n\), there is one interval \([i,T]\) with \[
+              \alpha(i)-\alpha(T)\le j/2,\qquad T-i=\Omega(n^2).
+\] Set \(t=\lfloor(i+T)/2\rfloor\).
+
+\paragraph{A sparse starting image.} Take \(v\) minimizing \[
+                 |v|+A |Qv|,\qquad A=\lceil\sqrt{B}\rceil .
+\] Comparison with the empty word gives \(|v|\le An=o(n^2)\), and comparison with \(rv\) for \(|r|\le B\) gives \(|Qv\setminus Qrv|\le B/A=o(n)\). For every further word \(u\) of length at most \(j(C+1)n\), each point \(y\) in \(Qvu\) can be held by prepending a suitable \(r\) of this cost to \(vu\). All its \(G_t\)-neighbours disappear, since \(B+|v|+|u|+t\le L\). At most \(B/A\) points disappear, as sending two nested sets through \(u\) cannot increase the size of their difference. Hence \(G_t[Qvu]\) has \(o(n^2)\) ordered edges uniformly.
+
+Start with a maximum independent set at \(T\), append \(v\), and use Section~4 for \(j\) strict gains. The actual input is \(vz\) with \(|z|\le j(C+1)n\). The required budget holds since \(|v|+|z|+|p|+O(n)\le T\). The terminal set has size \(\alpha(T)+j\). Its \(G_i\)-graph has a matching of at least \(j/4\) edges. Indeed deleting the endpoints of any maximal matching leaves an independent set. Lift each pair by Section~4 at \(t'=t+|v|\), possible since \(B+|v|=o(n^2)\). After applying \(v\) the lifted pairs are still nonedges at \(t\) by pullback. The endpoints are distinct at every cut through \(z\), since they are distinct at the end.
+
+\paragraph{Many matchings on one word.} Orient the pairs arbitrarily and let \(r_0\ge j/4\) be their number. Give a pair its first adjacency time in our increasing graphs, with value infinity if needed. Each pair starts above \(t\), finishes at or below \(i\), and must cross each integer level in \([i,t)\), since an edge at the next cut pulls back at an extra cost of one. All the levels used are strictly within the available graph interval.
+
+For any forbidden list of fewer than \((t-i)/2\) ordered physical pairs, each trajectory still has at least \((t-i)/2\) different levels witnessed outside the list. One cut then has at least \[
+                        \frac{r_0(t-i)}{2(|z|+1)}=\Omega(n)
+\] fresh ordered \(G_t\)-pairs. Choose a small fixed \(\xi>0\) so that \(\lfloor\xi n\rfloor\) is below this quantity and \(n\lfloor\xi n\rfloor<(t-i)/2\). Make \(n\) matchings, each of that size from a single cut, forbidding all previously chosen ordered pairs. Reusing a cut causes no difficulty.
+
+Take two copies of \(Q\) and a third class of \(n\) matching indices. Each selected ordered pair and its index span a triangle. These \(\Omega(n^2)\) triangles are edge-disjoint. Every triangle at index \(k\) has a first-to-second edge in \(G_t\) whose endpoints both belong to the actual image at the cut used for \(k\). There are only \(o(n^2)\) such edges per index by the sparse-image estimate. Hence there are \(o(n^3)\) triangles in total. By the triangle removal lemma \cite{rs,cf}, we can delete \(o(n^2)\) edges to eliminate them all, impossible by edge-disjointness. This proves (2).
+
+Two consequences will be useful. First, each point can be omitted from a full image by a word of length \(o(n^2)\), uniformly. A failure on a subsequence makes a singleton required through a fixed positive fraction of \(n^2\), so shrink \(\gamma\) and take \(p,q\) empty in (2). Second, no \(F\) required through a fixed positive fraction of \(n^2\) can coalesce in \(O(n)\) steps. Otherwise follow its merger by a route back to some \(x\in F\). This word \(q\) has linear cost and meets \(F\) just in \(x\), since another point there would give a larger coalescible set after appending the original merger. Apply (2) with the appropriate fixed \(C\). These implications use the hypothesis on the actual image \(X\) throughout.
+
+\section{From a positive density of pairs to two representatives}\label{from-a-positive-density-of-pairs-to-two-representatives}
+
+Write \[
+                  W=\{a\in Q:\exists b,\ \{a,b\}\text{ is required through }J\}.
+\] We claim \(|W|=o(n)\) under the assumptions of Section~2. Each application of (2) supplies its own held point for Section~3. Suppose on a subsequence \(|W|\ge \rho n\) for some fixed \(\rho>0\).
+
+For every fixed \(C\), all images of words of length at most \(Cn\) contain \(W\) for all sufficiently large orders. Otherwise a missing point of a required pair leaves its mate as the only survivor of that pair. The inverse image of that survivor under the linear word is required through \(J-Cn\) and coalesces under the same word. This violates the second consequence of Section~5. Repeated entries in a pair are ruled out by the first consequence.
+
+Fix a required pair \(\{a,b\}\) and a word \(p\) omitting \(a\) of cost \(o(n^2)\), using Section~5. The point \(b\) is held after \(p\) with allowance at least \(J-|p|\). Thus \(F=p^{-1}\{b\}\) is required through \(h+L\) and coalesces in \(|p|\) steps. By (2), every word of length at most \(2n\) leaves at least three representatives of \(F\). We prove this impossible.
+
+For any word \(z\) put \[
+                    T(z)=\bigcup_{z=uv} Wv .
+\] Call its members marked. For all fixed linear budgets used below, marks are present in \(R(rz)\) for every allowed prepend \(r\), since every relevant prefix retains \(W\). Also \(T(z)\subseteq T(rz)\) and \(T(z)r\subseteq T(zr)\). For a given point of \(R(z)\) we can prepend at most \(n\) letters to mark it by routing a member of \(W\) to a preimage. Mark one member of \(F\), then a different one in the new image, then a third. The availability of three is needed only up to the second prepend. The final word of length at most \(3n\) has three marked points forming a triangle of \(G_{|p|}\). In particular, this use of (2) only requires the budget $2n$. Section~7 excludes the resulting marked triangle.
+
+\section{The marked triangle argument}\label{the-marked-triangle-argument}
+
+In this section $r$ denotes an iteration count, independent of the target rank. We use the following properties. The graphs increase with time, have no loops, and admit pullback of edges and mergers as in Section~3. The open neighbourhoods of the fixed pair \(a,b\) at each time are disjoint and completely joined to one another. All graph times below are bounded by \(|p|+O_\rho(n\log n)=o(n^2)\), well below \(L-B\). All costs used to maintain marks are \(O_\rho(n)\), with the constant chosen independently of \(n\).
+
+Write \(G_\ell(x)\) for the open neighbourhood of \(x\), and \[
+        d(j,\ell)=\max_{|z|\le j,\,x\in T(z)} |T(z)\cap G_\ell(x)|.
+\] We provide the scale and transport details to make clear why the argument can deal with degrees as small as one.
+
+\paragraph{Degree comparison.} Marking \(x\) with at most \(n\) letters puts all of \(W\) and \(x\) into the same marked set. Therefore \[
+           \sum_{y\in W}|G_H(y)|=\sum_{x\in Q}|W\cap G_H(x)|
+                      \le n d(n,H).
+\] Take \(y\in W\) of degree at most \(d(n,H)/\rho\). For \(x\in R(z)\), use \(|q|\le n\) taking \(y\) to a preimage of \(x\) under \(z\). By pulling back distinct neighbours, \[
+       |R(qz)\cap G_\ell(x)|\le d(n,H)/\rho
+                \quad(H\ge \ell+|z|+n).                              \tag{3}
+\] In particular \(d(j,\ell)\le d(n,\ell+j+n)/\rho\) whenever the indicated prepends preserve marks.
+
+\paragraph{Choice of scales.} Let \(M=3n\), \(r=k=\lceil100/\rho\rceil\), \(A=16^k M\), \(U=(20r+30)A\), \(V=(3k+2)U\). Require the presence of \(W\) for costs up to \(U\). A marked triangle would give \(d(n,|p|+M+n)>0\) by (3). Among \(1+\lfloor\log_2 n\rfloor\) consecutive intervals of width \(V\) starting there, find a left endpoint \(\ell\) with \(d(n,\ell+V)\le2d(n,\ell)\). Otherwise the value would exceed \(n\). Put \[
+                    d_i=d(16^i M,\ell+3iU),\qquad 0\le i\le k .
+\] By (3), \(d_k\le 2d_0/\rho\). Since \((33/32)^k>2/\rho\), choose \(i<k\) with \(d_{i+1}\le(33/32)d_i\). Put \(c=16^i M,\ H=\ell+3iU,\ d=d_i>0\). We have \[
+              d(16c,H+3U)\le(33/32)d,\qquad d(n,\ell+V)\le2d .      \tag{4}
+\]
+
+\paragraph{Local transport.} Suppose \(|z|\le3c,\ x\in T(z)\) and \(D\subseteq T(z)\cap G_j(x)\), where \(j\le H+U\). Then for \(|u|\le5c\), \[
+                    |Du\cap G_{j+U}(xu)|\ge|D|-d/50.                 \tag{5}
+\] Choose a route \(v\) of length at most \(n\) taking \(xu\) to a preimage of \(x\) under \(z\), and let \(g=uvz\). Then \(xg=x,\ |g|\le9c\). Take \(q\) as in (3) for \(j+r|g|\) with outer time \(\ell+V\). All \(R(qzg^l)\), \(0\le l\le r\), contain \(T(z)\) as their words have suffix \(z\) and length \(\le U\). Intersect these images with the \textbf{closed} neighbourhood of \(x\) at time \(j+(r-l)|g|\), obtaining \(Y_l\). The initial size is at most \(1+2d/\rho\). Each \(Y_l\) contains \(D\cup\{x\}\). Every member of \(Y_{l+1}\) comes from \(Y_l\) by pullback and passes the closed neighbourhood test about \(xu\) at the intermediate cut after \(u\), at time at most \(j+U\). Thus \[
+       |Y_{l+1}|\le |Y_l|-|D|+|Du\cap G_{j+U}(xu)|.
+\] The centre is counted once even if another member also maps onto it. Sum and use \(\rho r\ge100\) and \(|Y_r|\ge1\) to get (5).
+
+\paragraph{Two extensions.} Realize \(d\) in a word of cost at most \(c\), then route the realizing centre to \(b\). By (5) there is a word \(z_0\) of length at most \(2c\) and a set \(D\subseteq T(z_0)\cap G_{H+U}(b)\) of size between \(49d/50\) and \(d\). For any \(|z|\le4c\) and \(x\in T(z)\), choose \(f=vz\) of length at most \(5c\) taking \(a\) to \(x\). For every \(y\in T(z)\cap G_{|p|}(x)\), take \(y'\in R(z_0)\) with \(y'f=y\), possible since \(T(z)\subseteq R(z_0 f)\). Pullback gives \(y'\in G_{H+U}(a)\), so \(D\subseteq G_{H+U}(y')\). Mark \(y'\) by a prepend of length at most \(n\) to \(z_0\), retaining \(D\), and apply (5) to \(f\). This gives \[
+                          |Df\cap G_{H+2U}(y)|\ge24d/25 .
+\] Only the auxiliary prepend depends on \(y\). The set \(Df\) is the same for every such \(y\), is marked in \(z_0f\), and avoids \(G_{H+2U}(x)\). Indeed an edge from $d_*f$ to $x=af$ for $d_*\in D$ would pull back to adjacency of $d_*$ and $a$ by time $H+3U$, while $d_*$ is already adjacent to $b$ there. The new word still has suffix \(z\).
+
+For a marked triangle \(x,y,z_1\) in a word of cost at most \(M\), extend first at \(x\) and then at \(y\). The lengths after the two extensions are at most \(4c\) and \(7c\). In the final marks at least \(23d/25\) members of the first transported set are neighbours of both \(y\) and \(z_1\), since that set has size \(\le d\). At least \(24d/25\) members of the second are neighbours of \(z_1\) and avoid the neighbourhood of \(y\), all at time \(H+2U\). These two subsets are disjoint and give $z_1$ at least $47d/25$ marked neighbours. This contradicts (4), since $7c\le16c$ and $47/25>33/32$. The contradiction proves \(|W|=o(n)\).
+
+\section{From rank gaps to short words}\label{rank-prices-and-assembly}
+
+\begin{proof}[Proof of Theorem~2] Suppose Theorem 2 fails on a sequence, so \(\pi_{i+1}>\pi_i+J\) with \(J\ge\gamma n^2\) and \(n-i\ge(1/3+\epsilon)n\). A witness \(w\) to \(\pi_i\) has rank exactly \(n-i\) and rank above \(r\), since even one further drop would already attain the next target. No word of length \(\le J\) compresses \(X=Qw\), by appending. Every fibre of \(w\) is required through \(J\), by prepending. The fibres of size at most two all lie in the set \(W\) of Section~6. Thus \[
+                        n-i\le n/3+|W|=n/3+o(n),
+\] which contradicts the choice of \(i\).\end{proof}
+
+\begin{proof}[Proof of Theorem~1] In a strongly connected action summing the gaps down to \(\max(r,\lfloor n/3\rfloor+\lceil\epsilon n\rceil)\) costs \(o(n^3)\) for each fixed \(\epsilon>0\). At most \(\lceil\epsilon n\rceil\) more drops are needed. Whenever the current rank exceeds \(r\), a word reaching the target identifies a pair in the current image. A shortest merger of that pair costs at most \(\binom n2\) since no unmerged unordered pair repeats. The upper limit after division by $n^3$ is at most $\epsilon/2$. Let \(\epsilon\) tend to zero. This proves the connected assertion.
+
+For an arbitrary action use the closed strongly connected components with no outgoing edges. First drive all points into their union \(D\) in at most \((n-|D|)(n-1)\) letters. Repeatedly route one current point outside \(D\) into \(D\), observing that no point leaves \(D\). Take a reference word \(v\) of rank \(\le r\) and write \(n_j,r_j\) for the size and reference rank of the \(j\)-th closed component. Each \(r_j\ge1\), and \(\sum_j r_j\le r\). Concatenate the connected solutions with targets \(k_j=\max(r_j,\lfloor n_j/3\rfloor)\). Earlier inputs only restrict the starting set of a later solution inside its component, and later inputs cannot undo a rank reduction. For fixed \(s\) the large components cost at most \(\sum n_j^3/s\le n^3/s\). Bounded-size components cost \(O_s(n)\) by pair compression down to their reference ranks. The preliminary cost is \(O(n^2)\), so the upper limit after division by $n^3$ is at most $1/s$ for every fixed $s$.
+
+If all \(k_j=r_j\), the achieved rank is at most \(r\). Otherwise at some index \(3k_j+2\le n_j+2r_j\). For every other component \(3k_j\le n_j+2r_j\). Add to get \(3\sum k_j+2\le n+2r\), which gives the claimed integer bound. For synchronization \(r=1\) and \(n\ge3\) this bound is exactly \(\lfloor n/3\rfloor\).\end{proof}
+
+
+\section{Scope and verification}
+The argument uses both ends of a word realizing an optimal rank cost. Its limiting step is the binary choice in Section~4. With three candidate blocks, three distinct old blocks might each rule out one candidate. A joint exclusion of those three blocks need not contradict the pairwise invariant. We obtain no uniform estimate for the remaining rank gaps below one third, or for the full reset time at that scale.
+
+\paragraph{Formalization.}
+\begingroup\raggedright
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/ae93f7ad5fc3e395c9e1e20075a3290dd02c681a/one-third-rank-reduction/code}{versioned Lean 4.35.0 project} contains all 241 local modules. In the namespace \texttt{Cerny157}, the declarations \texttt{target\_third} and \texttt{sync\_third} in \texttt{ThirdAll157.lean} give the general and synchronizing assertions. The connected assertion is \texttt{connected\_third} in \texttt{ThirdReach157.lean}. The finite gap estimate is \texttt{Scale.gap} in \texttt{Fibres157.lean}, using \texttt{Scale.sparse} in \texttt{PairSupport157.lean}. The choices of integer parameters in \texttt{Calibrate157.lean} and \texttt{ScaleChoice157.lean} implement the uniform order of the quantifiers. The triangle removal theorem is imported from Mathlib.
+
+The written and formal derivations of the rank bound use slightly different intermediate lemmas. The formal proof uses a marked-set argument for the final choice of origins and previously established auxiliary estimates included in the project. The direct lift of Section~4 is also verified in \texttt{BlockDirect157.lean}. Its application for $|q|\le2n$ is formalized separately in \texttt{TwoChoices157.lean} and \texttt{TripleTrace157.lean}. Sections~4--5 allow any fixed $C$ in $|q|\le Cn$ on paper. The formal derivation of Theorem~1 does not depend on that extension.
+\par\endgroup
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed the manuscript and its proofs. The Lean code was machine-checked and has not been reviewed by a human.
+\begin{thebibliography}{9}\raggedright
+\bibitem{survey} M.~Szyku{\l}a, \emph{Synchronizing automata: Open problems}, EPTCS 451 (2026), 33--47. \href{https://arxiv.org/abs/2608.24245v2}{arXiv:2608.24245v2}.
+\bibitem{avoid} X.~Su, \emph{Avoiding a state by counting suffix images}, version 2, 2026. \href{https://doi.org/10.5281/zenodo.25337336}{doi:10.5281/zenodo.25337336}.
+\bibitem{wd} Q.~Wang and D.~Dong, \emph{An asymptotic bound of $0.111n^3$ for the reset thresholds of synchronizing automata}, 2026. \href{https://arxiv.org/abs/2612.32328v2}{arXiv:2612.32328v2}.
+\bibitem{rs} I.~Z.~Ruzsa and E.~Szemer\'edi, \emph{Triple systems with no six points carrying three triangles}, in Combinatorics (Keszthely, 1976), Vol.~II, Colloq. Math. Soc. J.~Bolyai 18, North-Holland, 1978, 939--945.
+\bibitem{cf} D.~Conlon and J.~Fox, \emph{Graph removal lemmas}, in Surveys in Combinatorics 2013, London Math. Soc. Lecture Note Ser. 409, Cambridge University Press, 2013. \href{https://doi.org/10.1017/CBO9781139506748.002}{doi:10.1017/CBO9781139506748.002}.
+\end{thebibliography}
+\end{document}
