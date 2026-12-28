@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Subcubic minimum-rank words from a bounded number of cycles},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Cerny}{\v{C}ern\'y}
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+\clubpenalty=9500
+\widowpenalty=9500
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\begin{center}
+{\LARGE Subcubic minimum-rank words from a bounded\\[2pt] number of cycles\par}
+\vspace{.8em}
+{\large Xinping Su}\\[3pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+28 December 2026
+\end{center}
+\begin{abstract}
+Let a word of length $b$ act on an $n$-state complete deterministic automaton with at most $q$ cycles in its functional graph. For fixed $q\ge1$ we prove that the minimum rank is attained within $O_q((b+1)n^{3-1/D})$ letters, where $D=(8q)^{q+1}$. The cycle lengths, incoming trees and other letters are unrestricted. The word may even be chosen separately in each terminal strongly connected component. Our argument follows the smallest attainable stationary mass of a fibre. Only at a minimizing word do we need to control the counts on the cycles. A short random prefix places those counts on a small list with positive probability. Between successive listed values a doubling argument bounds the number of decreases without any assumption on the spacing of the stationary masses.
+\end{abstract}
+\noindent\textbf{Keywords.} Finite automata, minimum rank, synchronization, cycles, stationary distributions.\\
+\textbf{MSC 2020.} 68Q45, 20M35.
+
+\section{Introduction}
+A letter with two long cycles need not have small rank. It may even permute the entire state set. Nevertheless, a bound on the number of cycles alone gives a power saving over cubic length for reaching the smallest possible image. This holds even when no word sends all states to one point.
+
+Let $Q$ have $n\ge1$ states. Each input letter acts by a total map on $Q$. We read concatenations from left to right, so $xuv=(xu)v$ and $x\varepsilon=x$ for the empty word. The set reached from $S$ is $Sw=\{xw:x\in S\}$. Set
+\[
+ \rk(w)=|Qw|,\qquad r=\min_w\rk(w).
+\]
+If $r=1$, a word attaining this minimum is a reset word. A cycle of $a$ means a directed cycle of the function $x\mapsto xa$. Fixed points count, and cycles of equal length are counted separately. A terminal component is a strongly connected component of the full transition graph with no edge leaving it.
+
+\begin{theorem}\label{main}
+Fix integers $q\ge1$ and $b\ge0$. Suppose every terminal component admits a word of length at most $b$ with at most $q$ cycles on that component. There is a constant $C_q$ depending only on $q$ and a word $w$ of rank $r$ with
+\begin{equation}\label{bound}
+ |w|^D\le \bigl(C_q(4b+3)\bigr)^D n^{3D-1},
+ \qquad D=(8q)^{q+1}.
+\end{equation}
+In particular one word with at most $q$ cycles on $Q$ suffices. The shortest word attaining rank $r$ has length $O_q((b+1)n^{3-1/D})$.
+\end{theorem}
+
+For $q=2$ the saving in the exponent is $1/4096$. This is an asymptotic improvement, with no claim to a practical length bound for small orders. The result does not yield the conjectured $(n-r)^2$ for minimum rank~\cite{krv}, or the \Cerny{} bound $(n-1)^2$ for synchronization. A growing witness length is charged explicitly in~\eqref{bound}. For instance, the estimate still gives $o(n^3)$ when $b=o(n^{1/D})$ for fixed $q$.
+
+\subsection*{What changes when there are several cycles}
+For a single letter with just one cycle, sharper quadratic bounds are available for reset~\cite{zhu} and minimum rank~\cite{single}. Berlinkov and Szyku\l a~\cite[Theorem~5]{bs} study a letter with $c$ periodic points outside its largest cycle. For $c>0$ their reset bound is $2^c(2n-c)(n-c+1)$. When the letter has two cycles of length $n/2$, that parameter is $n/2$, whereas $q$ here is two. This comparison concerns the information supplied by that letter. A particular automaton may admit another useful letter.
+
+Quadratic estimates also hold with further structure. Thompson~\cite{thompson} uses a regular permutation action on a common cluster. In a binary setting, Cerny~\cite{ports} considers transfers between a root cycle and exterior cycles at specified positions, and Mi\~nano~\cite{struct} gives several criteria on the second transformation. Theorem~\ref{main} permits arbitrary transfers, any alphabet size, and minimum rank greater than one. The separate estimate in~\cite{perm} applies when the permutation letters act transitively. Neither hypothesis implies the other for fixed $q$ and $b$.
+
+Indeed, on more than one state a constant letter by itself has one cycle and gives no transitive permutation action. Conversely, on the binary vectors of length $k$, take all translations by coordinate vectors, and add one letter changing only the zero vector to the first coordinate vector. The translations act transitively. A word of length at most $b$ agrees with the translation obtained by deleting the extra letter except at at most $b$ inputs. To see this, follow the translation prefixes up to a first deviation. Each occurrence of the extra letter has only one possible original input for such a deviation. Every translation has at least $2^{k-1}$ cycles, each of size at most two. All but at most $b$ of those cycles are unchanged. Thus bounded-length witnesses with bounded cycle count do not follow from transitivity.
+
+\subsection*{Strategy}
+The stationary subset sums in the averaging method of~\cite{bs} suggest following the mass of inverse images. With several long cycles, even two independent integer counts can yield quadratically many values. Instead, we minimize the mass over bounded lengths. A positive minimum must decrease. We estimate how often it can decrease by examining random prefixes only at minimizers. After a suitable number of steps there is probability at least one half of obtaining one of a small list of values. In a gap between listed values the distance from the upper endpoint then at least doubles at each step. Integer cycle counts control the duration of this process even when the gaps are arbitrarily small.
+
+\section{One random word for all cycles}\label{law}
+We first work in a strongly connected automaton of order $n\ge2$. Choose a word $a$ with $|a|\le b$. Write $C_1,\ldots,C_d$ for its cycles, with $1\le d\le q$, $c_i=|C_i|$ and $B=\bigcup_i C_i$. All points enter $B$ under $a^n$. Let $\nu_i$ be the uniform probability row on $C_i$. For a word $w$, the transition matrix $M_w$ sends rows forward, so $M_{uv}=M_u M_v$.
+
+Take $R=a^{U_1+\cdots+U_d}$ with independent $U_i$ uniform on the integers from zero through $c_i-1$. Conditional on all the other summands, $U_i$ makes the image of any given point of $C_i$ uniform on that cycle. The same $R$ acts on every state. Its exponent is less than $n$ and can be zero.
+
+Choose a random word $u$ of length at most $n-1$, independently of $R$. For each ordered pair $i,j$, choose a shortest path from some point of $C_i$ to a point of $C_j$. Give its word mass $1/(2d^2)$, adding contributions if words coincide. Use the other half of the probability to give positive mass to one representative of every transformation realized within $n-1$ letters. This is possible even with repeated letters since there are finitely many transformations. Define
+\[
+ W=u a^nR,\qquad L=(2b+1)n,\qquad
+ T_{ij}=\E_u\frac{|\{x\in C_i:xua^n\in C_j\}|}{c_i}.
+\]
+Every realization has length at most $L$. The matrix $T$ is row stochastic. The designated paths and the final rotation give
+\begin{equation}\label{step}
+ T_{ij}\ge\frac{1}{2d^2 c_i}\ge\gamma:=\frac{1}{2q^2 n},
+ \qquad \E\,\nu_i M_W=\sum_j T_{ij}\nu_j .
+\end{equation}
+Also the support realizes the transformation of each $u a^n$ with $|u|\le n-1$.
+
+Choose a stationary probability row $\pi$ for $T$. For existence, take a limit point of the averages of the first $m$ iterates of any probability row under $T$. Multiplication by $T$ changes these averages by a vector tending to zero. By~\eqref{step}, $\pi_i\ge\gamma$ for all $i$. Set $\mu=\sum_i\pi_i\nu_i$. For a fixed set $F\subseteq Q$, write
+\[
+ I_v(F)=\{x:xv\in F\},\quad s_i(v)=|C_i\cap I_v(F)|,\quad
+ x_i(v)=s_i(v)/c_i,\quad V(v)=\mu(I_v(F))=\pi x(v).
+\]
+Here $x(v)$ is a column. By~\eqref{step},
+\begin{equation}\label{mart}
+ \E\,x(Wv)=T x(v),\qquad \E\,V(Wv)=V(v).
+\end{equation}
+Prepending $N$ independent copies of $W$ replaces $T$ by $T^N$ in~\eqref{mart} and still preserves the mean of $V$.
+
+\section{A positive minimum cannot persist}
+Consider a current word $p$ with $m=\rk(p)>r$. Among its $m$ nonempty fibres choose $F$ with $\mu(F)\le1/m$, which is possible because the fibres partition $Q$. Put
+\[
+ h_j=\min_{|v|\le jL} V(v),\qquad j=0,1,\ldots .
+\]
+These minima are attained. If $h_j=0$, a minimizing $v$ has $Bv\cap F=\varnothing$ by positivity of the weights. Hence $a^nvp$ has rank at most $m-1$.
+
+\begin{lemma}\label{strict}
+If $h_j>0$, then $h_{j+1}<h_j$.
+\end{lemma}
+\begin{proof}
+Suppose $h_{j+1}=h_j$ and choose a minimizer $v$ at $j$. Every realization of $Wv$ has value at least $h_j$ and the mean is $h_j$. All outcomes of positive probability therefore have value $h_j$. Using the support at zero rotation gives, for $S=I_{a^nv}(F)$,
+\[
+ \mu M_u\1_S=h_j\qquad(|u|\le n-1).
+\]
+The span of the rows $\mu M_u$ through length $n-1$ contains every such row at arbitrary length. Indeed it starts in dimension one, and any equality of consecutive spans gives stability under all letter matrices. Orthogonality to $\1_S-h_j\1$ now proves the equality for all $u$.
+
+In particular $S$ is nonempty. A word of rank $r$ sends mass at least $1/r$ to some point. Continue by a word taking that point into $S$. This gives $h_j\ge1/r>1/m$, contradicting $h_j\le h_0$.
+\end{proof}
+
+\section{Controlling the small stationary coordinates}
+The next estimate bounds each coordinate of $T^N x$ in terms of its stationary mean. Near equality of the coordinates would be stronger than we need. The useful feature is that the time depends on the total mass of a selected collection of small coordinates.
+
+\begin{lemma}\label{small}
+Let $T$ be row stochastic, with entries at least $\gamma>0$ and stationary probability $\pi$. Partition its indices into $H$ and $J$ with $\pi(H)>0$, and let $A\ge1$ satisfy $A\pi_i\ge1$ on $H$. For $x\ge0$ put $\phi=\pi x$. If $J$ is empty, $(T^N x)_i\le A\phi$ for every $N\ge0$. Otherwise
+\[
+ (T^N x)_i\le (A+1)\phi
+ \quad\text{whenever}\quad N\ge\frac{\pi(J)}{\gamma\pi(H)}\log(1/\gamma).
+\]
+Here and below $\log$ is natural.
+\end{lemma}
+\begin{proof}
+On $H$, nonnegativity and $\pi T^k x=\phi$ give $(T^k x)_i\le A\phi$. Write
+\[
+ e_k=(T^k x-A\phi\1)_+,\qquad E_k=\pi e_k,
+\]
+taking positive parts coordinatewise. We have $e_{k+1}\le T e_k$ and $e_{k+1}=0$ on $H$. Each coordinate of $T e_k$ is at least $\gamma\max_i e_k(i)$. Thus
+\begin{align*}
+ E_{k+1}&\le E_k-\gamma\pi(H)\max_i e_k(i),\\
+ E_k&\le\pi(J)\max_i e_k(i).
+\end{align*}
+For nonempty $J$, $\pi(J)\ge\gamma$. The two inequalities give
+$E_N\le\exp(-N\gamma\pi(H)/\pi(J))\phi$, since $E_0\le\phi$.
+At the stated time this is at most $\gamma\phi$. Now $e_N(i)\le E_N/\pi_i\le\phi$ for every $i$.
+\end{proof}
+
+Return to the $d\le q$ cycles. Put
+\[
+ \delta_j=\frac{1}{2(8q)^j}\quad(0\le j\le q),\qquad
+ \delta_*=\delta_q,\qquad \eta=\frac{\delta_*}{4q}=\frac1D .
+\]
+There is a choice $\delta=\delta_j$ such that each $i$ satisfies
+\begin{equation}\label{split}
+ \pi_i\ge n^{-\delta/(4q)}\quad\text{or}\quad\pi_i\le n^{-2\delta}.
+\end{equation}
+In fact the $q+1$ open intervals excluded by these alternatives are disjoint, since $2\delta_{j+1}=\delta_j/(4q)$. There are at most $q$ coordinates. Take $H$ to be the first class and $J$ the second. For all sufficiently large $n$ depending only on $q$, we have $\pi(J)\le qn^{-2\delta}\le1/2$. With
+\begin{equation}\label{N}
+ N=\left\lceil 4q^3 n^{1-2\delta}\log(1/\gamma)\right\rceil
+\end{equation}
+Lemma~\ref{small} applies with $A=n^{\delta/(4q)}$. For every nonnegative $x$ this yields
+\begin{equation}\label{control}
+ (T^N x)_i\le (n^{\delta/(4q)}+1)\pi x .
+\end{equation}
+This estimate does not require rapid mixing among the indices in $H$.
+
+\section{A short list at the minimizing words}\label{list}
+Assume for now that the current rank $m$ satisfies $m\ge n^{1-\eta}$ and $m>r$. Use the same $F$ as in Lemma~\ref{strict}. Set $y_j=h_{jN}$, take a minimizing word $v$ for $y_j$ and prepend $N$ independent random steps to obtain $v'$. Then
+\begin{equation}\label{means}
+ V(v')\ge y_{j+1},\qquad \E V(v')=y_j,\qquad
+ \E s_i(v')=c_i(T^N x(v))_i\le2n^{\delta/(4q)+\eta}.
+\end{equation}
+The last inequality follows from $c_i\le n$, $y_j\le 1/m$ and~\eqref{control}. Put
+\[
+ K=\left\lceil 4q\,n^{\delta/(4q)+\eta}\right\rceil,\qquad
+ \mathcal S=\left\{\sum_{i=1}^d(\pi_i/c_i)z_i:
+                  z_i\in\{0,1,\ldots,K\}\right\}.
+\]
+By Markov's inequality the sum of the $d$ counts is at most $K$ with probability at least $1/2$. Thus $\Pr[V(v')\in\mathcal S]\ge1/2$. The list is independent of $j$, contains zero and satisfies
+\begin{equation}\label{Lsize}
+ |\mathcal S|\le(K+1)^q=O_q(n^{\delta/4+q\eta})=O_q(n^{\delta/2}).
+\end{equation}
+We have made no restriction on the values of $V$ at other words.
+
+\begin{lemma}\label{gap}
+At most $O_q(\log(2n))$ positive terms of the sequence $(y_j)$ lie in any one open gap of $\mathcal S$.
+\end{lemma}
+\begin{proof}
+The terms decrease strictly while positive, by Lemma~\ref{strict}. They visit a gap consecutively. If $y_j,y_{j+1}$ are in the same gap with upper endpoint $\beta$, every listed realization in~\eqref{means} is at least $\beta$. All other realizations are at least $y_{j+1}$. Consequently
+\[
+ y_j\ge\tfrac12(\beta+y_{j+1}),\qquad
+ \beta-y_{j+1}\ge 2(\beta-y_j).
+\]
+The unbounded gap above the list cannot have two consecutive terms, since then no listed realization could reach $y_{j+1}$.
+
+Take any $\ell$ successive terms in a bounded gap. Their positive distances from $\beta$ at least double, so each exceeds the sum of all its predecessors. Two distinct subsets of distances have different sums, by considering the last distance on which they differ. For the minimizer $v_j$ at each term, however,
+\[
+ \sum_{j\in U}(\beta-y_j)
+ =|U|\beta-\sum_{i=1}^d(\pi_i/c_i)\sum_{j\in U}s_i(v_j).
+\]
+The right side is determined by $|U|$ and $d$ integer totals, each at most $n\ell$. This proves
+\[
+ 2^\ell\le(\ell+1)(n\ell+1)^q\le n^q(\ell+1)^{q+1}.
+\]
+For $\ell$ above a constant depending only on $q$, $(\ell+1)^{q+1}\le2^{\ell/2}$, giving $\ell\le 2q\log_2 n$ in this range. No separation estimate for two real subset sums is involved.
+\end{proof}
+
+\section{Paying for the rank decreases}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Continue first in the strongly connected case. Each positive listed value occurs at most once. By Lemma~\ref{gap} and~\eqref{Lsize}, the number of positive $y_j$ is $O_q(n^{\delta/2}\log(2n))$. Using~\eqref{N}, some $h_j$ is zero with
+\begin{align*}
+ j&=O_q\bigl(N n^{\delta/2}\log(2n)\bigr)\\
+  &=O_q\bigl(n^{1-3\delta/2}\log^2(2n)\bigr)
+   =O_q(n^{1-\delta_*}).
+\end{align*}
+The last step absorbs $\log^2(2n)$ into $O_q(n^{\delta_*/2})$. The prefix $a^n v$ from the zero case therefore costs at most $bn+jL=O_q((b+1)n^{2-\delta_*})$ letters. Its effect on $p$ is to remove at least one output and introduce none.
+
+Start with the identity. While $m\ge n^{1-\eta}$ and $m>r$, pay only for each new prefix. There are at most $n$ such steps. In the range $r<m<n^{1-\eta}$ a word of rank $r$ must merge two points of the present image by the pigeonhole principle. A shortest word merging that pair has length at most $\binom n2$, by deleting any repetition of an unordered distinct pair along the path. Append a merger and repeat. This last phase costs at most $n^{1-\eta}\binom n2$. Since $\eta\le\delta_*$, the total is $O_q((b+1)n^{3-\eta})$. The same pair argument from the start covers the bounded initial range of $n$, including the trivial one-state case.
+
+For an arbitrary automaton first send the full image into the union of the terminal components. As long as an image point lies outside that union, send one such point along a shortest path to the union. This costs at most $n$ letters and decreases the number of nonterminal image points, since terminal components are closed. This stage costs at most $n^2$.
+
+For each terminal component $S$ choose a word of minimum rank on $S$ using its own witness. Concatenate these words after the initial routing. On the part already in $S$, its designated word brings the image down to at most the minimum rank on $S$. Later letters cannot increase this size. Conversely, the full image of any word contains the disjoint images of all terminal components. Thus their minimum ranks add up to $r$ and the concatenation attains it. The cost satisfies the claimed bound because
+\[
+ \sum_S |S|^{3-\eta}\le n^{2-\eta}\sum_S |S|\le n^{3-\eta}.
+\]
+Increasing a constant depending only on $q$ and taking the $D$th power gives~\eqref{bound}. Finally any global witness restricts to each closed component without creating new cycles.
+\end{proof}
+
+\section{A criterion without cycles}
+The proof uses the geometry of a function only to obtain~\eqref{step}, a common way to enter the supports, and the words needed to exclude a positive plateau. The following version separates those requirements from the cycle construction.
+
+\begin{proposition}\label{abstract}
+Let the action be strongly connected. Suppose $1\le d\le q$ nonempty subsets $C_i$ of $Q$ have uniform rows $\nu_i$. Assume that an entry word $e$ of length at most $L$ satisfies $Qe\subseteq\bigcup_i C_i$. Suppose a random word $W$ of length at most $L$ has finite support and there is a row stochastic $T$ with
+\[
+ \E\,\nu_i M_W=\sum_j T_{ij}\nu_j,\qquad
+ T_{ij}\ge 1/(2q^2 n) \quad (1\le i,j\le d).
+\]
+Assume that for some fixed $p_0$ the support realizes every transformation $up_0$ with $|u|\le n-1$. Then there is a word $w$ attaining rank $r$ with
+\begin{equation}\label{rows}
+ |w|^D\le \bigl(C'_q(2L+n)\bigr)^D n^{2D-1}
+\end{equation}
+for a constant $C'_q$ depending only on $q$.
+\end{proposition}
+\begin{proof}
+Define the counts on $C_i$ as before. Overlap is harmless, as $\mu$ is a mixture of probabilities and a zero reading means that each count vanishes. At zero prepend $ev$. In the proof of Lemma~\ref{strict} take $S=I_{p_0v}(F)$. The stationary estimate and list proof apply unchanged. Each of at most $n$ prefix steps costs $O_q(Ln^{1-\delta_*})$. The pair-merging phase is identical. The sum is $O_q((2L+n)n^{2-\eta})$ since $\delta_*\ge\eta$. Taking the $D$th power proves~\eqref{rows}.
+\end{proof}
+
+\section{Formal verification and availability}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/24cc653b94caa749849eff43096ad55e7395e753/bounded-cycle-rank/code}{Lean 4 development} proves~\eqref{bound} with exactly $D=(8q)^{q+1}$. In the namespace \texttt{Cerny192.Many}, the statements \texttt{local\_minimum\_power}, \texttt{minimum\_power} and \texttt{reset\_power} cover the componentwise, global and synchronization cases. The proof treats all costs as integers. The statement \texttt{Protocol.rank\_time} gives the finite estimate for the abstract hypotheses, with a scale $s$ and a bit parameter $t$ satisfying
+\[
+ t\ge1,\qquad 16q(t+1)\le s,\qquad s^D\le n,\qquad 2q^2n\le2^t.
+\]
+It bounds $s|w|$ by $2n^2L+n^3$. In \texttt{UniformRows.lean}, \texttt{row\_power} proves~\eqref{rows} with $L$ arbitrary.
+
+\subsection*{From real estimates to integer certificates}
+In the formal argument, for sufficiently large $n$ choose $s$ and $t$ as above with $n\le(2s)^D$. One can take $s$ to be the largest integer with $s^D\le n$, and $t=\lceil\log_2(2q^2n)\rceil$ since $q$ is fixed. The code uses a multiple of a fixed integer for $s$ to avoid logarithmic estimates. A scale $B_0=s^{(8q)^j}$, $0\le j\le q$, separates coordinates at $1/B_0$ and $1/B_0^{8q}$. The finite version uses $K=B_0^3$ and groups the steps into blocks. It applies the same mean and list argument in the following form.
+
+ Given a positive drop $g=y_j-y_{j+1}$, Lean selects an outcome where $K V(v')+2g\sum_i s_i(v')$ is at most its expectation, bounded above by $K(y_j+g)$. Since $V(v')\ge y_j-g$, this gives a listed value with $V(v')\le y_j+g$, sufficient for doubling. For the component step, \texttt{proportional} uses $n m^{3D-1}\le m^D n^{2D}$ for $m\le n$. Thus a component of size $m$ can choose its own scale without weakening the exponent.
+
+The companion Python computation uses rational arithmetic to check the stationary equations, strict descent and the selection step on small automata. It includes the strongly connected binary cases through four states up to conjugating the first letter. It also checks the standard \Cerny{} examples through twelve states. These tests are independent of the proofs. The two examples in the introduction serve only to compare hypotheses.
+
+\paragraph{Author statement.} OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed and understood the problem and the main theorem statement. The detailed proofs and the Lean source have not been reviewed by a human.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{krv} J.~Kari, A.~Ryzhikov and A.~Varonka.
+\href{https://doi.org/10.1007/978-3-030-24886-4_5}{Words of minimum rank in deterministic finite automata}.
+In \emph{DLT 2019}, 74--87.
+\bibitem{zhu} Y.~Zhu.
+\href{https://arxiv.org/abs/2607.19675}{The \Cerny{} conjecture for one-cluster automata via annular spectral descent}.
+arXiv:2607.19675, 2026.
+\bibitem{single} X.~Su.
+\href{https://hexagonmath.org/2612.02977v1}{The minimum-rank conjecture for one-cluster automata}.
+Hexagon preprint 2612.02977v1, 2026.
+\bibitem{bs} M.~Berlinkov and M.~Szyku\l a.
+\href{https://doi.org/10.1016/j.ins.2016.07.049}{Algebraic synchronization criterion and computing reset words}.
+\emph{Inform. Sci.} \textbf{369} (2016), 718--730.
+\href{https://arxiv.org/pdf/1412.8363v3#page=11}{Theorem~5 in the arXiv version}.
+\bibitem{thompson} J.~Thompson.
+\href{https://hexagonmath.org/2611.01512v2}{Regular clusters and the \Cerny{} bound}.
+Hexagon preprint 2611.01512v2, 2026.
+\bibitem{ports} D.~Cerny.
+\href{https://doi.org/10.5281/zenodo.24507111}{Synchronization by short-clock peeling in multi-cycle swap-port automata}.
+Zenodo preprint, 2026.
+\bibitem{struct} I.~Mi\~nano.
+\href{https://doi.org/10.5281/zenodo.25465019}{Quadratic reset bounds for structurally constrained synchronizing automata}.
+Zenodo preprint, 2026.
+\bibitem{perm} X.~Su.
+\href{https://doi.org/10.5281/zenodo.25719788}{Subcubic minimum-rank words from a transitive permutation subalphabet}.
+Zenodo preprint, 2026.
+\end{thebibliography}
+\end{document}
