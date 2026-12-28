@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A square bound for every defect in strongly connected automata of high minimum rank},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Cerny}{\v{C}ern\'y}
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+\clubpenalty=9500
+\widowpenalty=9500
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\begin{center}
+{\LARGE A square bound for every defect in strongly\\[2pt] connected automata of high minimum rank\par}
+\vspace{.8em}
+{\large Xinping Su}\\[3pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+28 December 2026
+\end{center}
+\begin{abstract}
+Let $r$ be the minimum number of states that can remain after a word acts on a strongly connected complete deterministic automaton with $n$ states. If $3r\ge n$, every attainable defect $k$ can be reached or exceeded in at most $k^2$ letters. In particular the minimum rank is attained within $(n-r)^2$ letters. We prove a stronger local assertion. After \emph{any} prefix that has eliminated $i<n-r$ states, at most $2i+1$ further letters suffice to eliminate another state. This cost is exact for every positive $i$ in a binary family. The proof transports unsigned symmetric differences of minimum images. A collision contributes twice, making it detectable by a linear functional supported on a single fibre of a minimum-rank word.
+\end{abstract}
+\noindent\textbf{Keywords.} Finite automata, minimum rank, word length, synchronization, defect.\\
+\textbf{MSC 2020.} 68Q45, 20M35.
+
+\section{Introduction}
+A word in a deterministic automaton can send several states to the same state. For an automaton with $n$ states, the rank of a word counts how many distinct outputs remain. The rank conjecture asks whether the shortest word that attains the minimum possible rank $r$ always has length at most $(n-r)^2$~\cite{krv}. At $r=1$ this is the \Cerny{} conjecture. There is a stronger question, going back to Pin~\cite{pin}. If a loss of at least $k$ states is possible, can it be achieved in $k^2$ letters? Kari~\cite{kari} gave a negative answer for $k=4$ on six states. We establish the stronger property for a range of minimum ranks, and bound the cost of continuing from a prescribed word.
+
+We write $Q$ for the state set, with $n=|Q|\ge2$. Each letter in the finite alphabet $A$ induces a total map on $Q$, acting on the right. We write $xw$ for the image of $x$ under a word $w$, in reading order, and $Sw=\{xw:x\in S\}$. The empty word $\varepsilon$ acts as the identity. Put
+\[
+\rk(w)=|Qw|,\quad i(w)=n-\rk(w),\quad
+r=\min_{w\in A^*}\rk(w),\quad d=n-r.
+\]
+We assume strong connectivity unless stated otherwise. Thus for any $x,y\in Q$ some word $v$ satisfies $xv=y$.
+
+\begin{theorem}\label{main}
+Suppose $3r\ge n$. For every word $p$ with $i=i(p)<d$ some word $u$ of length at most $2i+1$ satisfies $\rk(pu)<\rk(p)$. Consequently,
+\[
+\forall k\in\{0,\ldots,d\}\qquad
+\exists w\in A^*\qquad i(w)\ge k,\quad |w|\le k^2 .
+\]
+In particular the choice $k=d$ yields rank $r$ at cost at most $(n-r)^2$.
+\end{theorem}
+
+A decrease in rank can skip several targets. The local assertion holds even when $p$ is very long for its rank. The bound $2i+1$ is attained for every $i\ge1$ by the examples in Proposition~\ref{sharp}. This does not imply that the total bound is sharp.
+
+\subsection*{Comparison with earlier bounds}
+For a compressible set of size $n-i$, the Frankl--Pin argument bounds the length of a compressing word by $\binom{i+2}{2}$~\cite{frankl,pin,survey}. Our local bound is smaller for $i\ge2$ under the hypotheses of Theorem~\ref{main}. The distinction is that $Qp$ carries all the minimum images transported by $p$. An arbitrary subset of the same size need not have this property. Kari, Ryzhikov and Varonka~\cite[Theorem 2]{krv} give the stronger final bound $d(d-1)+1$ in the Eulerian case with $d>0$. Our degree sequences may be unbalanced, and there is no restriction on the alphabet size. An earlier subcubic bound~\cite{third} reaches rank at most $\max\{r,\lfloor n/3\rfloor\}$ in strongly connected automata. In the range $3r\ge n$ the present estimate is quadratic in the defect and applies at every intermediate target.
+
+\subsection*{The test behind the bound}
+Let $\Omega=\{Qz:\rk(z)=r\}$. The restriction of any word to any $I\in\Omega$ is injective and $Iw\in\Omega$, by minimality. Also $\bigcup\Omega=Q$, since from a point of a minimum image every state is reachable. For any fixed word $z$ of rank $r$ we have $\Omega=\{Qzv:v\in A^*\}$. Indeed, if $Qv$ has size $r$, its subset $Qzv$ has size at least $r$, so the two sets coincide. We call $C\subseteq Q$ an exact transversal here if
+\[
+                        |C\cap I|=1\qquad(I\in\Omega).
+\]
+For any minimum word $z$, each of its nonempty fibres is an exact transversal, since the restriction of $z$ to $I$ is a bijection onto $Qz$. Different minimum words may induce different partitions into fibres.
+
+For $b\in\mathbb N$ put an edge between distinct $x,y\in C$ if no word of length at most $b$ identifies them. We will use a nonzero column $h:Q\to\mathbb Q$ supported on $C$ such that
+\begin{equation}\label{test}
+              h(x)+h(y)=0\quad\text{on every such edge}.
+\end{equation}
+The existence of such a column is equivalent to the graph having a bipartite component, with an isolated vertex allowed. Indeed on a component containing a nonzero value the signs alternate, and conversely one may put $+1,-1$ on the two sides and zero elsewhere. In particular a two-colouring of all of $C$ works if any two same-colour points have an identifying word of length at most $b$. Different pairs may use different words.
+
+\begin{theorem}\label{general}
+Suppose that, for some integer $b\ge0$, one exact transversal admits \eqref{test}. Put $B=\max\{b,1\}$. Then every $p$ with $i=i(p)<d$ has a rank-decreasing continuation of length at most $2i+B$. For every $0\le k\le d$, defect at least $k$ can be attained within $k^2+k(B-1)$ letters.
+\end{theorem}
+
+\section{Unsigned differences}
+For $x\in Q$ let $e_x$ be the corresponding coordinate row, and put $\1_S=\sum_{x\in S}e_x$. The matrix $M_u$ sends $e_x$ to $e_{xu}$ by right multiplication. It counts coincident contributions with multiplicity. Define
+\[
+ g_p(I,J)=\1_{Ip\mathbin{\triangle}Jp},\qquad
+ D_p=\operatorname{span}_{\mathbb Q}\{g_p(I,J):I,J\in\Omega\},\qquad D=D_\varepsilon .
+\]
+Here $\triangle$ denotes symmetric difference. We have $D_p\subseteq D$. Under a suffix $u$ injective on $Qp$,
+\begin{equation}\label{genuine}
+              g_p(I,J)M_u=g_{pu}(I,J).
+\end{equation}
+If $u$ identifies a point of $Ip\setminus Jp$ with a point of $Jp\setminus Ip$, the left side instead has entry two there and the right side has entry zero. Using $\1_{Ip}-\1_{Jp}$ would erase this signal.
+
+\begin{lemma}\label{budget}
+If $i=i(p)$, then $\dim D-\dim D_p\le 2i$.
+\end{lemma}
+\begin{proof}
+The argument recovers all coordinates outside the fibres where $p$ has made identifications. Let $H$ be the union of the nontrivial fibres of $p$. Each fibre of size $m\ge2$ contributes $m$ states and $m-1$ units of defect. Hence $|H|\le 2i$. Define the linear map $T(v)(x)=v(xp)$ on rows. For $x\notin H$ the membership of $xp$ in $Ip$ determines that of $x$ in $I$. It follows that
+\[
+       g_\varepsilon(I,J)-T(g_p(I,J))\in\operatorname{span}\{e_x:x\in H\}.
+\]
+Taking spans gives $\dim D\le\dim D_p+|H|$.
+\end{proof}
+
+\begin{lemma}\label{escape}
+Suppose $i(p)<d$ and $h\ne0$ is supported on an exact transversal $C$. For some $I,J\in\Omega$ and some word $u$,
+\[
+                       g_p(I,J) M_u h\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+The sets $Ip$ cover $Qp$ and have size $r<|Qp|$. Fix any $J\in\Omega$, take $x\in Qp\setminus Jp$ and then $I\in\Omega$ with $x\in Ip$. Take any minimum word $z$, choose $y$ with $h(y)\ne0$, and choose $v$ with $xzv=y$ by strong connectivity. For $u=zv$ the support of $g_p(I,J)M_u$ is contained in $Qzv\in\Omega$. This set meets $C$ only in $y$. The entry there is positive, as $x$ contributes, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Put $f=\dim D-\dim D_p$. Suppose no continuation of length at most $f+B$ decreases rank. Every such continuation is then injective on $Qp$. Consider
+\[
+ V_j=\operatorname{span}_{\mathbb Q}\{g_p(I,J)M_u:I,J\in\Omega,\ |u|\le j\}.
+\]
+Here $V_0=D_p$ and $V_{f+1}\subseteq D$ by \eqref{genuine}. Some $V_j=V_{j+1}$ for $0\le j\le f$, since $f+1$ strict increases would exceed $\dim D$. Right multiplication by $M_a$ sends $V_j$ into $V_{j+1}$ for each $a\in A$, so this equality gives invariance. Thus $V_f$ contains the rows for words of every length.
+
+For $|u|\le f$, consider $Ipu$ and $Jpu$. Each has exactly one representative in $C$. If these representatives agree, the symmetric difference has no point in $C$. Otherwise they are distinct points of $Qpu$ that cannot be identified within $b$ steps. Indeed such an identification would decrease rank within $f+b$ steps from $Qp$. They therefore form an edge in \eqref{test}. In both cases
+\[
+                    g_p(I,J)M_u h=g_{pu}(I,J)h=0 .
+\]
+This annihilates $V_f$, contradicting Lemma~\ref{escape}. Lemma~\ref{budget} gives the local bound.
+
+Induct on $k$. The empty word suffices for zero. If the word obtained at level $k$ already gives defect at least $k+1$, retain it. Otherwise its defect is exactly $k$ and the local bound adds at most $2k+B$ for a further decrease. This is precisely the difference between the budgets for $k+1$ and $k$.
+\end{proof}
+
+\section{How to find the test}
+
+\begin{corollary}\label{two}
+It suffices for both conclusions of Theorem~\ref{main} that one nonempty fibre of one minimum word have size at most two, or that some letter have rank strictly below $3r$. More generally, a word $v$ of rank below $3r$ supplies the bounds of Theorem~\ref{general} with $b=|v|$.
+\end{corollary}
+\begin{proof}
+In a fibre of size at most two assign different signs to distinct points, giving \eqref{test} with $b=0$. For the general statement fix a minimum word $z$. Among its $r$ nonempty fibres there is one, say $E$, with $|Qv\cap E|\le2$. This intersection is nonempty because $Qvz=Qz$. Then
+\[
+                        C=\{x:xv\in E\}
+\]
+is a fibre of the minimum word $vz$. Give its points signs according to their at most two outputs under $v$. A same-sign pair is identified by $v$ itself.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $d=0$ only the empty word is needed. Otherwise some letter is singular, since a product of permutations is a permutation. Its rank is at most $n-1<3r$. Apply Corollary~\ref{two}.
+\end{proof}
+
+The proof uses a minimum word to certify the existence of a test. When $3r\ge n$, no minimum word is needed to run the procedure of repeatedly taking a shortest rank-decreasing continuation. At each stage find the closest mergeable pair among the present states by breadth-first search in the graph of unordered pairs leading to the diagonal. A word compresses a set precisely when it identifies two of its points. If no such pair exists, applying a minimum word shows that minimum rank has been reached.
+
+\subsection*{Allowing a longer test}
+\begin{proposition}\label{capped}
+Under the hypotheses of Theorem~\ref{general} the local cost is at most
+\[
+                    B+\min\{2i,n-1\}.
+\]
+For every $0\le k\le d$ there is a word of defect at least $k$ and length at most
+\[
+          k^2+k(B-1)-
+             \left\lfloor\frac{(\max\{2k-n,0\})^2}{4}\right\rfloor .
+\]
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{general} gives $B+\dim D-\dim D_p$. We have $\dim D\le n$ and $\dim D_p\ge1$ by Lemma~\ref{escape}. Combine these estimates with Lemma~\ref{budget}. In the induction on $k$ the removed terms are $(2i+1-n)_+$ for $0\le i<k$, where $x_+=\max(x,0)$. If $n=2m$ their sum is $(k-m)_+^2$. If $n=2m+1$ it is $(k-m)_+(k-m-1)_+$. In either case this gives the floor in the assertion.
+\end{proof}
+Taking $k=d$ gives the final square bound whenever
+\[
+            4d(B-1)\le (\max\{n-2r,0\})^2 .
+\]
+This last condition concerns the final target. Smaller defects may have less room to pay for the test.
+
+\section{Examples and limits}
+\subsection*{A tight local charge}
+On $\{0,1,\ldots,5\}$ take the rows
+\[
+                 a=(4,3,2,1,0,0),\qquad b=(3,4,5,0,2,1).
+\]
+The two cycles of $b$ are joined in both directions by $a$. Of the two parts $\{0,4,5\}$ and $\{1,2,3\}$, $a$ preserves each and $b$ interchanges them. Thus rank is at least two, and $abababa$ has image $\{0,1\}$. For $p=abaabb$ the image is $\{0,1,3,5\}$, of defect two. The table lists the newly reached sets at distances zero through four from that image. We omit braces.
+\[
+\begin{array}{c|ccccc}
+\text{distance}&0&1&2&3&4\\\hline
+\text{sets}&0135&0134&0234&0124,\ 0235&2345
+\end{array}
+\]
+The continuation $ababa$ reaches $\{0,1,2\}$. The next decrease therefore costs exactly $5=2\cdot2+1$. This is a statement about the specified prefix. The shortest route to rank two from $Q$ need not pass through it.
+
+\subsection*{Sharpness at arbitrarily large defect}
+\begin{proposition}\label{sharp}
+For each $r\ge1$ a binary automaton with $3r$ states can be strongly connected, have minimum rank $r$ and require exactly $5r-1$ letters to attain this rank. In the same automaton some prefix of rank $2r$ requires exactly $2r+1$ further letters for its next rank decrease.
+\end{proposition}
+\begin{proof}
+Take $Q=\mathbb Z/(3r)$, let $a$ add one, and let $b$ send $0$ to $r$ and fix every other point. Each residue class modulo $r$ starts with three states. The classes are permuted by $a$ and preserved by $b$, so every rank is at least $r$. The action is strongly connected.
+
+Call the number of occurrences of $a$ read so far the time. At time $s$ the letter $b$ acts on the source class originally labelled $-s\bmod r$. Its first application there leaves the two points $\{r,2r\}$. At the next visit $r$ time units later the pair is $\{0,2r\}$. Applying $b$ restores $\{r,2r\}$, and skipping it gives $\{0,r\}$ at the second return. Repeating $b$ at a fixed time has no additional effect. Thus two rank decreases of the same class require at least $2r$ intervening rotations. The last class first acted on is reached at time at least $r-1$, and there must be at least $2r$ occurrences of $b$. The total cost of rank $r$ is at least $5r-1$. Applying $b$ once at each time in
+\[
+                    [0,r-1]\ \cup\ [2r,3r-1]
+\]
+merges each class twice, since its two applications are separated by $2r$ rotations. The word is $(ba)^r a^r (ba)^{r-1}b$, of length $5r-1$.
+
+Now take $p=(ba)^r a^{2r}$. After $(ba)^j$, for $0\le j\le r$, the missing positions are $1,\ldots,j$. Before the next fold with $j<r$, both $0$ and $r$ are present, so the fold removes $0$ and the rotation shifts every hole by one. Thus $Qp=\{1,\ldots,2r\}$. Its missing positions are $-j\bmod 3r$ for $0\le j<r$.
+
+Start counting rotations again from $Qp$. At time $j$, $0\le j<r$, the corresponding class first reaches the position of the fold with a hole at $0$. The fold leaves it unchanged. At time $j+r$ the hole is at $r$, so the fold can move one point but cannot merge two. Consequently no word with fewer than $2r$ rotations decreases rank. It also needs a fold. The word $a^{2r}b$ suffices, since the states $r$ and $2r$ become $0$ and $r$ just before the last letter.
+\end{proof}
+
+\subsection*{Beyond the numerical hypothesis}
+The following family shows why the test refers to just one fibre. Fix $t,m\ge2$. On a path of $t$ edges, indexed from $0$ to $t-1$, put one variable in $\mathbb Z/m\mathbb Z$ on each edge. A state is a vertex together with values on its incident edges. There are $2m+(t-1)m^2$ states. A complete assignment $x$ gives a set $I_x$ with one state at each vertex.
+
+For each $j$, a letter $a_j$ adds one modulo $m$ to the value of edge $j$ wherever stored. A letter $b_j$ sets the values of the edges adjacent to $j$ to zero, leaves all other values unchanged, and interchanges the two endpoint positions of $j$ if the value of $j$ is zero. These are well-defined maps on individual states. A moving state knows the value of $j$, and all new incident values other than that of $j$ are zero. Every $I_x$ goes bijectively to another assignment set. For $t\ge2$ the product $b_0^2\cdots b_{t-1}^2$ preserves positions and sets all edge values to zero. Hence $r=t+1$ and the fibres of this minimum word consist of all states at each respective vertex. The action is strongly connected because translations let us cross any desired adjacent edge and choose the final incident values.
+
+At an end the fibre has size $m$. For $m=2$ Corollary~\ref{two} applies. For $m=3$ the adjacent trigger $b_1$ makes the state at vertex zero independent of its old value, so the two-colouring condition holds there with $b=1$ even with a single colour. A letter can change the full set of available states only at the endpoints of edge $j$ and their two outer neighbours. At each affected interior vertex at least one incident value is still arbitrary. At an endpoint of $j$ every value of $j$ occurs, since the two endpoints interchange for value zero. At an outer neighbour the edge farther from $j$ is unchanged if it exists. Thus an affected interior vertex retains at least $m$ states and a path end at least one. Hence a letter loses at most $4m(m-1)$ states. For $m=2$, $t\ge11$, or $m=3$, $t\ge5$, even the smallest letter rank is at least $3r$, and $3r<n$. The kernel is not unique. Prepending $b_0$ to the displayed minimum word separates two states at vertex zero with respective values zero and one.
+
+\subsection*{Strong connectivity and the two targets}
+Take the six-state example of Kari~\cite{kari}, with letters $(1,2,0,4,5,3)$ and $(0,3,2,1,4,1)$, and add two isolated fixed states. Every rank increases by two, preserving each word's defect. The new parameters are $n=8$ and $r=3$. Breadth-first search on subsets gives minimum lengths $0,1,4,9,17,25$ at defects at least $0,1,\ldots,5$, respectively. Thus $3r\ge n$ alone does not ensure the claim at $k=4$. The final cost still equals $(n-r)^2$. In fact adding fixed states can raise the ratio $r/n$ arbitrarily close to one without changing the final problem.
+
+For a synchronizing strongly connected automaton the minimum images are all the singletons. Then $C$ has to be $Q$. Theorem~\ref{general} requires a bipartite component in the graph of expensive pairs. If exactly one unordered pair admits a one-letter merger and $n\ge4$, the graph at $b=1$ is a complete graph minus one edge. It is connected and contains a triangle, so the test fails. This argument leaves the unrestricted rank and reset conjectures unresolved.
+
+\section{Formal verification and availability}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/1beab407b2728dce751ae37b9da3581a2de11a24/high-minimum-rank/code}{Lean 4 project and verification script} use a word witnessing the minimum rank as input. Such a word exists because the nonempty set of attainable ranks has a least member. The following declarations are in the namespace \texttt{Cerny175}.
+\begin{center}\small
+\begin{tabular}{ll}
+Local and global bounds & \texttt{third\_prefix}, \texttt{third\_square}, \texttt{third\_min}\\
+Unsigned rows and escape & \texttt{budget}, \texttt{escapes}, \texttt{first\_exit}\\
+General test and preparation & \texttt{reader\_prefix}, \texttt{pay}, \texttt{one\_cell}, \texttt{thin\_prefix}\\
+Truncated costs and saving & \texttt{capped\_prefix}, \texttt{capped\_total}, \texttt{capped\_square}\\
+Both sharp lengths for all $r$ & \texttt{Example.sharp}
+\end{tabular}
+\end{center}
+Lean uses condition~\eqref{test} directly. The graph interpretation, the search procedure, the path illustration and the small finite examples are presented separately. The accompanying Python script checks all ordered pairs of letters on two to four labelled states and includes the finite checks for the examples.
+
+\paragraph{Author statement.} OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed and understood the problem and the main theorem statement. The detailed proofs and the Lean source have not been reviewed by a human.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{frankl} P.~Frankl.
+\href{https://doi.org/10.1016/S0195-6698(82)80025-5}{An extremal problem for two families of sets}.
+\emph{European J. Combin.} \textbf{3} (1982), 125--127.
+\bibitem{pin} J.-E.~Pin.
+\href{https://doi.org/10.1016/S0304-0208(08)73432-7}{On two combinatorial problems arising from automata theory}.
+In \emph{Combinatorial Mathematics}, North-Holland Math. Stud. \textbf{75} (1983), 535--548.
+\bibitem{kari} J.~Kari.
+A counter example to a conjecture concerning synchronizing words in finite automata.
+\emph{Bull. EATCS} \textbf{73} (2001), 146.
+\bibitem{krv} J.~Kari, A.~Ryzhikov and A.~Varonka.
+\href{https://doi.org/10.1007/978-3-030-24886-4_5}{Words of minimum rank in deterministic finite automata}.
+In \emph{DLT 2019}, 74--87.
+\href{https://www.utupub.fi/server/api/core/bitstreams/df55c125-3bb6-4f4f-b3ef-3799b3cff98c/content}{Author version}.
+\bibitem{survey} M.~Szyku\l a.
+Synchronizing automata: open problems. \href{https://doi.org/10.4204/EPTCS.451.3}{\emph{EPTCS} \textbf{451} (2026), 33--47}. See \href{https://arxiv.org/abs/2608.24245v2}{revised version}, Section~2.1.
+\bibitem{third} X.~Su.
+\href{https://doi.org/10.5281/zenodo.25666813}{Subcubic rank reduction to one third in synchronizing automata}.
+Zenodo preprint, 2026.
+\end{thebibliography}
+\end{document}
