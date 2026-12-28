@@ -420,6 +420,7 @@ eb9200c719522f78540fa410a87c01748de7a2a60bab0a92c3aff6fe334d8466 FewCycle192.lea
 480c9bd450ea193805646e4d8f8fbc10c354659b1db9f16a6c3dcf3ce357229f UniformCycles.lean
 e7f099151915f027b184e4cd968d62adfb01e4f6674698bf8c60120ff228a333 ComponentScale.lean
 45f32abf4b10e7da2b9ba901269da8130dfb7a59ab8f17ce203772a43763e203 ExactCycleBound.lean
+d638b46e5f9ff2af4ff40e56a275e00c65cc104ba0b2cd2bdfa8a95f43c59efc UniformRows.lean
 Cerny192.Many.local_minimum_power.{u, v} (q : ℕ) (hq : 1 ≤ q) :
   ∃ C,
     ∀ {Q : Type u} {A : Type v} [inst : Fintype Q] [inst_1 : DecidableEq Q] (δ : A → Q → Q) (b : ℕ),
@@ -478,6 +479,18 @@ Cerny192.Many.Protocol.rank_time.{uQ, uA, u_1, u_2} {Q : Type uQ} {A : Type uA} 
 Cerny192.Many.proportional {D m n s c l : ℕ} (hd : 1 ≤ D) (sm : s ^ D ≤ n) (mn : m ≤ n)
   (time : l ^ D ≤ c ^ D * m ^ (3 * D - 1)) : s * l ≤ m * (c * n ^ 2)
 'Cerny192.Many.proportional' depends on axioms: [propext, Quot.sound]
+Cerny192.Many.row_power.{u, v, i, j} (q : ℕ) (hq : 1 ≤ q) :
+  ∃ C,
+    ∀ {Q : Type u} {A : Type v} [inst : Fintype Q] [inst_1 : DecidableEq Q] [Nonempty Q] {I : Type i} {J : Type j}
+      [inst_3 : Fintype I] [inst_4 : Fintype J] [Nonempty I] (δ : A → Q → Q) (L : ℕ)
+      (a : Cerny192.Many.Protocol δ q L I J),
+      Cerny110.TransitiveAction δ →
+        ∃ w,
+          (∀ (z : List A), (Cerny105.out δ w).card ≤ (Cerny105.out δ z).card) ∧
+            w.length ^ Cerny192.Many.denominator q ≤
+              (C * (2 * L + Fintype.card Q)) ^ Cerny192.Many.denominator q *
+                Fintype.card Q ^ (2 * Cerny192.Many.denominator q - 1)
+'Cerny192.Many.row_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 replayed Arithmetic151
 replayed Connected104
@@ -900,4 +913,5 @@ replayed Reset192
 replayed UniformCycles
 replayed ComponentScale
 replayed ExactCycleBound
-Kernel replay complete for 421 local modules.
+replayed UniformRows
+Kernel replay complete for 422 local modules.

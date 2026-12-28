@@ -7,8 +7,8 @@ import os
 import re
 import subprocess
 
-ROOTS = ['ExactCycleBound']
-CLAIMS = ['Cerny192.Many.local_minimum_power', 'Cerny192.Many.minimum_power', 'Cerny192.Many.reset_power', 'Cerny192.Many.uniform_cycles', 'Cerny192.Many.regional_exact', 'Cerny192.Many.Protocol.rank_time', 'Cerny192.Many.proportional']
+ROOTS = ['UniformRows']
+CLAIMS = ['Cerny192.Many.local_minimum_power', 'Cerny192.Many.minimum_power', 'Cerny192.Many.reset_power', 'Cerny192.Many.uniform_cycles', 'Cerny192.Many.regional_exact', 'Cerny192.Many.Protocol.rank_time', 'Cerny192.Many.proportional', 'Cerny192.Many.row_power']
 HERE = Path(__file__).resolve().parent
 KNOWN = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -37,7 +37,7 @@ def main():
                 raise RuntimeError('Missing dependency ' + imp)
         dependencies[name] = [imp for imp in imports if imp in local]
     order = list(TopologicalSorter(dependencies).static_order())
-    if len(order) != 421:
+    if len(order) != 422:
         raise RuntimeError('Unexpected source count')
     with TemporaryDirectory(prefix='checked-lean-') as build:
         env = dict(os.environ, LEAN_NUM_THREADS='1', LEAN_PATH=build+os.pathsep+os.environ['LEAN_PATH'])
