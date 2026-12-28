@@ -1,0 +1,132 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+db6e31fbf25706b9a45a090ee9d3156b08670f2a0a6d6bec30fa55c9bd8966ff Connected104.lean
+7ceebc7ad040ec88a6572cccc49869a850249515ec24dadf949bbf6ee0e0ba99 Exit104.lean
+d34979aad0266539822fec200116a666f38d5ff89562d586352739b5d64fc999 Reach105.lean
+8a8d4dc2c073640c7772ca412e48b72d7ac0799ee24a96826cec52731a61bcb9 Radii110.lean
+705d1052880c26d7f8754a9aed30668621a563861618b6f148be78edafa48ab5 Rows105.lean
+e16ff2dff92486c7e2e323d01620ff720e66be3321c42ee439bad0a14639436b Common110.lean
+315f536325f256c81bc675002810be12a59e45f6d34dc970186267bd267dbcf7 Singletons175.lean
+81472cd400208029c32184dbc8644bd3995abe82772bed5300198161cbdacdaf CutRows175.lean
+3bfe6f46c60421d30a76bf81493bee9c7240b72644aec4b2e9cd0e9dd1612975 Travel175.lean
+e09cd58a6cde68123a15144f3cf26814886b04b62591b17a9db81c79d46bed14 Rise175.lean
+0d1a3199e99395518408e5ca732a6dc23600166f9275c1d7085775da90d61815 ReadCut175.lean
+7994dac5b990c3194f11fad384706d4eb850ec2532c79ce28a641b50abf658aa TestCost175.lean
+0fdb78fae25bb69622d4f3d163ecce491de03ab35587c7e2ca6e36ffaa248d58 Boundary175.lean
+73245854b4c10156cb80240dd9634e7165d107fa7c9d8d32a4531231d62841a1 MinFamily175.lean
+16b4aa4e53384678dd12f5ad6893c1cac2488115b012721db73ed468e3ec4f8f Pay175.lean
+818860f800f0ac9487bd67d3f23dcd85c9566b81b24106f6fce376b1785c8508 SmallCell175.lean
+25809641ccb536fa996457de5bb3d7a68c812fb2b66a91c04aa6a24108ad60fa ThreeTimes175.lean
+e2c42cfb125b1ef168ffb464a0c7bb09ad20de6164974886e18840f68a1e34fb ThirdSquare175.lean
+f54e48d34713a1ada621d840d8f5087d59e2bb471462f4108e2b5c2a23fe0231 PrefixBound.lean
+04fabcb2291f28c2a9c44a87758f6f9be3873ea67813226e3f96a14234bf61c0 Savings.lean
+d6d335ee4f40470ba4919ac56dbb6c848e7a69878a39df2cf1fe871b66ab2789 CycleFold.lean
+2dba9d2f6890d58e75241c9ce2e8902bbd66925d7d22053efbf6c3c1e4cf6c36 Sharpness.lean
+Cerny175.third_prefix.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {p z : List A} (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z)
+  (high : Fintype.card Q ≤ 3 * (Cerny105.out δ z).card) (nonmin : (Cerny105.out δ z).card < (Cerny105.out δ p).card) :
+  ∃ u,
+    u.length ≤ 2 * (Fintype.card Q - (Cerny105.out δ p).card) + 1 ∧
+      (Cerny105.out δ (p ++ u)).card < (Cerny105.out δ p).card
+'Cerny175.third_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.third_square.{u, u_1} {Q : Type u} {A : Type u_1} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {z : List A}
+  {k : ℕ} (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z)
+  (high : Fintype.card Q ≤ 3 * (Cerny105.out δ z).card) (hk : k ≤ Fintype.card Q - (Cerny105.out δ z).card) :
+  ∃ w, k ≤ Fintype.card Q - (Cerny105.out δ w).card ∧ w.length ≤ k ^ 2
+'Cerny175.third_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.third_min.{u, u_1} {Q : Type u} {A : Type u_1} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {z : List A}
+  (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z)
+  (high : Fintype.card Q ≤ 3 * (Cerny105.out δ z).card) :
+  ∃ w, (Cerny105.out δ w).card = (Cerny105.out δ z).card ∧ w.length ≤ (Fintype.card Q - (Cerny105.out δ z).card) ^ 2
+'Cerny175.third_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.one_letter.{u, u_1} {Q : Type u} {A : Type u_1} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {z : List A}
+  {k : ℕ} (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z) (a : A)
+  (thin : (Cerny105.out δ [a]).card < 3 * (Cerny105.out δ z).card) (hk : k ≤ Fintype.card Q - (Cerny105.out δ z).card) :
+  ∃ w, k ≤ Fintype.card Q - (Cerny105.out δ w).card ∧ w.length ≤ k ^ 2
+'Cerny175.one_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.reader_prefix.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {C : Finset Q} {p z : List A} {b : ℕ} {f : Q → ℚ} (sc : Cerny110.TransitiveAction δ)
+  (e : Cerny175.ExactOne (Cerny175.family δ z) C) (h : Cerny175.Reads δ C b f)
+  (nonmin : (Cerny105.out δ z).card < (Cerny105.out δ p).card) :
+  ∃ u,
+    u.length ≤ 2 * (Fintype.card Q - (Cerny105.out δ p).card) + max b 1 ∧
+      (Cerny105.out δ (p ++ u)).card < (Cerny105.out δ p).card
+'Cerny175.reader_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.pay.{u, u_1} {Q : Type u} {A : Type u_1} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {C : Finset Q}
+  {z : List A} {k b : ℕ} {f : Q → ℚ} (sc : Cerny110.TransitiveAction δ) (e : Cerny175.ExactOne (Cerny175.family δ z) C)
+  (h : Cerny175.Reads δ C b f) (hk : k ≤ Fintype.card Q - (Cerny105.out δ z).card) :
+  ∃ w, k ≤ Fintype.card Q - (Cerny105.out δ w).card ∧ w.length ≤ k ^ 2 + k * (b - 1)
+'Cerny175.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.one_cell.{u, u_1} {Q : Type u} {A : Type u_1} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {C : Finset Q}
+  {z : List A} {y : Q} {k b : ℕ} {c : Q → Bool} (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z)
+  (hy : y ∈ Cerny105.out δ z) (cell : ∀ (x : Q), x ∈ C ↔ Cerny104.run δ z x = y) (test : Cerny175.Split δ C b c)
+  (hk : k ≤ Fintype.card Q - (Cerny105.out δ z).card) :
+  ∃ w, k ≤ Fintype.card Q - (Cerny105.out δ w).card ∧ w.length ≤ k ^ 2 + k * (b - 1)
+'Cerny175.one_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.thin_prefix.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {p z : List A}
+  (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z) {v : List A}
+  (thin : (Cerny105.out δ v).card < 3 * (Cerny105.out δ z).card)
+  (nonmin : (Cerny105.out δ z).card < (Cerny105.out δ p).card) :
+  ∃ u,
+    u.length ≤ 2 * (Fintype.card Q - (Cerny105.out δ p).card) + max v.length 1 ∧
+      (Cerny105.out δ (p ++ u)).card < (Cerny105.out δ p).card
+'Cerny175.thin_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.capped_prefix.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {C : Finset Q} {p z : List A} {b : ℕ} {f : Q → ℚ} (sc : Cerny110.TransitiveAction δ)
+  (e : Cerny175.ExactOne (Cerny175.family δ z) C) (h : Cerny175.Reads δ C b f)
+  (large : (Cerny105.out δ z).card < (Cerny105.out δ p).card) :
+  ∃ u,
+    u.length ≤ min (2 * (Fintype.card Q - (Cerny105.out δ p).card)) (Fintype.card Q - 1) + max b 1 ∧
+      (Cerny105.out δ (p ++ u)).card < (Cerny105.out δ p).card
+'Cerny175.capped_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.next_saving (n k : ℕ) : Cerny175.saving n (k + 1) = Cerny175.saving n k + (2 * k + 1 - n)
+'Cerny175.next_saving' depends on axioms: [propext, Quot.sound]
+Cerny175.capped_total.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {C : Finset Q} {z : List A} {k b : ℕ} {f : Q → ℚ} (sc : Cerny110.TransitiveAction δ)
+  (e : Cerny175.ExactOne (Cerny175.family δ z) C) (h : Cerny175.Reads δ C b f)
+  (hk : k ≤ Fintype.card Q - (Cerny105.out δ z).card) :
+  ∃ w,
+    k ≤ Fintype.card Q - (Cerny105.out δ w).card ∧ w.length + Cerny175.saving (Fintype.card Q) k ≤ k ^ 2 + k * (b - 1)
+'Cerny175.capped_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.capped_square.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q}
+  {C : Finset Q} {z : List A} {b : ℕ} {f : Q → ℚ} (sc : Cerny110.TransitiveAction δ) (least : Cerny175.Least δ z)
+  (e : Cerny175.ExactOne (Cerny175.family δ z) C) (h : Cerny175.Reads δ C b f)
+  (condition :
+    4 * ((Fintype.card Q - (Cerny105.out δ z).card) * (b - 1)) ≤
+      (2 * (Fintype.card Q - (Cerny105.out δ z).card) - Fintype.card Q) ^ 2) :
+  ∃ w, (Cerny105.out δ w).card = (Cerny105.out δ z).card ∧ w.length ≤ (Fintype.card Q - (Cerny105.out δ z).card) ^ 2
+'Cerny175.capped_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny175.Example.sharp {r : ℕ} (hr : 0 < r) :
+  ∃ δ p z,
+    Cerny110.TransitiveAction δ ∧
+      Cerny175.Least δ z ∧
+        (Cerny105.out δ z).card = r ∧
+          z.length = 5 * r - 1 ∧
+            (∀ (w : List Bool), (Cerny105.out δ w).card = r → 5 * r - 1 ≤ w.length) ∧
+              (Cerny105.out δ p).card = 2 * r ∧
+                (∀ (u : List Bool), u.length ≤ 2 * r → (Cerny105.out δ (p ++ u)).card = 2 * r) ∧
+                  ∃ u, u.length = 2 * r + 1 ∧ (Cerny105.out δ (p ++ u)).card < 2 * r
+'Cerny175.Example.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replayed Connected104
+replayed Exit104
+replayed Reach105
+replayed Radii110
+replayed Rows105
+replayed Common110
+replayed Singletons175
+replayed CutRows175
+replayed Travel175
+replayed Rise175
+replayed ReadCut175
+replayed TestCost175
+replayed Boundary175
+replayed MinFamily175
+replayed Pay175
+replayed SmallCell175
+replayed ThreeTimes175
+replayed ThirdSquare175
+replayed PrefixBound
+replayed Savings
+replayed CycleFold
+replayed Sharpness
+Kernel replay complete for 22 local modules.

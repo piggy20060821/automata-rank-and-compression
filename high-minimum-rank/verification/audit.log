@@ -1,0 +1,11 @@
+direct 2 9 (6, 6, 6, 6, 0, 6)
+direct 3 296 (270, 270, 30, 270, 48, 54)
+direct 4 20958 (1884, 9828, 1884, 11028, 0, 456)
+tight 010011 rank 2 dimensions 6 2 layers ['0135', '0134', '0234', '0124 0235', '2345'] exit 01010
+six (1, 1, 0, 1, 1, 0)
+Kari with additional fixed states 0 [0, 1, 4, 9, 17, 25]
+Kari with additional fixed states 2 [0, 1, 4, 9, 17, 25]
+exit 2r+1 for r=1..12 and full distances 5r-1 for r=1..4
+path 11 2 n 44 r 12 lowest letter rank 36
+path 5 3 n 42 r 6 lowest letter rank 18
+verified

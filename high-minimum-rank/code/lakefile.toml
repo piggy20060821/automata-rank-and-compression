@@ -1,0 +1,13 @@
+name = "DefectSquares"
+version = "1.0.0"
+defaultTargets = ["DefectSquares"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "DefectSquares"
+roots = ["Boundary175", "Common110", "Connected104", "CutRows175", "CycleFold", "Exit104", "MinFamily175", "Pay175", "PrefixBound", "Radii110", "Reach105", "ReadCut175", "Rise175", "Rows105", "Savings", "Sharpness", "Singletons175", "SmallCell175", "TestCost175", "ThirdSquare175", "ThreeTimes175", "Travel175"]
+moreLeanArgs = ["-DwarningAsError=true"]
