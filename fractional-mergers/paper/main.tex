@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fractional coverage of joint mergers and the cost of a reset word},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Cerny}{\v{C}ern\'y}
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+\clubpenalty=9500
+\widowpenalty=9500
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\begin{center}
+{\LARGE Fractional coverage of joint mergers and the\\[2pt] cost of a reset word\par}
+\vspace{.8em}
+{\large Xinping Su}\\[3pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+28 December 2026
+\end{center}
+\begin{abstract}
+A reset word sends every state of an automaton to one state. Suppose instead that we may buy fractions of words, paying for their lengths, and every set of $k$ states must be merged with total weight at least one. We determine the worst ratio of the shortest reset length to this fractional cost. For fixed $k\ge 2$ it is $(C_k+o(1))\log n$, where $C_k=\sup_{0<x<1}x^k/[-\log(1-x)]$. For $k\to\infty$ with $\log k=o(\log n)$ it is asymptotic to $\log n/\log k$. For $k\sim n^\theta$, $0<\theta<1$, it tends to $\lceil 1/\theta\rceil$. All three answers hold even for strongly connected binary automata. The upper bound counts how many groups each word merges within the current image. A product estimate saves a full step at reciprocal integer exponents. For the lower bound a binary automaton delays each test of a random set while allowing a short input to choose the test locations uniformly.
+\end{abstract}
+\noindent\textbf{Keywords.} Synchronizing automata, reset words, fractional covering, random sets.\\
+\textbf{MSC 2020.} 68Q45, 05D40.
+
+\section{Introduction}
+A reset word restores a known state after the starting state has been lost. Local tests can use different words for different groups of possible states, and a single word can serve many groups. We determine how much more it costs to use one input that works from every state.
+
+Let $\mathcal A$ be a complete deterministic automaton on a state set $Q$ of size $n\ge 2$ and a finite alphabet. We write $xw$ for the result of reading $w$ from $x$, with $xuv=(xu)v$, and $Sw=\{xw:x\in S\}$. A word \emph{merges} $S$ if $|Sw|=1$. An automaton is synchronizing if some word merges $Q$. We assume this unless stated otherwise. Its reset threshold is $T=\min\{|w|:|Qw|=1\}$. All logarithms are natural.
+
+For $2\le k\le n$ define the fractional cost
+\begin{equation}\label{eq:lp}
+ F_k=\min_{\lambda\ge 0}\left\{\sum_w\lambda_w |w|\ \middle|\
+ \sum_{w:\,|Xw|=1}\lambda_w\ge 1
+ \quad\text{for every }X\in\binom Qk\right\}.
+\end{equation}
+We take weights of finite support. The image point can depend on both $X$ and $w$. A word incurs one charge regardless of how many constraints it serves. Write $G(n,k)$ for the supremum of $T/F_k$ over all $n$-state synchronizing automata. Write $G_{\mathrm{bin}}(n,k)$ for the same supremum over strongly connected automata with two letters. Strong connectivity means that an input exists from any state to any other.
+
+\begin{theorem}\label{th:main}
+For $H=G$ or $G_{\mathrm{bin}}$, we have $H(n,n)=1$ and
+$H(n,k)\le 1+\log n/\log k$ for $2\le k\le n$.
+Put $C_k=\sup_{0<x<1}x^k/[-\log(1-x)]$. As $n\to\infty$,
+\[
+\begin{aligned}
+ H(n,k)/\log n &\longrightarrow C_k &&\text{for fixed }k\ge2,\\
+ H(n,k)\log k/\log n &\longrightarrow 1 &&\text{if } k\to\infty,\ \log k=o(\log n),\\
+ H(n,k) &\longrightarrow \lceil1/\theta\rceil &&\text{if } k/n^\theta\to1,\ 0<\theta<1 .
+\end{aligned}
+\]
+For $k=\lfloor n^\theta\rfloor$ or $k=\lceil n^\theta\rceil$, the last limit holds also at $\theta=1$.
+\end{theorem}
+
+In particular, testing groups of size $\lfloor n^{0.49}\rfloor$ gives limiting ratio $3$, whereas testing $\lfloor\sqrt n\rfloor$ gives $2$. The difference at the endpoint matters. Counting the steps of a descending chain gives an upper bound of $3$ at the square root. To obtain $2$ we track how much those steps cost.
+
+\paragraph{Context.}
+Behague and Johnson~\cite{bj} study the first time at which \emph{some} $k$ states merge. A second approach, due to Gerbush and Heeringa~\cite[Theorem~1]{gh}, selects a small group at each stage and uses a short word merging it. Their approximation factor is $\lceil(n-1)/(k-1)\rceil$ relative to the optimum reset length. Here the benchmark $F_k$ requires coverage of \emph{every} group by one system of weights. Theorem~\ref{th:main} compares two optimum costs. Finding those weights may involve exponentially many transformations, so the theorem gives no polynomial-time approximation guarantee.
+
+Set cover already appears in the reductions of Gerbush and Heeringa~\cite{gh} and Berlinkov~\cite[Section~3]{ber}. In the sink construction a letter sends the elements of a chosen set to a sink and fixes the others. Words then record unions. In a general automaton a previous input can change which sets an ensuing word merges. This is why ordinary bounds comparing integral and fractional covers~\cite{lovasz} do not directly convert a cover into a reset word. We apply the covering constraints afresh to the current image after each step.
+
+The synchronizing probability function of Jungers~\cite{jungers}, developed further by Gonze and Jungers~\cite[Definition~2.1]{gj}, uses a distribution on individual states, a common time horizon and a target state. In the dual of~\eqref{eq:lp}, the variables are nonnegative weights on $k$-sets. Each word imposes its own bound $|w|$ on the total weight of the sets it merges, across all its fibres. The different test space and length costs lead to the three regimes above.
+
+\paragraph{Proof outline.}
+A word that leaves $t$ images of an $s$-set merges the most $k$-sets when one fibre contains $s-t+1$ states. Averaging over the cover then buys a drop in image size at a price controlled by $t/s$. The logarithms of the size ratios telescope. For polynomial $k$, a product of ratios of successive excess sizes also limits the number of expensive steps. In the reverse direction, one random set must work twice. Many short inputs must merge each prescribed group, yet every very short input must miss at least two starting states. Uniform addressing handles the first requirement. A long delay between tests lets us handle the second by a union bound over all binary inputs of the relevant length.
+
+The ratios measure information lost by the fractional relaxation. The lower examples themselves admit short reset words. In particular, these ratios alone do not settle the \Cerny{} conjecture on the absolute size of $T$.
+
+\section{From a fractional cover to a word}\label{sec:upper}
+We first record some basic facts about~\eqref{eq:lp}. For each transformation of $Q$ induced by a word, retain a shortest representative. Transferring all weights for that transformation to this word preserves the constraints and cannot raise the cost. Capping each resulting weight at one preserves feasibility, since each coefficient in a constraint is zero or one. There are at most $n^n$ coordinates. A reset word of weight one supplies a feasible point, so compactness gives an optimum. Every word contributing to a constraint has positive length. Extending smaller sets to $k$-sets therefore gives
+\[
+ 1\le F_2\le F_3\le\cdots\le F_n=T .
+\]
+For the last equality, only reset words contribute to the constraint for $Q$.
+
+\begin{proposition}\label{prop:example}
+For $n\ge3$ there is a strongly connected automaton with $n$ letters and $T=2$ such that
+\[
+ F_k=\min\{2,n/(n-k)\}\qquad(2\le k<n).
+\]
+\end{proposition}
+\begin{proof}
+Fix a permutation $\sigma$ of $Q$ without fixed points. Letter $a_i$ sends $i$ to $\sigma(i)$ and every other state to $i$. A single letter reaches any desired state from any different one. Each letter has rank two, and after $a_i$ a letter indexed outside $\{i,\sigma(i)\}$ resets the automaton. Every $k$-set is merged by exactly $n-k$ letters. Giving each letter weight $1/(n-k)$ proves the second upper bound.
+
+For the converse, average the constraints over a uniform $k$-set. A letter contributes $(n-k)/n$ per unit cost. A word of length at least two contributes at most $1/2$ per unit cost. Thus the cost must be at least the reciprocal of the larger of these two numbers.
+\end{proof}
+
+For $n=5$ and $k=2$ the ratio is $6/5$. The example illustrates the saving from sharing a word across groups. The unbounded ratios for fixed $k$ will require additional control over longer words.
+
+\subsection{Selecting one word at a time}
+For $s>t\ge1$ put $j=\min(k,s)$ and
+\[
+ p_k(s,t)=\binom{s-t+1}{j}\Big/\binom{s}{j},
+\]
+where an insufficient upper argument gives zero. If $s<k$, only $t=1$ gives a positive value. Let $U_k(1)=0$ and set
+\begin{equation}\label{eq:chain}
+ U_k(s)=\max_{\substack{1\le t<s\\ p_k(s,t)>0}}\bigl\{p_k(s,t)+U_k(t)\bigr\}.
+\end{equation}
+
+\begin{lemma}\label{lem:choice}
+Let a feasible cover have cost $B_0$. For each $S\subseteq Q$ of size $s\ge2$, there is a word $w$ such that $t=|Sw|<s$, $p_k(s,t)>0$ and $|w|\le B_0 p_k(s,t)$. In particular $T\le F_k U_k(n)$.
+\end{lemma}
+\begin{proof}
+The cover serves all $j$-subsets of $S$ by extension. Suppose a word has fibre sizes $b_1,\ldots,b_t$ on $S$. It merges $\sum_i\binom{b_i}j$ such subsets. Transfer one element from a nonsingleton of size $b$ to a largest other fibre of size $a\ge b$. The gain is $\binom{a}{j-1}-\binom{b-1}{j-1}\ge0$. Repeating towards a largest fibre gives the upper bound $\binom{s-t+1}j$. The count is zero for $t=s$.
+
+Averaging the covering inequalities gives
+\[
+  1\le\sum_{w:\,|Sw|<s}\lambda_w p_k(s,|Sw|).
+\]
+If every positive summand had $|w|>B_0p_k(s,|Sw|)$, summing the strict inequalities with weights $\lambda_w$ would exceed the total cost. This proves the choice. Apply it to the successive images, concatenating the chosen words. The size decreases strictly to one, and~\eqref{eq:chain} bounds the total charge.
+\end{proof}
+
+\subsection{Two logarithmic estimates}
+For this subsection use the formula for $C_k$ also at $k=1$. All $C_k$ are positive and finite since $-\log(1-x)\ge x$. We claim
+\begin{align}
+ U_k(n)&\le C_k\log n+2k(1-1/n),\label{eq:fixed}\\
+ U_k(n)&\le 1+C_{k-1}\log(n-1)
+         \le 1+\frac{\log n}{\log k}.\label{eq:variable}
+\end{align}
+For a nonterminal step $s\to t$ of positive price, $t\ge 2$ and $s-t+1\ge k$. Put $x=(s-t)/s$. Bounding every factor of the binomial quotient by the first gives
+\[
+ p_k(s,t)\le (x+1/s)^k
+ \le x^k+2kx/s
+ \le C_k\log(s/t)+2k(1/t-1/s).
+\]
+Indeed, on the interval from $x$ to $x+1/s$ the derivative of $y^k$ is at most $k(x+1/s)\le2kx$, and $x/s\le1/t-1/s$. The terminal step from $s\ge2$ costs one, at most $2k(1-1/s)$. Summing gives~\eqref{eq:fixed}.
+
+Alternatively, bound the first factor by one and all remaining factors by the second. For $t\ge 2$ this gives
+\begin{equation}\label{eq:decay}
+ p_k(s,t)\le\left(1-\frac{t-1}{s-1}\right)^{k-1}
+ \le C_{k-1}\log\frac{s-1}{t-1}.
+\end{equation}
+Summing and paying one for the last step proves the first inequality in~\eqref{eq:variable}. To prove the second, take $j\ge1$, $0<x<1$, $z=1-x$ and $D=-\log z$. The inequality $\log(jz)\le jz-1$ yields $1+\log j\le D+jz$. Also
+\[
+ jz x^j\le x(1-x^j)\le D(1-x^j),
+\]
+by the geometric sum and $x\le D$. Thus $(1+\log j)x^j\le D$, giving $C_j\le1/(1+\log j)$. Finally $\log k-\log(k-1)\le1/(k-1)\le1$. This proves~\eqref{eq:variable}. Equations~\eqref{eq:fixed} and~\eqref{eq:variable} give the required upper bounds in the first two regimes of Theorem~\ref{th:main}.
+
+\section{The integer transition}\label{sec:integer}
+Suppose $k$ grows as a power of $n$. To leave a substantial price in~\eqref{eq:decay}, the excess size $s-1$ must drop by a factor comparable to $k-1$. The number of such drops is limited. At $k\sim n^{1/m}$, however, $m$ drops might still fit, followed by the final step. The following estimate removes the apparent extra unit.
+
+\begin{lemma}\label{lem:loss}
+For $h\ge 2$ and $a_i\ge0$,
+\[
+ \sum_{i=1}^h e^{-a_i}\le h-\min\left(1,\prod_{i=1}^h a_i\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $f(a)=a/(1+a)$. Then $1-e^{-a}\ge f(a)$. For $a,b\ge0$,
+\[
+ f(a)+f(b)=1+\frac{ab-1}{(1+a)(1+b)}\ge \min(1,ab)\ge f(ab).
+\]
+Use the last bound to combine the first $h-1$ terms into $f(a_1\cdots a_{h-1})$, and the stronger bound with the final term.
+\end{proof}
+
+\begin{proposition}\label{prop:stairs}
+Put $s_0=n-1$ and $d_0=k-1$. If $m\ge2$ is an integer, $0<R\le d_0$, $\eta\ge0$ and
+\begin{equation}\label{eq:cut}
+ s_0R^{m+1}<d_0^{m+1},\qquad
+ (1-\eta)s_0\le d_0^m,
+\end{equation}
+then $U_k(n)\le m+\eta+s_0e^{-R}$.
+\end{proposition}
+\begin{proof}
+In a chain from~\eqref{eq:chain}, omit the terminal step for the moment. Give each remaining step $s\to t$ the parameter $a=d_0(t-1)/(s-1)$. Its price is at most $e^{-a}$ by~\eqref{eq:decay}. The steps with $a>R$ cost at most $s_0 e^{-R}$ in total. Let $a_1,\ldots,a_h$ be the retained parameters and $P$ their product, with the empty product equal to one. Telescoping the ratios $(t-1)/(s-1)$ over all nonterminal steps gives at least $1/s_0$. Dropping some of these ratios can only increase the product. Hence
+\[
+ d_0^h/s_0\le P\le R^h .
+\]
+Since $d_0/R\ge1$, the first condition in~\eqref{eq:cut} gives $h\le m$. If $h<m$ the retained steps and the terminal step cost at most $m$. If $h=m$, then $P\ge1-\eta$. Lemma~\ref{lem:loss} bounds the retained cost by $m-1+\eta$. Adding the terminal step and the discarded prices gives the claim.
+\end{proof}
+
+For $0<\theta<1$, let $k\sim n^\theta$ and $m=\lceil1/\theta\rceil\ge2$. Take $R=2\log n$. The first condition in~\eqref{eq:cut} holds eventually because $(m+1)\theta>1$. For every fixed $\eta>0$ the second holds eventually as well, since
+\[
+ \frac{(k-1)^m}{n-1}=(1+o(1))n^{m\theta-1},\qquad m\theta\ge1.
+\]
+The discarded cost is at most $1/n$. Letting $\eta\downarrow0$ proves the upper bound, including $m\theta=1$. At this boundary the leading coefficient in $k\sim n^\theta$ enters the second condition.
+
+\paragraph{Extension to minimum rank.}
+Now let $r<n$ be the minimum of $|Qw|$, allowing $r>1$. Call any image $I=Qv$ of size $r$ a minimum image. Every word is injective on $I$ and sends it to another minimum image, by minimality. For $1\le h\le n-r$, require total weight at least one on words satisfying $Xw\subseteq Iw$, for each minimum image $I$ and each $h$-set $X\subseteq Q\setminus I$. A minimum-rank word alone is feasible, since its image of $I$ already has size $r$. If $B_0$ is the cost of any such cover, a word of rank $r$ has length at most
+\begin{equation}\label{eq:extension}
+  B_0\bigl(1+C_h\log(n-r)\bigr).
+\end{equation}
+Indeed, start with $S=Q$ containing a minimum image $I$. If $|S|=r+s$ and $|Sw|=r+t$, at least $t$ elements of $S\setminus I$ map outside $Iw$. At most $s-t$ land in $Iw$. Averaging over the $j=\min(h,s)$ element subsets of $S\setminus I$ gives a step of price at most $\binom{s-t}j/\binom sj$ by the argument of Lemma~\ref{lem:choice}. Smaller tests follow by extension outside $I$. For a positive price $t<s$, and if $t>0$ then $j=h$ and the price is at most $(1-t/s)^h\le C_h\log(s/t)$. Continue with $Sw$ and $Iw$ and pay one for the last step. This proves~\eqref{eq:extension}. At rank one, any cover in~\eqref{eq:lp} supplies these constraints with $h=k-1$ by adjoining the point of $I$.
+
+\section{Uniform tests in a binary automaton}\label{sec:machine}
+We want each group to have many cheap mergers, while any single reset word must perform many tests. Encoding a separate table for each possible test could inflate the state count and change the logarithmic constant. Instead we store one subset of a cyclic group. The input chooses where to read it. A counter makes each read expensive regardless of how the input is chosen.
+
+Let $M\ge k$ be odd, $V=\mathbb Z/M\mathbb Z$, and choose integers $d,L,B$ satisfying
+\[
+ M\le 2^d,\qquad d<L,\qquad B>d+2 .
+\]
+For $A\subseteq V$ use the $ML+B$ states
+\[
+ (x,i)\quad(x\in V,\ 0\le i<L),\qquad h_0,\ldots,h_{B-1}.
+\]
+Write $\pi_b(x)=2x+b$ for $b=0,1$. Both maps are permutations. From a state $(x,i)$ the transitions are
+\[
+\begin{aligned}
+ (x,i)1&=(\pi_1(x),0),\\
+ (x,i)0&=
+ \begin{cases}
+   (\pi_0(x),i+1) & i<L-1,\\
+   h_0 & i=L-1,\ \pi_0(x)\in A,\\
+   (\pi_0(x),0) & i=L-1,\ \pi_0(x)\notin A .
+ \end{cases}
+\end{aligned}
+\]
+The last two cases constitute a \emph{test}. From any helper $h_i$, a zero goes to $h_0$. A one goes to $h_{i+1}$ if $i<B-1$, and from $h_{B-1}$ goes to $(0,0)$. The helpers let a successful test collect states together while still permitting a return to the other states.
+
+Identify each $u\in V$ with its representative in $\{0,\ldots,M-1\}$. Its $d$-bit expansion $s(u)$, including leading zeros and read most significant bit first, sends a coordinate $z$ to $2^dz+u$ when tests are ignored.
+
+\begin{lemma}\label{lem:strong}
+For every nonempty $A$ this automaton is strongly connected.
+\end{lemma}
+\begin{proof}
+From any $(x,i)$ the word $1s(u)1$ ends at level zero. No test occurs, since $d<L$, and its final coordinate runs through $V$ as $u$ varies. Now $0^L$ tests a prescribed coordinate after a suitable choice of $u$, since $\pi_0^L$ is bijective. We can therefore reach $h_0$. Every helper also reaches $h_0$ on zero. From $h_0$, the word $1^j$ reaches $h_j$ for $0\le j<B$ and $1^B$ reaches $(0,0)$. To reach $(y,i)$, first choose a level-zero coordinate $(\pi_0^i)^{-1}(y)$, then read $0^i$.
+\end{proof}
+
+\subsection{A cover from uniformly chosen inputs}
+Consider just the $M$ trial words
+\[
+ w_u=01s(u)1\,0^L\qquad(u\in V),\qquad |w_u|=L+d+3.
+\]
+The first zero sends all initial helpers to $h_0$. It may send some other states there as well. They cannot leave the helpers during $1s(u)1$ because $B>d+2$, and the final zeros bring them to $h_0$. For every remaining state $(x,i)$ the next one resets its level, so the only further test occurs on the last bit. Its tested coordinate is
+\begin{equation}\label{eq:address}
+ g_x(u)=\pi_0^L\!\left(\pi_1\!\left(2^d\pi_1(\pi_0(x))+u\right)\right).
+\end{equation}
+For each $x$, the map $u\mapsto g_x(u)$ is a bijection. The $M$ chosen representatives give an exactly uniform distribution on $V$.
+
+For $X\subseteq V$ put
+\[
+ Z_X(A)=|\{u\in V:g_x(u)\in A\ \text{for all }x\in X\}|.
+\]
+Suppose $\rho>0$ and
+\begin{equation}\label{eq:density}
+ Z_X(A)\ge\rho M\qquad\left(X\in\binom Vk\right).
+\end{equation}
+This condition extends to smaller $X$ and forces $A\ne\varnothing$. A group of $k$ states has at most $k$ distinct nonhelper coordinates. Using those coordinates for $X$ shows that at least $\rho M$ trial words send the group to $h_0$. Weight $1/(\rho M)$ on each trial therefore gives
+\begin{equation}\label{eq:trialcost}
+ F_k\le (L+d+3)/\rho .
+\end{equation}
+This argument also proves synchronization. In any image of size at least two, a trial can merge a chosen pair, strictly decreasing the image size.
+
+\subsection{Every short word leaves two states apart}
+Fix a binary word $v$ of length less than $(j+1)L$, where $j\ge0$ is an integer. Follow all $M$ starts $(x,0)$, temporarily treating every test as a miss. Their levels remain identical and each test requires at least $L$ bits since the start or the previous test. There are at most $j$ tests. At each such time the tested coordinate is a permutation of the starting coordinate, since it is a composition of the $\pi_b$.
+
+Let $D_x(v)$ consist of the tested coordinates of the start $x$ in this calculation. If $A$ misses $D_x(v)$, the actual path of $(x,0)$ agrees with the calculation throughout. Two such starts stay distinct. Consequently any reset word in this length range requires $A$ to meet every $D_x(v)$ with at most one exception. This necessary condition is unaffected by what happens after other paths enter the helpers.
+
+\begin{lemma}\label{lem:short}
+Include each point of $V$ independently in $A$ with probability $p\in(0,1)$, and let $q=1-p$. Then
+\begin{equation}\label{eq:risk}
+ \Pr\bigl(\text{some reset word has length }<(j+1)L\bigr)
+ \le 2^{(j+1)L} M\exp\!\left(-\frac{(M-1)q^j}{j^2+1}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Any reset word can be prolonged to any greater length. We need only consider words of length $(j+1)L-1$. Fix one of them and exclude a possible exceptional start $x_0$. Each $D_x(v)$ has size at most $j$ and each point occurs in at most $j$ of these sets, by the permutation property. Among the other $M-1$ starts select one at a time, removing that start and all those whose tested sets meet its set. At most $j^2+1$ are removed per choice, even allowing empty sets. This gives at least $(M-1)/(j^2+1)$ disjoint tested sets.
+
+The events of missing the selected sets are independent and each has probability at least $q^j$. The probability that all are hit is at most $\exp(-(M-1)q^j/(j^2+1))$. Sum over the $M$ possible exceptions and all words of the specified length.
+\end{proof}
+
+The probabilistic obstruction is related to covering a group by translates of a random set, studied by Bollob\'as, Janson and Riordan~\cite[Theorems~4.1 and~4.7]{bjr}. Here the permutations at the successive tests depend on the whole input. The disjoint-set argument above treats every such history and allows the same set $A$ to be used in~\eqref{eq:density}.
+
+\section{Choosing one set for all groups}\label{sec:choose}
+The estimate in~\eqref{eq:risk} favours a small $p$, whereas the coverage requirement favours a large $p$. For fixed $k$ we need concentration near the mean. For growing $k$ it suffices to bound the total number of omitted points.
+
+\begin{lemma}\label{lem:coverage}
+With the random choice of Lemma~\ref{lem:short}, the following bounds hold.
+\begin{enumerate}
+\item If $0<\epsilon<p^k$, then the probability that~\eqref{eq:density} fails for $\rho=p^k-\epsilon$ is at most
+\begin{equation}\label{eq:fixedfail}
+ M^k\exp\!\left(-\frac{\epsilon^2 M}{4k^2}\right).
+\end{equation}
+\item If $0<\gamma<1/2$ and $q=\gamma/k$, then~\eqref{eq:density} holds for $\rho=1-2\gamma$ with probability at least $1/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion fix $X$ of size $k$. For a fixed $u$ we require at most $k$ specified points in $A$, so $\E Z_X\ge Mp^k$. Changing one membership bit of $A$ affects at most $k$ inputs $u$, by the bijectivity of each $g_x$.
+
+We give the bounded-differences calculation explicitly, following the method of McDiarmid~\cite{mc}. Expose the $M$ membership bits in order. The successive differences $Y_i$ of conditional expectations of $Z_X$ have conditional mean zero and $|Y_i|\le k$, since the two possible conditional expectations at a reveal differ by at most $k$. For $|z|\le1$, the exponential series gives $e^z\le1+z+z^2$. Thus for $0<t\le1/k$,
+\[
+ \E(e^{-tY_i}\mid\text{previous bits})\le e^{t^2 k^2}.
+\]
+Iterating and applying Markov's inequality gives
+\[
+ \Pr(Z_X<\E Z_X-\epsilon M)
+ \le \exp(-t\epsilon M+Mt^2k^2).
+\]
+Take $t=\epsilon/(2k^2)$ and sum over at most $M^k$ choices of $X$.
+
+For the second assertion let $H=|V\setminus A|$. Each $x$ misses exactly $H$ inputs $u$. Therefore $M-Z_X(A)\le kH$ simultaneously for every $X$. Since $\E H=qM$, we have $H\le 2qM$ with probability at least $1/2$. On this event $Z_X(A)\ge(1-2\gamma)M$ for every $X$.
+\end{proof}
+
+If the right side of~\eqref{eq:risk} is less than $1/2$ and the coverage failure probability is at most $1/2$, a single $A$ satisfies both requirements. By Lemma~\ref{lem:strong} and~\eqref{eq:trialcost} this yields a strongly connected binary automaton with
+\begin{equation}\label{eq:ratio}
+ \frac{T}{F_k}\ge(j+1)\rho\,\frac{L}{L+d+3}.
+\end{equation}
+
+\subsection{Obtaining every large state count}
+Fix $0<b<a<1$. For the target number $n$ take
+\begin{equation}\label{eq:sizes}
+ d=\lceil\log_2 n\rceil,\qquad L=(d+3)^2,\qquad
+ M=2\lceil n^a\rceil+1,\qquad B=n-ML .
+\end{equation}
+Then $ML=o(n)$ and $B>d+2$ eventually. Also $M$ is odd, $M\le n\le 2^d$ for large $n$, and $L/(L+d+3)\to1$. The long helper chain is deliberate. It fills unused states without increasing the cost of a trial, and all its states can be reached. We will use $k\le n^a$.
+
+For $j=O(\log n)$, it suffices for~\eqref{eq:risk} to tend to zero that
+\begin{equation}\label{eq:condition}
+ j(-\log q)\le b\log n .
+\end{equation}
+Indeed $q^j\ge n^{-b}$ and $M-1\ge n^a$. The logarithm of the prefactor in~\eqref{eq:risk} is $O((\log n)^3)$, whereas the negative term has magnitude at least $n^{a-b}/(j^2+1)$. This argument also works for fixed $j$.
+
+\subsection{Proof of the lower bounds in Theorem~\ref{th:main}}
+\begin{proof}
+Throughout, all bounds below hold for every sufficiently large $n$ after the indicated constants have been fixed.
+
+\emph{Fixed $k$.} Choose $p\in(0,1)$ and $0<\epsilon<p^k$. With $q=1-p$ take
+\begin{equation}\label{eq:j}
+ j=\left\lfloor\frac{b\log n}{-\log q}\right\rfloor .
+\end{equation}
+Condition~\eqref{eq:condition} holds and~\eqref{eq:fixedfail} tends to zero. In~\eqref{eq:ratio} take $\rho=p^k-\epsilon$. Since $j+1>b\log n/(-\log q)$, we have
+\[
+ \liminf_{n\to\infty}\frac{G_{\mathrm{bin}}(n,k)}{\log n}
+ \ge\frac{b(p^k-\epsilon)}{-\log(1-p)} .
+\]
+For each $b<1$ we may choose $a$ between $b$ and one. Let $\epsilon\downarrow0$ and $b\uparrow1$, then take the supremum over $p$.
+
+\emph{Growing $k$ with $\log k=o(\log n)$.} Fix $0<\gamma<1/2$ and set $q=\gamma/k$. Again use~\eqref{eq:j}. We have $k\le n^a$ eventually and $-\log q=\log k-\log\gamma\sim\log k$. By the second part of Lemma~\ref{lem:coverage} we may take $\rho=1-2\gamma$. Dividing~\eqref{eq:ratio} by $\log n/\log k$ gives lower limit at least $b(1-2\gamma)$. Let $b\uparrow1$ and $\gamma\downarrow0$.
+
+\emph{Power growth.} Let $k\sim n^\theta$, $0<\theta<1$, $m=\lceil1/\theta\rceil$ and $j=m-1$. Take $q=\gamma/k$ as above. Since $j\theta<1$, choose $j\theta<b<a<1$. Then $k\le n^a$ eventually, and
+\[
+ \frac{j(-\log q)}{\log n}\longrightarrow j\theta<b.
+\]
+We obtain a lower limit of at least $m(1-2\gamma)$ from~\eqref{eq:ratio}. Letting $\gamma\downarrow0$ completes this case. When $k=n$ the ratio is one on every automaton. Strongly connected binary examples exist for every $n$, by taking one cyclic permutation and a constant letter.
+
+These lower bounds for $G_{\mathrm{bin}}$ and the upper bounds for $G$ prove the theorem since $G_{\mathrm{bin}}\le G$.
+\end{proof}
+
+For each fixed choice of the auxiliary constants the witnesses have $T=O((\log n)^3)$ by~\eqref{eq:variable} and~\eqref{eq:trialcost}. Thus the loss is present even for automata with polylogarithmic reset thresholds.
+
+\paragraph{The constant for pairs.}
+For $k=2$ write $x=1-e^{-t}$. The derivative of $(1-e^{-t})^2/t$ has the sign of $1+2t-e^t$ for $t>0$. Strict convexity of $e^t$ gives exactly one positive root $t_*$ of $e^t=1+2t$ and hence
+\[
+ C_2=\frac{4t_*}{(1+2t_*)^2},\qquad 0.407264<C_2<0.407265 .
+\]
+For the decimal bounds, at each of $t=1.256431$ and $t=1.256432$ use
+\[
+ 0<e^t-\sum_{i=0}^{13}\frac{t^i}{i!}
+ \le\frac{t^{14}}{14!(1-t/15)} .
+\]
+The bound follows by comparing successive terms in the tail. Substitution gives $e^t-1-2t<0$ at the first point and $>0$ at the second. The displayed rational function decreases for $t>1/2$, which gives the stated interval.
+
+\section{Formal verification and availability}\label{sec:verify}
+The accompanying \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/eac5feea0b922ccb4d7f6262522fda936549e0be/fractional-mergers/code}{Lean 4 source} uses Lean 4.35.0 with a locked Mathlib revision. In \texttt{ResetGap.lean}, the parameter of $G$ selects arbitrary finite alphabets or strongly connected binary automata. The definition takes a supremum of the ratio of the shortest length to the infimum of feasible costs. The files \texttt{AllStates.lean} and \texttt{MinimumCover.lean} justify the equivalent constraints on all sizes from two through $k$ and attainment of the infimum.
+
+In \texttt{SharpRatios.lean}, the statements \texttt{G\_fixed}, \texttt{G\_growing} and \texttt{G\_power} give the three limits directly. The file also treats floors, ceilings and the two exponents in the introduction. The binary lower bound is an existence proof with a finite product distribution. The upper proof in Lean uses decreasing image sizes and inequalities on their cumulative costs. In particular the numerical bounds for reset words are verified directly, without introducing the maximum in~\eqref{eq:chain} as a separate function. Proposition~\ref{prop:example} is covered by \texttt{TwoStepFamily.lean} and \texttt{ExactExample.lean}. For $C_2$, \texttt{PairConstant.lean} verifies the decimal bounds independently using estimates for the logarithm on three intervals. The rank extension is in \texttt{FloorCover195.lean}.
+
+The source archive includes a verifier and a separate Python check using rational primal and dual certificates. Up to relabelling states and interchanging the letters, the latter examines all binary automata on two through four states. In that range it finds $T=F_k$ for every synchronizing example and every admissible $k$. It also tests the family in Proposition~\ref{prop:example} through eight states using a cyclic successor, and 330 small instances of the binary construction in Section~\ref{sec:machine}. These finite computations are independent of the proof of Theorem~\ref{th:main}.
+
+\paragraph{Author statement.} OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed and understood the problem and the main theorem statement. The detailed proofs and the Lean source have not been reviewed by a human.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bj} N.~Behague and R.~Johnson.
+\href{https://doi.org/10.37236/9819}{Synchronizing times for $k$-sets in automata}.
+\emph{Electron. J. Combin.} \textbf{29} (2022), no.~3, Paper P3.41.
+\bibitem{ber} M.~V.~Berlinkov.
+\href{https://doi.org/10.1007/978-3-319-09698-8_6}{On two algorithmic problems about synchronizing automata}.
+In \emph{DLT 2014}, 61--67.
+\href{https://arxiv.org/abs/1312.2226v4}{Extended version}.
+\bibitem{bjr} B.~Bollob\'as, S.~Janson and O.~Riordan.
+\href{https://doi.org/10.1002/rsa.20346}{On covering by translates of a set}.
+\emph{Random Structures Algorithms} \textbf{38} (2011), 33--67.
+\bibitem{gh} M.~Gerbush and B.~Heeringa.
+\href{https://doi.org/10.1007/978-3-642-18098-9_17}{Approximating minimum reset sequences}.
+In \emph{CIAA 2010}, Springer, 2011, 154--162.
+\bibitem{gj} F.~Gonze and R.~M.~Jungers.
+\href{https://doi.org/10.1137/15M1024603}{On the synchronizing probability function and the triple rendezvous time for synchronizing automata}.
+\emph{SIAM J. Discrete Math.} \textbf{30} (2016), 995--1014.
+\bibitem{jungers} R.~M.~Jungers.
+\href{https://doi.org/10.1137/100816109}{The synchronizing probability function of an automaton}.
+\emph{SIAM J. Discrete Math.} \textbf{26} (2012), 177--192.
+\bibitem{lovasz} L.~Lov\'asz.
+\href{https://doi.org/10.1016/0012-365X(75)90058-8}{On the ratio of optimal integral and fractional covers}.
+\emph{Discrete Math.} \textbf{13} (1975), 383--390.
+\bibitem{mc} C.~McDiarmid.
+\href{https://doi.org/10.1017/CBO9781107359949.008}{On the method of bounded differences}.
+In \emph{Surveys in Combinatorics, 1989}, Cambridge University Press, 1989, 148--188.
+\end{thebibliography}
+\end{document}
