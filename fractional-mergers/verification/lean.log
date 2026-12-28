@@ -261,6 +261,7 @@ bbfe1ebd9b8a8aaca7fb82e5d4ace9df372dbdfdded0dba0c09979ab6b3e1429 ResetGap.lean
 3c345400fbc8f234479602272ad7adba5fa2e9b2c39ab0fceb83976ac1c5d333 SharpRatios.lean
 6f77fdb9a58f60e55cf5da2157605a764e683b35b4356377db0fef35dcfaa1a0 TwoStepFamily.lean
 fb905786724c716721c2d832735607e434f8505590a5a1885ebd61d26c6c9b02 ExactExample.lean
+62217ae571e3ea086eeb939a5ed809550b1bc60ebb94677dc7b664c5e0a2af2d PairConstant.lean
 Cerny195.Play.Joint.reset.{uQ, uA, uI} {Q : Type uQ} {A : Type uA} {I : Type uI} [DecidableEq Q] [Fintype I]
   {δ : A → Q → Q} {p : I → ℝ} {W : I → List A} {k : ℕ} [Fintype Q] (H : Cerny195.Play.Joint δ k p W) (hk : 2 ≤ k)
   (kn : k ≤ Fintype.card Q) :
@@ -376,6 +377,8 @@ Cerny195.Limit.exception_exact {Q : Type} [DecidableEq Q] [Fintype Q] {σ : Q �
   Cerny195.Limit.shortest (Cerny195.Limit.exceptionMap σ) = 2 ∧
     Cerny195.Limit.cost (Cerny195.Limit.exceptionMap σ) k = min 2 (↑n / ↑(n - k))
 'Cerny195.Limit.exception_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.pair_interval : 407264 / 1000000 < Cerny195.Play.coeff 2 ∧ Cerny195.Play.coeff 2 < 407265 / 1000000
+'Cerny195.Limit.pair_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 replayed Arithmetic151
 replayed Connected104
@@ -639,4 +642,5 @@ replayed ResetGap
 replayed SharpRatios
 replayed TwoStepFamily
 replayed ExactExample
-Kernel replay complete for 262 local modules.
+replayed PairConstant
+Kernel replay complete for 263 local modules.
