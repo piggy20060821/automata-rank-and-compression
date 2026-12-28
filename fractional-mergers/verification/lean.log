@@ -1,0 +1,642 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+116346de57e3bc246e9ec34b3efebccf1b46fa95c73466bb59b9ff31d3fc44ab Arithmetic151.lean
+db6e31fbf25706b9a45a090ee9d3156b08670f2a0a6d6bec30fa55c9bd8966ff Connected104.lean
+e371a1d62f9ddf61ba331055725166e6357de14ba6c962e235573f80902e0cc5 RedirectRows156.lean
+7ceebc7ad040ec88a6572cccc49869a850249515ec24dadf949bbf6ee0e0ba99 Exit104.lean
+09c66f86f9ae5b944dc1aafea96c1b02883099f08c6ab23c7c9ec11305822e6f RedirectSparse156.lean
+d34979aad0266539822fec200116a666f38d5ff89562d586352739b5d64fc999 Reach105.lean
+6c2ba37d2ec063e71e01b94c731e7bc2c31a43cf60dd9f03dbaccf7395355453 RedirectPrices156.lean
+663b4d598d074920903e5b37295c3db1a9be3ea5eb3f79196da853b19b9c6bda Curve123.lean
+549a2a6cc71fe4d3fa00a27fc53621214d2e664bf390fac855534992abb1d6dc Guard167.lean
+ccfdfca2f319423385fd6a9e98e72964df945ea8bd7064d8f08b7d3b36847834 Minimum106.lean
+8a8d4dc2c073640c7772ca412e48b72d7ac0799ee24a96826cec52731a61bcb9 Radii110.lean
+705d1052880c26d7f8754a9aed30668621a563861618b6f148be78edafa48ab5 Rows105.lean
+e877d97170fa499898c1ff0faf96824eeb4fcc82d1f5b49edb9a36e280b06998 Suffix112.lean
+b501611775d531f2791423b10951233697a8a849fab8ab923d57617bb2d95c45 RedirectLabeled156.lean
+d7ed8562912d3d241165d310e6066de727d11980275c53a92a36e71a6324d56c Prior123.lean
+536bcc682587112de1afb2b08bea39729779469a5ab0f649b50d9fa6716f37c9 Cuts106.lean
+711522227d9dcd242752853c4b9932dc59118d060886dfc4ee7a8188a6263fe2 Bipartite114.lean
+e16ff2dff92486c7e2e323d01620ff720e66be3321c42ee439bad0a14639436b Common110.lean
+c20959e95b569d2caff5fac4a3bd792ae8841eefdbb8d12ff9b56496d7e43fd7 Links147.lean
+188e61ac1dfb5316201464dd25c31e7ec2b0906cc01d789cfd0ad525f3117274 Columns114.lean
+606d9be22aff147524166211834b320cb9a15bd9e99445896d3e7a3f4a014412 Drop112.lean
+2c5115dfd645a3ca03ea3844a3cf736602629d5ae659140b21c263f444b1af31 Peak123.lean
+df8bf3f25e789087ca78d75598c31f7a946fdab80b828fb42271791ff427ad18 Holes106.lean
+220f842b5fe43abf35f99bb62a6b1c4e0eaabc0f9bd5734ff4b690afc2d18731 Orders114.lean
+d4c1692ad7970a2a45092285a390edbb248a248fe9c7fdc41abb9bc54d8a0d3c Shell110.lean
+e49fc37d38518396f26584cdc229c59c5e4e2f7b1ec2d262290dd4619d6a965b Components147.lean
+09a5bb8775295677e2e4d81e7a6878d5c3463ed133d9b6d21652a1d6b16160b3 Variation123.lean
+d39d95b3545110bda3736e4b0c32d5495f84fbfcf63c851a9322a335759b9b25 Frankl114.lean
+93c4d31d45e90031f3a8caf8eef66ea2fbfaa10b111c6509a232a4637538a765 Cascade110.lean
+926a93d03e8c4ff1431374cdfc643cb66c7bd60a960725ff83b21020e5c3ad23 Packing147.lean
+9bdf2ed5effea85db017ba82749c061c04d53c92d3f94ba8c01856c7d3268bcb Trials123.lean
+88e15ae30be786730392e73ebdf3041ad21e8cbd6909c6a9b6c92efbcea7c40c Trace114.lean
+488158beb1a2ff5c8c2e8751fdb527e4b12f22be781873442409ff9657741f1b Selection110.lean
+313195771edb0459898096c668c819840203c1c11957acdf2573dbb0d1b8d5a1 Escape147.lean
+27766590b788c07ebd8e4b6a35f6832cb3fe0cb59cbd35ccad294a64b76f97a4 Simplex137.lean
+32b5b221d249c0ab336660030abf7d3250fd059b4902c69e2827e115b78ae59f Inside114.lean
+45526c44d417256b050b3a0ed47682d4bf8ecbab9344033c3c1da1663f2af248 Path110.lean
+f3fdb574275ae53328e1b9106c2958c1a569dcd003808f9aaa4b9f6c28b5a2a8 Average149.lean
+6b112eefeb6809d40ee3035d4ca938e87937bf081ed44a97e7754a8517033eb1 Separate137.lean
+5d24345061b280d37ef389cf950d7130447585d730f1ceb5f7dc5e8512f14adf Calm114.lean
+eab8f622fec936c275f83d55c863b2d0c22f30236616c3f2786e09add8bcf31e Schedule110.lean
+9c7ea876d07953897154135533ddeecdeed267584f4d121ffa1661fd4cc810c5 Cancel149.lean
+82c1dc3dddc0831b6117f8983ace0c6666fb87bea2d0a6f64a5e8f4e6576f133 Pure195.lean
+5fd264f74d40e0cd2ba00644e6a3b23fc710740c3a60cc869539998860874cc1 Labels114.lean
+ed9a74de0574a4e6f894d2ebc4f8ef9ab104573cfadf3b8f035ca1065c322f71 Payment110.lean
+144da60b02719b180803c2c5fe123e6cf5faa48ed82c050a0cb963367bacf22e Mixing149.lean
+a1a348541118674ed2d39bc8210e74ae4bba84c970033bf845cd9f57f05f0a51 Market195.lean
+daaff89b812e5b15766619cdfa03f2e291f5d8af74c3a3729d78d5595693fcaa Slack114.lean
+0df12f3225998fe4743108fd37f1c8fb82c2765b501a522bdd4bc0100817accf Scale110.lean
+29df88bb3284b7149711c57c5b4d0179a6cd04c05746bed11c1e1017805e667f Tests149.lean
+631af832ab9d18d309df59041d6582fb6c23e22564b955b7b1c1cfd725008103 Spend195.lean
+22c5ce3b255776a8d64124e888b2aed715a95f4a9bb177ac8bcf1792d1820ca9 Count114.lean
+894b074ee3db82dc272b5972a885cde2f3811a89ea8c6ef81e24fefef0fa80e4 Finite110.lean
+df770d34923b582da8e2c8389606ce3a9875f7f6f5323b2a031ef586d71e06ea Batch167.lean
+45f99296729a83e1c2e4e3188fb70a0613975c8939c4c9a1dd7d186189f4d86b Powers149.lean
+574c8661d56ca8c3cd1f8c054d8ffd0b8ae9270710bb48ddae9e47363688c494 Sites195.lean
+c68d34409590349086817cec0253b4d072c3444473f2adc25d8f7f14ac509779 Singles114.lean
+93cb4e2bc1b0f862b3e9f19246c04d7570a5ac612e3f50643bebef568ef77e10 Rank110.lean
+a61ba5577eb8690cab18380b46fb0ab6e98caee73e6ced200f6827d35db291e0 CommonMean167.lean
+51e240fde539484a4623f894a01fe8437804f5ea266668a1fb0687bcc38402f3 Maximum149.lean
+1382f75c14500f1f00bc5a9f9f6de3f0a2eb08f2e9248ed31c2821f365ad375d Quote195.lean
+d1333be2f8c3bfa281e35712d5af2a970e9bd738d7a4ce71721ac10081576563 Thresholds114.lean
+24fabc320f741fbb3640a34c99b87d7fc1b5640c2fc4c51a329a8cd1a5b900d9 Split110.lean
+5be2573b70f4deef8f5c2210ee733fa2f6b83e2de0e4008f77d52adb61c58242 Columns149.lean
+460f584499a4f08c8df1c64df58b03e5252c06dc10310126797a38bc83fae825 Pressure116.lean
+75b9509d5558b73497328318c2112962b1fa92da0ac6aa37f4f3e5091148a1e1 Combine110.lean
+c9054008b06e1c8f9dcc91adec2058b9bcab7c53879087beeb520eb039bec986 Degrees150.lean
+ef74dc737b9a9e9fac0d7cf141560da89071a27926a3f6e8fc51c561445392f1 Overlap149.lean
+2da72fab8fe31c5fc890d2191c0aed2a9e3a31dfdd47afb909596031525713b1 Thin116.lean
+917ec9ab590885c0c8f359d9979a491244d82024bdf949537e913137041824dd Restrict110.lean
+bd85a06f54e5a535cd2143bbc92c7ad12427f30926ba1b335b140d3efb704554 Erasure149.lean
+cb6cfba8c03c43238e82b9a123e6b845e9e96a68ca38d1184230a68c3c6e4b24 Route151.lean
+411afe788c8ceccde45b7eaf439a21215a792628456c1b8def7b9858195a91ff Chain116.lean
+89ef74c1c8236d5dbc82d73c1e96506c8f140a7e84c784b4253ce0af65852ed6 Universal110.lean
+38f6bd450c5dd77dadfb0104e9cc6867eb4681c24ee35a08b79fd5cd6d7f148e Omitted149.lean
+e79ab131057c975cbb10dd19429512a165499bc328ba4af003e2a079a95ccfea Traces151.lean
+2af37e094282bc81a960ae75422fa5e7984aa8b45a1907ffd18ebd92ca0feb3f Payment116.lean
+3d2f330d051941a7050b2419da96d2ca4e9600ee8e26aaecb98026ef70bbfc4e Asymptotic110.lean
+c04187b8fa02b4a8547967f80b03a5c26fbc12c0bbbdc2e02cce298e8b92f866 Peeling149.lean
+f445716113afb8a6a719cee81e19bfd7d890746755410496aa15291b378f999f Access151.lean
+5a533657ed6a86627df210c62403f0be708ddd3020bde69b267a434ea3cb9911 Fork151.lean
+de582e21a2ed6929426cd24cfd33f5eb73c01dcc6e858df37192f909b853e06a Common116.lean
+35ddfb8a6027a76ed7c6bacd1c374892ad3457bbe3559e134841f83f5bd9b76f Game152.lean
+6a9454f2d4c93d4ddcd589cbf7de0998434eff360a33aae49f0b622baeee0758 Square151.lean
+db5d8fcb2eac963c02e4af3d407b59a1cc7f4ad761e00dd7afd60908aa0a775b Transport116.lean
+357ae9f6269b53041fc69934b460c27579196114e0f0fc97fcadeb12a31efd80 Roots153.lean
+6c69f607e44b72b030e482721a7cbb61a906858f5c900eeb2fa5f723c1a3e78a Space151.lean
+95874544951ea8a3eddddbc75bba1336e2839d59ea7d12c4826173d3efd6c367 Simultaneous116.lean
+efde3b47bba19c63e502348c2c2aa1f048eb6aeda1e1ee279e6338c79107a8ad Pinned153.lean
+206a005d720fbb40bf3a5a238477ac00c9341dad49fca9679508fb2e479d08b4 Tree153.lean
+7f6fcabf7e472306456dcd7330e4ea8d6ae10c7109a73bb7c3d8abf45365d999 Window151.lean
+41d5240e24fc17b19f04a9ae78ba915e07708118208e72bd9cc43825af40dc24 Pinning116.lean
+893370eda1b855d9ab5cb4bdf0fc6589c37f36011d1fa694c74828339857254d Probe153.lean
+bcec2b991feac8619c08b9f92bde2dd81336f41e2d314488c77edfbd1e543bb4 Kernel151.lean
+4b29cc88ac11b858d994dd6ef6ea5bbc3f008a3282e0470b5501103ad96c94db Cut149.lean
+615996358cd8a6a543ea95353560fc1a07ba8d81c1fc51c78f1df21e575f5cf0 Library153.lean
+5ed40f4298cd8ddde719158415d7cfebd7785238e86531cd53c8bbe27c1ba627 Directions152.lean
+fbc341c80d9f2f934e73ea26749fbc29f714bcc3b042f720cd19ead6d60282c0 Lift151.lean
+2fc5cfcafdad09bad5f227556040e1ad8a20916d12c11c7a9082b4939c031a98 Rates149.lean
+eae80c96a2d5a6be79a6c8b0520c29c5becb161a4b043bfe5b24efcfd2e31144 Catalog153.lean
+970b42707c4e4b2e8964d2a53ce0f41e991257f55a9ad14f1d25838b789c0174 Flat153.lean
+1f8d37db8a284647830af42fef4d86d27d842120ee48c884ab87eda756890e6d Quotient152.lean
+8f4b1f453ddd2cb8978d1ab32fab3021042bdf68c5625290888a40dcaedbdf83 Folds151.lean
+e0c0df4e2830099916d6b647708838bd46487101ea80bc4e4b96d14331321f07 Ladder149.lean
+620702e355b019c27ed4366926ffc5a0b692829295318649635f6be67ffb6b49 Score153.lean
+23c612cff6f75d97538adcc1d1691eb2808616bbf52d7e504cbf22e7a2eb3936 Powers152.lean
+5e4d4d87f6d531c38921fc441952cd8571eb1b9162bda5c4bb7906e714332287 Adjust151.lean
+f29c018166ce5216d3d94b9c72858dda46bae605bc87d8f4c6396dc35d7e95c0 Whole149.lean
+6281fec9f806fa6882b6780c8fe74c52681caa1eafae8640aa9bd37f4ea2c2b7 Interpolation153.lean
+761c487fe42886d6a64506cc0732cc3a088908b8fc3879c375c3c49969c16d2a Difference152.lean
+c34f722c004129e8190158fdb9735ce07f4c1e0b402fbadc814fe958136ff659 Residual151.lean
+3d3136c2b70d75167b891297c78f9e02c56ac0a565bb82f5f4f17b5959a673ce All149.lean
+fe02f1f620a4f0dc6a577793a5ab0f8994369d5da24ec7232a9c72481252c645 Path153.lean
+a47704873558ba6611c5f5c4f710ff0f3e39aa9047969f117720c87847be6054 Paired151.lean
+79de04dfc153296f48c2a4f28259f10279eb90c9f2f8408a27b46665f513e14f Moving153.lean
+1b469be1fce52aff0be0a7ca4f4d2ffa0d7fd9c3e9ed45aba82ee14031485ed4 Directions151.lean
+49462b4ff68161a35397f855ebaceb00c2167eac864e286c2d29607edef731ee Propagate153.lean
+47e68d010a99a63306dced7b15053b7f7e2f4bec7b4ba5cca38b20235d92d16f Matching151.lean
+8f358dfd2a1fb9714f96d4745b37dc9a5f4a05fbf39b6880872235ad64a1f54b Return151.lean
+b16f14a5ec54dd7067b825dfa65db63cfe194f8f98d4139a7a6b5b1490559609 Cyclic151.lean
+99fcc27794d224683704955d2aff463b6c855f6bbcde371272628c8f832bbd9d Terminal151.lean
+34570efa46b4f364a41791ad5a307dee8f26306ae0daccc874fb63a9f0940ea7 Last151.lean
+8c61f3d2693c0bfc031c56c27d45a761330a73f961edc0115b1afe1f03430c5c Sheets152.lean
+31f33a237881792250eca28d91600cff6aa52aa43190257209d8aea83d65a50a NoJoint151.lean
+f72c8fc772b0130542eeced1a5a649687ebae4d62ac7a96206d38f5284aba9d8 Fit152.lean
+c87293c3854b4aa20ce0e778ec1b93b7c51e5a3fc87fceb660e8238e8448839a Atomic151.lean
+c47104f0e069b414014804718ca6060815833e97ddd33598bb19aa30c4205373 Groups152.lean
+ba1d51826aa8f0c32722df4318c856c9647cf7bf0e55d0f359f362c1eed85e1a Positive151.lean
+458c40d3f8315b991bb3d23449d0c6fbfec311680a5ef9a40c98378d1244d393 Bill152.lean
+790f491a3a188b012fe3675f3d2bd267d9f02236d8738456912a80cdf941ead0 Boxes152.lean
+67d6e57cca95a7636dbd63a051799057a79c517bdce3024e17259cf4473b7aa6 Link151.lean
+5e644392f15ade03168cd1afd78dcb3f7b57fc6d603766ce09d7945ba13f1597 Orbits152.lean
+0194a1b3057cf646ffbf92f53c65e088fce47405e41908b8b62791cdd0ecbf8a Layers152.lean
+e05430f405641eef95e8ee9f77e2cad13161262c94477e2f9679a6b8ed26f345 Rates151.lean
+1d57255909619c967ae3ea8ec41a09a4a9a2e1fd40eccc00259025b3113f7680 Active152.lean
+05173eeefaa0b12314fe7213e09295139fd83ea43d134f059d849a638e47e4fc Separate152.lean
+1bc11b77d4ab77f112e6c5bce639a40a68fa5b02a57075b8a8beb15df9b880b8 Step151.lean
+26628be48d66054305e5e68d6184953cc02ca3c7c418b1bfc7d18014c2a85604 Budget152.lean
+d21631b321251e2715a4ccfae750e931d8c2b78625d69768ab65a977f48816a8 Small151.lean
+90650f11768fe94f2671038dd1fb40be360131b5eea84faf41ed96485da3cc0f Trails152.lean
+d542874fed536d02e704b4a40985b9ab681c268e5cfac2ae66409ca4d4825902 Factor151.lean
+5a3def52609612a51e527248d0575ba5f7bbd48e54b3d01cd529ef6b1015d4ca Offsets152.lean
+6a380108ca6d46efd22e53bdb8c646359b6327d82c767da233c19c89e63780c8 Sizes151.lean
+1801c1e0d681495c387df6b61a2f20a4063e5acc4869d5a2408919ff162a43b4 Times152.lean
+afb78cb56030c2cf4bb2800b2b05515b23e93df03eaf050ed8b9c86f3f52e004 Pairs151.lean
+9d6162ddf26d4481c7915734ab9093dc4b8139be11f3970bcd7acbf4fa13877f Costs152.lean
+c60459a28701064ea68c6839449fe70577336735ae30110c95d4ef78c0080efd Through151.lean
+aa3be3cb6447be8c34e4c7b5b113f390a9bc32a244419f50e23101f1fdbd5b99 Zero152.lean
+a53b02c3f2862c25e4680b02bf8960e506a2ae36848fe76d1f3a18e87a75ba0e Connected151.lean
+550a10952c837568e5bd40ba0bbd141a3aa0b10ab57350ad3c6d79b239460fa4 Play152.lean
+3e07cea8b3eb46037a2096d873813a4615e3d9ba930f836025b56d414a0c30b3 All151.lean
+6eff9ae0fd6aa9461c3ec9591680e1a3652f55cad3d29576625565d218f0bae6 Physical152.lean
+acb76b0e88cc89ac512f00174e1a004d986038639899bd3e95bffe93ea7bdf92 Terminal153.lean
+9f7085104a999d16071c2731d6d33baf060cf73d1a4ee03e47cc71414b0ed31c Ever152.lean
+4dd1c8703b396c09ba4bf680846b0fc95a0fccb2bd9e4aa3253917d6b7789837 Scale152.lean
+2d443a8906dfaa3123c667e4b689c41fcfbe2c97ad98b3c314472936a859eb9c Theorem152.lean
+c2edeac663d4eae71a5f4becb500fa1ac7dcb9c24f08cccb85842bff4c4afb8a Frame153.lean
+5903c9e8cf9bb173c86c69715a05a61b1bd0602b2d49cfe6b32ba43f6d821575 Mix152.lean
+a2bf96651505721fec3d85e79c7d48a9e8310585639f62f98e1c1513abb5010f Presence153.lean
+847a6393e49cc0ffa1a1b6e81686d5987da4db375b578ab5f82c5ce293b8118f Gap152.lean
+60f8e7787181d56a071eb13c3d1d7bd99485731697555369ac23379fb573b1a3 Limits153.lean
+9917647c8ea19f99031560c818a010ca73dd0eb29402d0e3a598995b14205766 Early152.lean
+34da55bddc32d94e2099ac3a5f3a6d7a7e376fd4ef79ea766861e316d241f78f Forever153.lean
+1a03c1051bfb8b44b07437527bebcd3fcf4a9caaed3d0c402331a724fb00bb79 Regions152.lean
+d5f7435a76e07b0f56031803ec284d496517a6a953126e073f50c3436d2e3a29 Bridge153.lean
+38d81becad59a902d671289c2f14da63bf9e87dafb38524737fee0baba89dd86 Earlier153.lean
+12efb296c55a1d7f249d8c71bd1d396a19594d5ba858b8a7d4ca93bdc02f4842 All153.lean
+d324f039d1163d8f2257bb803e7b3e260705d5f7dfe3e3a752027aef09b3b535 Clash154.lean
+dbcab4e4ac2dd0ee0a11d017e422a8f4c6f7b9f220a635d68823614cbc9f35c7 Pin154.lean
+3c98ef7ce0feb36cbd7b007e1b22911e484f37443ed6201728be4ad03c686d3d Band154.lean
+a8b4f122ce26ff3f0950de768ec527afe89506ddb65a23bfd36396616b4b11f6 Propagate154.lean
+288a58c1107b529ea67bd0176d50092d1115b11e64a10ee01d0629b0f87d487d Cover154.lean
+d4cf0989b9797bc401541add6107c1b48af92d68704d529b4edcde0bf6e51c52 Star154.lean
+1510ee13d974ef5eee874bc20b95e228f44f5e2172c0f5eb850b09da78358844 Third154.lean
+a6640a425439184d67a749eea41c84894b93c0006dc7bd9d7051b87777870616 Redirect155.lean
+affbe773b1686d5b0b21e27eac5dd8ec76ad0a8d135a4225f89b4981962b1c7a RedirectDescent156.lean
+6c8ba61f16b99b1c6396b2c081828f8d41f9fb8bbedc8976f90a806050859505 RedirectSlots155.lean
+0c254fa77cc624fa18c43c7953094299d075824e4f1e63b19c83d93b3e0025b2 RedirectDensity156.lean
+61638018b5a247ff2ffdfb4fdc9affb22039fef46d9bcb369e652c822fb1173e RedirectCore155.lean
+7fe91710e9c185c7521c89eadba36d6c155b248b40d2f32436864e7352efb398 RedirectMany156.lean
+4b869e7e0c5aff273c8e30cbcfc69be116c7a58bc86ddc60a8ba63bb55a6c30e RedirectWindow155.lean
+7f98552e39c07ff2762d646016865ad051f76939ec4f95369af001afa7e78e9f RedirectMass155.lean
+974861f078a280b33dec26de299e16224b0b7c053639a0a0d5752324af1bd623 RedirectPressure155.lean
+079607070159b9afe81c71975fe34cb13c4a62c175b7c99546f319ceb60f39c1 RedirectSpan155.lean
+79c945072283c222c20995e92347b4026f36fd7e1e6a7ca7dcaeb9a08b11b83f RedirectDrop155.lean
+18d4fb723f5ab8577e2a07202b64a752d555c1865f0a9fc73fca8251737ed653 RedirectBudget155.lean
+2cb47b8773cee408bd41898329614bbb8ba2b0b2bea2bc5d4c7d5afe3fed0ba6 RedirectScale155.lean
+20262220dbb0840add220c9b5053d6ec7b37e14eb79296a87516ea4cfb5bf562 RedirectHole155.lean
+24023a60ff64928108b228da9d482d9e2dbc06a6180b1a255a41545186ac0bb2 RedirectEdge155.lean
+7af6c3aaca74d9aa7e5ac834f66d599b5044e285d3fe1743813a81047a80bddf RedirectBill155.lean
+c6cc9f42b43764ab7b6571d7a4e7b90ab7db418611ab10251dda341e5e3a4278 RedirectRoutes155.lean
+be2571c740e20b863847baffa4a9156ac195320664e60b69185561fbbf7b92ca RedirectDense155.lean
+738eba7fb3c3a1883f6c391f7e561cf7b7d17191031fa753b7a1d9fccb3a7a05 RedirectBarrier155.lean
+2a222f851add03baf2b00973beabb3c6a6212b36439e7a10b0f6007491271c5c RedirectStep156.lean
+3476f3f9a5d945a8ce2c2fc93dfb37125ec10b39ff827c2cf2ef4844a8ccf788 RedirectLift156.lean
+1e0f8f469c12f05f931a48335a05afff4b14ad7ebfdfc52e325798412abcb2c4 RedirectThin156.lean
+d5d275c4fd268e19b3169f24da98afca69336f569bdd469757e031593aa25931 Shield167.lean
+98bb74a977559ef1f164a950cc43d01e71c895c05fd82a1d7ad6dc29c692943d CostRows167.lean
+ea7408b2f7e2d50fa7e0125c9cc7287acd10faf8ec23e68d6525342a4259af47 TwoLoss169.lean
+207ba09eb34cec22277f2f7112800afdb35e95a500ee7a6b5f74478c9c4a6da8 EqualMass169.lean
+dcacb4673da542b26561b392501f7a62ffcf08b3d4a23bf742554d070364bd66 Quarter169.lean
+5535ac201489a1eaa56b570cce3389aa4e85dcf1715b6ecdbbef449a0337e0bc After174.lean
+8a9515d15cc7124678c0c82d4164e494359e568a28cba1f11af129c0a483c1a4 Blend174.lean
+765473c5ac08e422346e5d8c0a4b1e3089c768cf59d4ac02ae65717d5d3867c2 Marginals174.lean
+f06774e7fd51ff915d7df9f047df440a52aa08aebd1c33a7c822dbd1504a3017 FibreMass174.lean
+5c36acadf8df5ce6425f35588c80974e28cf771fab6a66e8bc069df89b72a62f Laws174.lean
+18b121f0045da8cd81b478027f4620fd5680d5a42fe708dcbe933f346ce66595 CorePrice195.lean
+af3b7131b7b384d26eb5eab7691dc3376a45fe8dfd60287094a27c7f09607a5b Rare195.lean
+6389a36b0681b08060db28ea503ade113107bd8f6a2f21ecf8c81b8d17653f8a Active195.lean
+8fec1905f19a54bf02a481c34bbaefee1175fc2989f4b13f9302bef1b9b3474e Pascal195.lean
+139501b4b4eeadb20986727bf70b1ae890a8f88f263b6cb9f923c2074db2832d MergeSets195.lean
+407d96eb2f62e16576ea91b9764d2f0fd198501d95d8317816bf1593e9b9fdfd Invoice195.lean
+49f9073708110ee8a1e51802d8484763193411114112c549c83936f17e77550e Cover195.lean
+86e51f53fdbf5bca77693d0b1d56adc870e52201377421ec192c1154a9fe3f0a Proportion195.lean
+a2f71deb7398ce80a2ccb8c6da1099b2e9a4809e575e92810e0029cc4db7e2ea Increment195.lean
+c0680f2fa1890ce2ebc8daff2a4bca79a849c948c142282380b6c83be4b7d8c1 Coefficient195.lean
+096588dc45da811da4abd3345196ac03f9fc4a08f10c85a18517e236c6e6e5fd Combine195.lean
+49ea1549e329df81960a4a74c1640331cd06c2aace26167cc95a77e74c845c44 Catch195.lean
+36c621f76fbd454d3f9ee63369a44ec1c76f1ef2d91c2d3dec7438661b060764 Capture195.lean
+5e6a302a4694922486f5468eb138c6c716fb4be70d6ef35e3214fea054018cf7 TailRate195.lean
+8617a97513029fac8c0948ac1cd9659137a61417670d3334b267ebf992056718 FloorCover195.lean
+32268be13ac04be3ae5f2e1c8c52bd0a862dc5da9e27cd1bb10141d099b3a5c5 Last195.lean
+b8c9ed0be7fa0b263f035151c7ffb28b57c693bb338ed4dc816fd80bc72cadce ProductPrice.lean
+0a6e133ea69bf3ea7d229da0260464bd5654ca2fff49a9aa17c52a4fe2ea9388 StepLedger.lean
+1af7437a7d892dc7481363bfb7f39f2ef24290b7c6ff1ceb5894f363c49eca7c ChainBudget.lean
+5a596b1cf1c3bc8e9e23c4bb16f23e545d61b4445a2dc5bd910f877429e5347e IntegerTransition.lean
+f7ec469b98f437a5430e272539b295097ddb5c3c7f10d0b0c86f9731be40e19e Selector.lean
+9ebbba6a094c52c919da544d25fca23bb2537d85155b277d0716de286918f916 DelayMachine.lean
+b309f4aed9d77b547de563def11abe9ba7b31dba57058a9fa6193bd5d328fe36 RouteMachine.lean
+56abcbe74f7ef241d26588d810d83a26b144a3e45e62987f4786edc76e5005c9 TestLottery.lean
+8488f81e9ab4cb5d720ba76597144197a1816de724520277a9e7b1e4a19f6a79 BinaryCover.lean
+b41490945bd5b59cad78e8470ba669014b64b27eedefc9b15391dced901d6df4 TestSchedule.lean
+0e9f9310f1d979715e1d063b55096add3988357712cc5fa3573b97ebe5078e5b Coins.lean
+671e910f91d1b7b1e558d55d5c52a2e8f8739408cd66439125bc3620a8fa4731 LocalEvents.lean
+cebafface0aa2888302f64f45b56c5ad682d38bb2eafe874f500a512f23126bc TwoPoint.lean
+26a62612ee0d8c5d5593c8728a47475ad8114d4ace1b60f166bad824a4e23f21 ScoreTail.lean
+33a6a889ccc10ef66af92ccdd581740ff7b196f4dfc28166527df0a303bfc12f CoverageBounds.lean
+02df2d9851433f367baff501a9867df3975e027f8ae105f257990949c35e2a22 SparsePaths.lean
+fec952133738e2074eb5548c339ead13255516d27c2399fc9bfffe2010614c6a EscapeProbability.lean
+81f94d39faed211bf978ab8212ef3c3ba1d8518e969161149b4c213ae1a66535 BadWords.lean
+02bf33118e2d6eb1a46427cd11182c782e049f766a577542fccb627d29e28cdb FiniteGap.lean
+00c10d6a306b488d1272e17dd1cd001d36e7fb5958a42e4282d35e503c9c8d39 CoefficientEstimate.lean
+d85f748292b4ccaded117da6f9e42832e4460b2b203bf40aab0c2f36a0f41f02 Subpower.lean
+5ea6fd547c768f088951a8f8a438392b14cb4fe61a229498dffa27818c251ab0 AllOrders.lean
+94b5bf7b8bf35c24cb98e1c22972e0347fb24952a17ef521907407c805b9c77c SmallFailure.lean
+838d27fd42ad00aa4ee312c6e263135693a15ed79166f8824e04d23379d15bff Sufficient.lean
+4ea14124e4695a0d25895d30d477ceb38bd7ddc3e39812547e0accdcfb146c31 TrialCount.lean
+6d8736de7d6d6617073ccb2c56cbb9677b7b2afcfcc077e3954f71931f28c2f9 FixedGroups.lean
+5bfff8e769308b6da2378ad18c8215b0e15f221bfd2df2c7f2fa172f9b8bc7e0 LogSizes.lean
+5573de9cedf496dce5dd6fb4f605ea13be1b1f84ae79f783f43ff6493f456683 GrowingGroups.lean
+71ce526e04c00d1505a658a8538b03104d5f6cfa012579ea13d7981372c152ff IndexBound.lean
+546b859474fae63e513e8a16b6f60883675d79b7056d765ce169ff868b2c1bf2 PowerScales.lean
+d1787371276f49616ad46e230d04c325bd05e3114250a707c3a57e9b63f29881 PowerBudget.lean
+23af96753d9c5655462ce995476fdedf12e9c72b03a405f5f21f905492bc4319 PowerGroups.lean
+2451541db32a0133154e571f50b278971da721617d135f97f6f80ccb316bc422 AllStates.lean
+2b7e764fae8839c1853c85ad2a220cb8c171ace1f26fc98f00ceeef4e09f4ae5 ShortNames.lean
+8725d77db2b67db3f3f6a79f127d9f7e50385ce4f945d0db568535d61d8614df CoverValues.lean
+2244c8f0a00ccd35590298f1f22ab1e102e7def3ace9e2ccdbf27714b3c7ca21 MinimumCover.lean
+bbfe1ebd9b8a8aaca7fb82e5d4ace9df372dbdfdded0dba0c09979ab6b3e1429 ResetGap.lean
+3c345400fbc8f234479602272ad7adba5fa2e9b2c39ab0fceb83976ac1c5d333 SharpRatios.lean
+6f77fdb9a58f60e55cf5da2157605a764e683b35b4356377db0fef35dcfaa1a0 TwoStepFamily.lean
+fb905786724c716721c2d832735607e434f8505590a5a1885ebd61d26c6c9b02 ExactExample.lean
+Cerny195.Play.Joint.reset.{uQ, uA, uI} {Q : Type uQ} {A : Type uA} {I : Type uI} [DecidableEq Q] [Fintype I]
+  {δ : A → Q → Q} {p : I → ℝ} {W : I → List A} {k : ℕ} [Fintype Q] (H : Cerny195.Play.Joint δ k p W) (hk : 2 ≤ k)
+  (kn : k ≤ Fintype.card Q) :
+  ∃ v,
+    (Cerny105.out δ v).card = 1 ∧
+      ↑v.length ≤
+        (Cerny195.Play.coeff k * Real.log ↑(Fintype.card Q) + 2 * ↑k * (1 - 1 / ↑(Fintype.card Q))) *
+          Cerny195.Play.bill p W
+'Cerny195.Play.Joint.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Play.Joint.reach.{uQ, uA, uI} {Q : Type uQ} {A : Type uA} {I : Type uI} [DecidableEq Q] [Fintype I]
+  {δ : A → Q → Q} {p : I → ℝ} {W : I → List A} [Fintype Q] {k : ℕ} [Nonempty Q] (H : Cerny195.Play.Joint δ (k + 1) p W)
+  (hk : 1 ≤ k) (kn : k + 1 ≤ Fintype.card Q) :
+  ∃ v, (Cerny105.out δ v).card = 1 ∧ ↑v.length ≤ Cerny195.Play.tailPrice k (Fintype.card Q - 1) * Cerny195.Play.bill p W
+'Cerny195.Play.Joint.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Play.Extra.reach.{uQ, uA, uI} {Q : Type uQ} {A : Type uA} {I : Type uI} [DecidableEq Q] [Fintype I]
+  {δ : A → Q → Q} {p : I → ℝ} {W : I → List A} [Fintype Q] {r k : ℕ} (M : Cerny106.Minimum δ r)
+  (H : Cerny195.Play.Extra δ r k p W) (hk : 1 ≤ k) :
+  ∃ v, (Cerny105.out δ v).card = r ∧ ↑v.length ≤ Cerny195.Play.tailPrice k (Fintype.card Q - r) * Cerny195.Play.bill p W
+'Cerny195.Play.Extra.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Play.Joint.staircase.{u_1, u_2, u_3} {k m s : ℕ} {R e : ℝ} {Q : Type u_1} {A : Type u_2} {I : Type u_3}
+  [Fintype Q] [DecidableEq Q] [Fintype I] {δ : A → Q → Q} {p : I → ℝ} {W : I → List A}
+  (H : Cerny195.Play.Joint δ (k + 1) p W) (hk : 1 ≤ k) (kn : k + 1 ≤ Fintype.card Q) (hs : s = Fintype.card Q - 1)
+  (rp : 0 < R) (rk : R ≤ ↑k) (m2 : 2 ≤ m) (nonneg : 0 ≤ e) (short : ↑s * R ^ (m + 1) < ↑k ^ (m + 1))
+  (transition : (1 - e) * ↑s ≤ ↑k ^ m) :
+  ∃ v, (Cerny105.out δ v).card = 1 ∧ ↑v.length ≤ (↑m + e + ↑s * Cerny195.Play.ticket R) * Cerny195.Play.bill p W
+'Cerny195.Play.Joint.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Play.cost_constant {k : ℕ} (hk : 1 ≤ k) : Cerny195.Play.coeff k ≤ 1 / (1 + Real.log ↑k)
+'Cerny195.Play.cost_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Play.fractional_log {k n : ℕ} (hk : 2 ≤ k) (kn : k ≤ n) :
+  Cerny195.Binary.Upper n k (1 + Real.log ↑n / Real.log ↑k)
+'Cerny195.Play.fractional_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Binary.connected.{u_1} {V : Type u_1} [DecidableEq V] {d L B : ℕ} [NeZero L] [NeZero B]
+  (m : Cerny195.Binary.Selector V d) (A : Finset V) (o : V) (dl : d < L) (hn : A.Nonempty) :
+  Cerny195.Binary.Strong (Cerny195.Binary.machine m A o)
+'Cerny195.Binary.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Binary.lottery_cover.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {d L B k : ℕ} {ρ : ℝ} [NeZero L]
+  [NeZero B] (m : Cerny195.Binary.Selector V d) (A : Finset V) (o : V) (dl : d < L) (db : d + 2 < B)
+  (kv : k ≤ Fintype.card V) (kp : 1 ≤ k) (rp : 0 < ρ) (c : Cerny195.Binary.Covers (Cerny195.Binary.address m L) A k ρ) :
+  Cerny195.Play.Joint (Cerny195.Binary.machine m A o) k (fun x => 1 / (ρ * ↑(Fintype.card V)))
+    (Cerny195.Binary.trial m L)
+'Cerny195.Binary.lottery_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Binary.fixed_fail.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {p ε : ℝ} {k : ℕ} {g : V → V → V}
+  (hp : Cerny195.Binary.Coin p) (row : ∀ (x : V), Function.Bijective (g x)) (hk : 1 ≤ k) (ep : 0 < ε) (eu : ε ≤ 1) :
+  (Cerny195.Binary.average p fun A => Cerny195.Binary.mark ¬Cerny195.Binary.Covers g A k (p ^ k - ε)) ≤
+    ↑(Fintype.card V) ^ k * Real.exp (-(ε ^ 2 / (4 * ↑k ^ 2)) * ↑(Fintype.card V))
+'Cerny195.Binary.fixed_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Binary.growing_fail.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {p : ℝ} {g : V → V → V}
+  (hp : Cerny195.Binary.Coin p) (hu : p < 1) (vp : 0 < Fintype.card V) (row : ∀ (x : V), Function.Bijective (g x))
+  (k : ℕ) :
+  (Cerny195.Binary.average p fun A => Cerny195.Binary.mark ¬Cerny195.Binary.Covers g A k (1 - 2 * ↑k * (1 - p))) ≤ 1 / 2
+'Cerny195.Binary.growing_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Binary.risk_bound.{u_1} {V : Type u_1} [DecidableEq V] [Fintype V] {d L B j : ℕ} [NeZero L] [NeZero B]
+  (m : Cerny195.Binary.Selector V d) (o : V) {p : ℝ} (hp : Cerny195.Binary.Coin p) :
+  (Cerny195.Binary.average p fun A => Cerny195.Binary.mark (Cerny195.Binary.Short m o L B j A)) ≤
+    Cerny195.Binary.risk (Fintype.card V) L j (1 - p)
+'Cerny195.Binary.risk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Binary.Shape.gap {n M d L B j k : ℕ} {p ρ : ℝ} (sz : Cerny195.Binary.Shape n M d L B k)
+  (hp : Cerny195.Binary.Coin p) (pr : 0 < ρ) (sparse : Cerny195.Binary.risk M L j (1 - p) < 1 / 2)
+  (dense :
+    ∀ (V : Type) [inst : DecidableEq V] [inst_1 : Fintype V] (f : V → V → V),
+      Fintype.card V = M →
+        (∀ (x : V), Function.Bijective (f x)) →
+          (Cerny195.Binary.average p fun A => Cerny195.Binary.mark ¬Cerny195.Binary.Covers f A k ρ) ≤ 1 / 2) :
+  Cerny195.Binary.Witness n k (Cerny195.Binary.ratio L d j ρ)
+'Cerny195.Binary.Shape.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.exact_size {Q A I : Type} [Fintype Q] [DecidableEq Q] [Fintype I] {δ : A → Q → Q} {p : I → ℝ}
+  {w : I → List A} {k : ℕ} (hk : 2 ≤ k) (kn : k ≤ Fintype.card Q) :
+  Cerny195.Play.Joint δ k p w ↔
+    (∀ (i : I), 0 ≤ p i) ∧
+      ∀ (S : Finset Q), S.card = k → 1 ≤ ∑ i, p i * if (Cerny105.go δ S (w i)).card = 1 then 1 else 0
+'Cerny195.Limit.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.attained {Q A : Type} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} (s : Cerny195.Limit.Sync δ) (k : ℕ) :
+  ∃ a ∈ Cerny195.Limit.box δ k, Cerny195.Limit.cost δ k = Cerny195.Play.bill a (Cerny195.Limit.shortName δ)
+'Cerny195.Limit.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.exact_endpoint {Q A : Type} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} (s : Cerny195.Limit.Sync δ)
+  (hn : 2 ≤ Fintype.card Q) : Cerny195.Limit.cost δ (Fintype.card Q) = ↑(Cerny195.Limit.shortest δ)
+'Cerny195.Limit.exact_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.cost_mono {Q A : Type} [Fintype Q] [DecidableEq Q] {δ : A → Q → Q} {k : ℕ} (s : Cerny195.Limit.Sync δ)
+  {m : ℕ} (km : k ≤ m) : Cerny195.Limit.cost δ k ≤ Cerny195.Limit.cost δ m
+'Cerny195.Limit.cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_endpoint {n : ℕ} (b : Bool) (hn : 2 ≤ n) : Cerny195.Limit.G b n n = 1
+'Cerny195.Limit.G_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_log {k n : ℕ} (b : Bool) (hk : 2 ≤ k) (kn : k ≤ n) :
+  Cerny195.Limit.G b n k ≤ 1 + Real.log ↑n / Real.log ↑k
+'Cerny195.Limit.G_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_fixed {k : ℕ} (b : Bool) (hk : 2 ≤ k) :
+  Filter.Tendsto (fun n => Cerny195.Limit.G b n k / Real.log ↑n) Filter.atTop (nhds (Cerny195.Play.coeff k))
+'Cerny195.Limit.G_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_growing {K : ℕ → ℕ} (b : Bool) (big : Filter.Tendsto K Filter.atTop Filter.atTop)
+  (rate : Filter.Tendsto (fun n => Real.log ↑(K n) / Real.log ↑n) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun n => Cerny195.Limit.G b n (K n) / (Real.log ↑n / Real.log ↑(K n))) Filter.atTop (nhds 1)
+'Cerny195.Limit.G_growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_power {K : ℕ → ℕ} {θ : ℝ} (b : Bool) (tp : 0 < θ) (tu : θ < 1)
+  (lead : Filter.Tendsto (fun n => ↑(K n) / ↑n ^ θ) Filter.atTop (nhds 1)) :
+  Filter.Tendsto (fun n => Cerny195.Limit.G b n (K n)) Filter.atTop (nhds ↑⌈1 / θ⌉₊)
+'Cerny195.Limit.G_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_floor {θ : ℝ} (b : Bool) (tp : 0 < θ) (tu : θ ≤ 1) :
+  Filter.Tendsto (fun n => Cerny195.Limit.G b n ⌊↑n ^ θ⌋₊) Filter.atTop (nhds ↑⌈1 / θ⌉₊)
+'Cerny195.Limit.G_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_ceil {θ : ℝ} (b : Bool) (tp : 0 < θ) (tu : θ ≤ 1) :
+  Filter.Tendsto (fun n => Cerny195.Limit.G b n ⌈↑n ^ θ⌉₊) Filter.atTop (nhds ↑⌈1 / θ⌉₊)
+'Cerny195.Limit.G_ceil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_half (b : Bool) : Filter.Tendsto (fun n => Cerny195.Limit.G b n ⌊↑n ^ (1 / 2)⌋₊) Filter.atTop (nhds 2)
+'Cerny195.Limit.G_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.G_below_half (b : Bool) :
+  Filter.Tendsto (fun n => Cerny195.Limit.G b n ⌊↑n ^ (49 / 100)⌋₊) Filter.atTop (nhds 3)
+'Cerny195.Limit.G_below_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.exception_strong {Q : Type} [DecidableEq Q] (σ : Q → Q) (x y : Q) :
+  ∃ w, Cerny104.run (Cerny195.Limit.exceptionMap σ) w x = y
+'Cerny195.Limit.exception_strong' does not depend on any axioms
+Cerny195.Limit.exception_exact {Q : Type} [DecidableEq Q] [Fintype Q] {σ : Q → Q} {k n : ℕ} (move : ∀ (x : Q), σ x ≠ x)
+  (num : Fintype.card Q = n) (hk : 2 ≤ k) (kn : k < n) :
+  Cerny195.Limit.shortest (Cerny195.Limit.exceptionMap σ) = 2 ∧
+    Cerny195.Limit.cost (Cerny195.Limit.exceptionMap σ) k = min 2 (↑n / ↑(n - k))
+'Cerny195.Limit.exception_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replayed Arithmetic151
+replayed Connected104
+replayed RedirectRows156
+replayed Exit104
+replayed RedirectSparse156
+replayed Reach105
+replayed RedirectPrices156
+replayed Curve123
+replayed Guard167
+replayed Minimum106
+replayed Radii110
+replayed Rows105
+replayed Suffix112
+replayed RedirectLabeled156
+replayed Prior123
+replayed Cuts106
+replayed Bipartite114
+replayed Common110
+replayed Links147
+replayed Columns114
+replayed Drop112
+replayed Peak123
+replayed Holes106
+replayed Orders114
+replayed Shell110
+replayed Components147
+replayed Variation123
+replayed Frankl114
+replayed Cascade110
+replayed Packing147
+replayed Trials123
+replayed Trace114
+replayed Selection110
+replayed Escape147
+replayed Simplex137
+replayed Inside114
+replayed Path110
+replayed Average149
+replayed Separate137
+replayed Calm114
+replayed Schedule110
+replayed Cancel149
+replayed Pure195
+replayed Labels114
+replayed Payment110
+replayed Mixing149
+replayed Market195
+replayed Slack114
+replayed Scale110
+replayed Tests149
+replayed Spend195
+replayed Count114
+replayed Finite110
+replayed Batch167
+replayed Powers149
+replayed Sites195
+replayed Singles114
+replayed Rank110
+replayed CommonMean167
+replayed Maximum149
+replayed Quote195
+replayed Thresholds114
+replayed Split110
+replayed Columns149
+replayed Pressure116
+replayed Combine110
+replayed Degrees150
+replayed Overlap149
+replayed Thin116
+replayed Restrict110
+replayed Erasure149
+replayed Route151
+replayed Chain116
+replayed Universal110
+replayed Omitted149
+replayed Traces151
+replayed Payment116
+replayed Asymptotic110
+replayed Peeling149
+replayed Access151
+replayed Fork151
+replayed Common116
+replayed Game152
+replayed Square151
+replayed Transport116
+replayed Roots153
+replayed Space151
+replayed Simultaneous116
+replayed Pinned153
+replayed Tree153
+replayed Window151
+replayed Pinning116
+replayed Probe153
+replayed Kernel151
+replayed Cut149
+replayed Library153
+replayed Directions152
+replayed Lift151
+replayed Rates149
+replayed Catalog153
+replayed Flat153
+replayed Quotient152
+replayed Folds151
+replayed Ladder149
+replayed Score153
+replayed Powers152
+replayed Adjust151
+replayed Whole149
+replayed Interpolation153
+replayed Difference152
+replayed Residual151
+replayed All149
+replayed Path153
+replayed Paired151
+replayed Moving153
+replayed Directions151
+replayed Propagate153
+replayed Matching151
+replayed Return151
+replayed Cyclic151
+replayed Terminal151
+replayed Last151
+replayed Sheets152
+replayed NoJoint151
+replayed Fit152
+replayed Atomic151
+replayed Groups152
+replayed Positive151
+replayed Bill152
+replayed Boxes152
+replayed Link151
+replayed Orbits152
+replayed Layers152
+replayed Rates151
+replayed Active152
+replayed Separate152
+replayed Step151
+replayed Budget152
+replayed Small151
+replayed Trails152
+replayed Factor151
+replayed Offsets152
+replayed Sizes151
+replayed Times152
+replayed Pairs151
+replayed Costs152
+replayed Through151
+replayed Zero152
+replayed Connected151
+replayed Play152
+replayed All151
+replayed Physical152
+replayed Terminal153
+replayed Ever152
+replayed Scale152
+replayed Theorem152
+replayed Frame153
+replayed Mix152
+replayed Presence153
+replayed Gap152
+replayed Limits153
+replayed Early152
+replayed Forever153
+replayed Regions152
+replayed Bridge153
+replayed Earlier153
+replayed All153
+replayed Clash154
+replayed Pin154
+replayed Band154
+replayed Propagate154
+replayed Cover154
+replayed Star154
+replayed Third154
+replayed Redirect155
+replayed RedirectDescent156
+replayed RedirectSlots155
+replayed RedirectDensity156
+replayed RedirectCore155
+replayed RedirectMany156
+replayed RedirectWindow155
+replayed RedirectMass155
+replayed RedirectPressure155
+replayed RedirectSpan155
+replayed RedirectDrop155
+replayed RedirectBudget155
+replayed RedirectScale155
+replayed RedirectHole155
+replayed RedirectEdge155
+replayed RedirectBill155
+replayed RedirectRoutes155
+replayed RedirectDense155
+replayed RedirectBarrier155
+replayed RedirectStep156
+replayed RedirectLift156
+replayed RedirectThin156
+replayed Shield167
+replayed CostRows167
+replayed TwoLoss169
+replayed EqualMass169
+replayed Quarter169
+replayed After174
+replayed Blend174
+replayed Marginals174
+replayed FibreMass174
+replayed Laws174
+replayed CorePrice195
+replayed Rare195
+replayed Active195
+replayed Pascal195
+replayed MergeSets195
+replayed Invoice195
+replayed Cover195
+replayed Proportion195
+replayed Increment195
+replayed Coefficient195
+replayed Combine195
+replayed Catch195
+replayed Capture195
+replayed TailRate195
+replayed FloorCover195
+replayed Last195
+replayed ProductPrice
+replayed StepLedger
+replayed ChainBudget
+replayed IntegerTransition
+replayed Selector
+replayed DelayMachine
+replayed RouteMachine
+replayed TestLottery
+replayed BinaryCover
+replayed TestSchedule
+replayed Coins
+replayed LocalEvents
+replayed TwoPoint
+replayed ScoreTail
+replayed CoverageBounds
+replayed SparsePaths
+replayed EscapeProbability
+replayed BadWords
+replayed FiniteGap
+replayed CoefficientEstimate
+replayed Subpower
+replayed AllOrders
+replayed SmallFailure
+replayed Sufficient
+replayed TrialCount
+replayed FixedGroups
+replayed LogSizes
+replayed GrowingGroups
+replayed IndexBound
+replayed PowerScales
+replayed PowerBudget
+replayed PowerGroups
+replayed AllStates
+replayed ShortNames
+replayed CoverValues
+replayed MinimumCover
+replayed ResetGap
+replayed SharpRatios
+replayed TwoStepFamily
+replayed ExactExample
+Kernel replay complete for 262 local modules.

@@ -1,0 +1,12 @@
+n = 2 ordered pairs, synchronizing, strongly connected synchronizing: 16 12 6
+exact maxima of T/F_k: (2, 'all') = 1, (2, 'strong') = 1
+distinct primal-dual checks: 1
+n = 3 ordered pairs, synchronizing, strongly connected synchronizing: 729 549 240
+exact maxima of T/F_k: (2, 'all') = 1, (2, 'strong') = 1, (3, 'all') = 1, (3, 'strong') = 1
+distinct primal-dual checks: 22
+n = 4 ordered pairs, synchronizing, strongly connected synchronizing: 65536 51520 18648
+exact maxima of T/F_k: (2, 'all') = 1, (2, 'strong') = 1, (3, 'all') = 1, (3, 'strong') = 1, (4, 'all') = 1, (4, 'strong') = 1
+distinct primal-dual checks: 871
+Two-step family with cyclic successor: all 2 <= k < n <= 8 passed
+Binary counters checked: 330 short-word lower certificates: 404 nonempty joint covers: 268
+All independent finite checks passed.
