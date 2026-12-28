@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three-query linear locally decodable codes of subexponential length over every field},pdfauthor={Xinping Su}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\sspace}{\mathcal S}
+\newcommand{\logf}{\ell}
+\newcommand{\set}[1]{\{1,\ldots,#1\}}
+\DeclareMathOperator{\spanof}{span}
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\begin{center}
+{\LARGE Three-query linear locally decodable codes\\[3pt]
+of subexponential length over every field\par}
+\vspace{.75em}
+{\large Xinping Su}\\[3pt]
+Independent researcher, Wuhan, China\\[2pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+28 December 2026
+\end{center}
+\begin{abstract}
+Efremenko asked whether three queries suffice for linear local decoding over the complex numbers with subexponential block length. For every message dimension $k>16$ we construct one zero-one generator matrix that works over every field. Its block length $N$ satisfies $\log\log N=O(\sqrt{\log k\log\log k})$. For each message coordinate there are $N/8$ disjoint triples of columns whose signed sum is the corresponding unit vector over the integers. The same nonadaptive decoder recovers the requested symbol with probability at least $3/4$ after at most $N/32$ arbitrary symbol errors. Two prime-power tests identify the target row. Permutations of a binary tree with sixteen leaves turn those tests into an integer identity while preserving small spaces of functions. The construction and bounds are formalized in Lean.
+\end{abstract}
+\noindent\textbf{Keywords.} Locally decodable codes, three queries, characteristic zero, set systems.\\
+\textbf{MSC 2020.} 94B05, 94B35, 94B65.
+
+\section{Introduction}
+A receiver wants one coordinate $x_j$ of a message $x\in F^k$, where $F$ is a field. The receiver has access to an encoded word in $F^N$, but an adversary may have changed a constant fraction of its symbols. A linear locally decodable code (LDC) consists of an injective linear encoding and a randomized procedure that recovers $x_j$ with high probability for every message, every allowed corruption and every $j$. One query reads one field element. A nonadaptive procedure chooses all its positions before seeing their contents.
+
+In Section 5.1 of his thesis, Efremenko~\cite[pp.~39--40]{thesis} asked whether linear LDCs over $\CC$ can have subexponential length with only three queries. The distinction between three and four arises even for two simple tests. If a pair of bits $(a,b)$ vanishes exactly at the desired row, the expression $1-a-b+ab$ isolates it. The challenge is to recover the same value with only three reads, using one short list of columns shared by all targets. We give a positive answer by constructing the recovery equations over $\ZZ$.
+
+Write $[k]=\set{k}$, let $e_j$ be the $j$th standard column and write $G_q$ for column $q$ of $G$. Put $\logf(t)=\lfloor\log_2 t\rfloor$ for $t\ge1$.
+
+\begin{theorem}\label{thm:main}
+For every integer $k>16$ there exist positive integers $m,N$ with $N=8m$, an integer $A\ge0$, and a matrix $G\in\{0,1\}^{k\times N}$ such that
+\[
+ N\le 2^{2^A},\qquad A^2\le 307328\,\logf(k)\,\logf(\logf(k)).
+\]
+For every $j\in[k]$ there are $m$ ordered triples $(q_0,q_1,q_2)$ of column positions, all $3m$ positions distinct for this $j$, satisfying
+\begin{equation}\label{eq:identity}
+                   G_{q_0}-G_{q_1}-G_{q_2}=e_j\qquad\text{in }\ZZ^k.
+\end{equation}
+For every field $F$ the map $x\mapsto xG$ over $F$ is injective. Reading a uniformly chosen triple and returning $y_{q_0}-y_{q_1}-y_{q_2}$ recovers $x_j$ with probability at least $1-8\delta$ for each received word $y$ at Hamming distance at most $\delta N$ from $xG$. In particular the success probability is at least $3/4$ for $\delta=1/32$.
+\end{theorem}
+
+The order of the quantifiers matters. The matrix and the query positions work simultaneously over all fields. Section~\ref{sec:decode} proves the corresponding additive statement for abelian groups and a variant with a fixed number of unbiased random bits. The bound gives $\log N=k^{o(1)}$ and in particular $\log N=o(k)$. We recover an original message symbol. Local correction would require recovering an arbitrary coordinate of the encoded word.
+
+\subsection*{Comparison with earlier work}
+Grolmusz~\cite{gro} used modular intersection tests to build large set systems. Efremenko~\cite{efr} used matching vectors to obtain unconditional three-query subexponential length in positive characteristic. In the two-factor construction, the general decoding argument gives four queries. The three-term example in~\cite[Example 2.2.11]{thesis} uses a field of characteristic two. Dvir, Gopalan and Yekhanin~\cite[Section 5.1]{dgy} discuss the passage to characteristic zero for matching-vector codes. The step that would save the fourth query is precisely the issue raised in~\cite[Section 5.1]{thesis}.
+
+Ghasemi and Kopparty~\cite[Proposition C.1]{gk} prove that a complex function on a product of two cyclic groups of coprime orders that equals the point mass at $(0,0)$ on $\{0,1\}^2$ needs at least four Fourier characters. Our three terms are entries at transformed indices. Each entry is a test whose dependence on the controls can involve many Fourier characters. The two permutations used to implement the tests do not commute.
+
+For binary messages and binary symbols, Ball, Podolskii and Prior~\cite{bpp} and Bhattacharyya~\cite{bh} obtain shorter lengths. In particular, the binary linear construction of~\cite{bh} has $\log\log N=O((\log\log k)^2)$ and uses XOR recovery. Our contribution concerns the alphabet and the integer identity. In the stronger local correction model, Dvir~\cite[Theorem 1.2]{dv} gives a three-query bound $\exp(O(k\log k))$ in characteristic zero. Stade~\cite{sta} gives length $(5k)^k$ for three-query correction over arbitrary fields and additive groups. These bounds concern a different recovery requirement.
+
+\subsection*{Proof strategy}
+We build a table with three columns of tests. On each nontarget row, exactly one test succeeds. On the target row, a positive fraction of the choices make all three fail. Complementing the first column and subtracting the other two then gives~\eqref{eq:identity}. Two constraints remain. The same list of columns must serve every $j$, and a small set of corruptions must spoil few choices. A triangular action on four bits meets both constraints. Its first bit is cheap to change, and each successive bit costs at most the sum of the earlier costs plus one. The action therefore permutes a small family of masks. Its injectivity translates the fraction of good masks into disjoint triples.
+
+\section{The three tests}\label{sec:gate}
+Let $E=\{0,1\}^4$, written as the integers $0,\ldots,15$ in binary, most significant bit first. Use $t\in\FF_3=\{0,1,2\}$ for the three slots. Our aim is to make the number of successful slots the number of solutions of a linear equation in $t$ over $\FF_3$. We want its slope to vanish only at the target and then only on selected leaves. The following table defines a colour $f:E\to\FF_3$, a bit $d:E\to\{0,1\}$ and permutations $P_t$ of $E$, with $P_0$ the identity.
+\begin{center}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+$x$ &0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\midrule
+$f(x)$ &0&1&0&2&0&1&0&2&0&0&1&2&0&2&0&1\\
+$d(x)$ &0&0&0&0&0&1&1&1&0&1&1&1&0&1&1&1\\
+$P_1(x)$ &14&15&12&13&8&9&11&10&2&3&0&1&4&5&7&6\\
+$P_2(x)$ &0&1&2&3&6&7&5&4&14&15&13&12&8&9&10&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two properties of the table drive the proof. First,
+\begin{equation}\label{eq:colour}
+                f(P_t x)= f(x)-t d(x) \quad\text{in }\FF_3.
+\end{equation}
+Second, each $P_t$ permutes the blocks with a prescribed prefix length, for each length from zero to four. Equation~\eqref{eq:colour} follows by checking the sixteen columns for each $t$. For the second property, group the entries in consecutive blocks of size $1,2,4,8,16$. The image of each block is an aligned block of the same size. Thus $P_t^{-1}$ acts on bit $r$ by
+\begin{equation}\label{eq:tree}
+ (P_t^{-1}x)_r=x_r+B_{t,r}(x_1,\ldots,x_{r-1})\quad\text{in }\FF_2.
+\end{equation}
+Indeed, at each prefix the two possible next bits are either preserved or interchanged. This is the action on leaves of an automorphism of the rooted binary tree. The two permutations do not commute, since $P_1P_2(0)=14$ and $P_2P_1(0)=10$.
+
+For $(x,y)\in E\times\FF_3$ put
+\[
+             D_t(x,y)=\one\{y+f(P_t x)=2t\}.
+\]
+The next lemma gives the precise effect of two control bits on these tests.
+
+\begin{lemma}\label{lem:gate}
+For $a,b\in\{0,1\}$ set
+\[
+          S_{a,b}(x,y)=\sum_{t\in\FF_3}D_t(P_t^{-a}x,y+tb),
+\]
+with the sum in $\ZZ$. If $(a,b)\ne(0,0)$, then $S_{a,b}=1$ everywhere. For $(a,b)=(0,0)$ the sum is zero on exactly the $18$ pairs in
+\[
+                 U=\{(x,y):d(x)=1,\ y+f(x)\ne0\}.
+\]
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:colour} the successful slots are the solutions of
+\[
+             (2-b+(1-a)d(x))t=y+f(x)\quad\text{in }\FF_3.
+\]
+The coefficient vanishes precisely when $a=b=0$ and $d(x)=1$. Otherwise the equation has a unique solution. With zero coefficient there are either three solutions or none. Nine entries have $d(x)=1$, and two choices of $y$ at each give no solution.
+\end{proof}
+
+\section{Sharing columns among all message coordinates}\label{sec:mask}
+Suppose we have two lists of functions on $[k]$. The first has $p$ functions with values in $\FF_2$ and the second has $q$ functions with values in $\FF_3$. Each list contains the constant one. Let $V_1$ and $W$ be their respective linear spans over the indicated fields. Assume that for every $j\in[k]$ there are functions
+\begin{equation}\label{eq:control}
+ a_j\in V_1,\qquad b_j\in W,\qquad
+ (a_j(i),b_j(i))=(0,0)\ \Longleftrightarrow\ i=j,
+\end{equation}
+where $b_j$ takes only the values $0,1$. We identify each control value with the corresponding integer when using it as an exponent.
+
+\begin{proposition}\label{prop:masks}
+Under~\eqref{eq:control}, a zero-one matrix with $N=8m$ and the $m$ disjoint recovery triples of~\eqref{eq:identity} exists with
+\[
+                   0<N\le 144\cdot 2^{p+p^2+p^4+p^8}\,3^q.
+\]
+\end{proposition}
+\begin{proof}
+For $1\le r\le4$ let $V_r$ be spanned by all pointwise products of $2^{r-1}$ members of the first list, with repetitions allowed. These spaces are nested because the list contains one. A mask $H$ assigns to every row $i$ a pair in $E\times\FF_3$. Allow the four bits to range independently over $V_1,V_2,V_3,V_4$, in order, and the last coordinate over $W$. The set $\hh$ of distinct masks satisfies
+\[
+        1\le|\hh|\le \prod_{r=1}^4 2^{p^{2^{r-1}}}\cdot 3^q.
+\]
+This counts functions by their possible coefficient lists and needs no linear independence.
+
+A state $\sigma=(c,H)\in\sspace=(E\times\FF_3)\times\hh$ has visible value
+$z_i(\sigma)=c+H(i)$ at row $i$. Here addition on $E$ is bitwise addition modulo two. The separate offset $c$ makes all $48$ values equally frequent at every row, even with $H$ fixed. For a target $j$ and slot $t$ keep $c$ fixed and prescribe a new state $T_{j,t}\sigma$ by
+\begin{equation}\label{eq:move}
+ z_i(T_{j,t}\sigma)=\big(P_t^{-a_j(i)}x_i,\ y_i+t b_j(i)\big),
+ \qquad (x_i,y_i)=z_i(\sigma).
+\end{equation}
+
+We verify that subtracting $c$ from these new values gives an allowed mask. The ternary component stays in $W$. By~\eqref{eq:tree}, the change in bit $r$ is
+\[
+            a_j(i) B_{t,r}\big((x_i)_1,\ldots,(x_i)_{r-1}\big).
+\]
+Every Boolean function of $r-1$ bits has a multilinear expression over $\FF_2$, obtained by adding the indicators of the inputs where it is one. A monomial in this change uses the control and at most one copy of each earlier visible bit. The latter belong to their assigned spaces since constants are available. Expanding the monomial uses products of at most
+\[
+                    1+\sum_{l=1}^{r-1}2^{l-1}=2^{r-1}
+\]
+generators. We may pad shorter products with ones. Thus the change lies in $V_r$. This is where the prefix property saves space. For fixed $j,t$ the transformation is injective, since it keeps $c$ and acts by a bijection on every visible pair. It therefore permutes $\sspace$.
+
+Index the columns by $(\sigma,t)\in\sspace\times\FF_3$, and put
+\[
+ G_{i,(\sigma,t)}=
+ \begin{cases}
+   1-D_0(z_i(\sigma)) & t=0,\\
+   D_t(z_i(\sigma)) & t=1,2.
+ \end{cases}
+\]
+This definition is independent of $j$. Equal columns at different positions are allowed. To read coordinate $j$, use each state $\sigma$ with $z_j(\sigma)\in U$ once, taking the triple
+\[
+          \big((T_{j,0}\sigma,0),\ (T_{j,1}\sigma,1),\ (T_{j,2}\sigma,2)\big).
+\]
+There are $m=18|\hh|$ such states and $N=3\cdot48|\hh|=8m$ positions. The slot distinguishes different terms, and injectivity distinguishes different states in each slot. In row $i$ the signed sum is $1-S_{a_j(i),b_j(i)}(z_i(\sigma))$. Lemma~\ref{lem:gate} makes this zero for $i\ne j$ and one for $i=j$, as required.
+\end{proof}
+
+\section{Separating the rows with prime powers}\label{sec:slice}
+We now supply the controls. The point of using two relatively prime moduli is that each test can use subsets much smaller than the sets indexing the rows.
+
+\begin{lemma}\label{lem:period}
+For a prime $\lambda$, a power $P=\lambda^u$ with $u\ge1$, and an integer $z\ge0$,
+\[
+                  \binom z{P-1}\equiv\one\{P\mid z+1\}\pmod\lambda .
+\]
+\end{lemma}
+\begin{proof}
+Write $z=LP+w$ with $0\le w<P$. Over $\FF_\lambda$ we have
+$(1+X)^z=(1+X^P)^L(1+X)^w$ by iterating the Frobenius map. The coefficient of $X^{P-1}$ is one if $w=P-1$ and zero otherwise.
+\end{proof}
+
+\begin{proposition}\label{prop:slice}
+Take $A_2=2^u$ and $A_3=3^v$ with $u,v\ge1$. Set $h=A_2A_3-1$. For $D\ge h$ and $1\le k\le\binom Dh$, Proposition~\ref{prop:masks} applies with
+\[
+                p=1+\binom D{A_2-1},\qquad q=1+\binom D{A_3-1}.
+\]
+\end{proposition}
+\begin{proof}
+Choose distinct $h$-subsets $J_1,\ldots,J_k$ of $[D]$. For each prime $\lambda=2,3$ take the constant one and the functions $i\mapsto\one\{R\subseteq J_i\}$ for all $(A_\lambda-1)$-subsets $R$ of $[D]$. If $z=|J_i\cap J_j|$, then
+\[
+          1-\binom z{A_\lambda-1}
+          = 1-\sum_{\substack{R\subseteq J_j\\|R|=A_\lambda-1}}\one\{R\subseteq J_i\}
+          \quad\text{in }\FF_\lambda.
+\]
+Use the function on the left for $a_j$ at $\lambda=2$ and $b_j$ at $\lambda=3$. Lemma~\ref{lem:period} shows that both are bit-valued. They vanish together precisely when $A_2 A_3$ divides $z+1$. Since $1\le z+1\le h+1=A_2A_3$, this forces $z=h$, equivalent to $i=j$.
+\end{proof}
+
+\paragraph{A single recovery equation.}
+Take $A_2=2$, $A_3=3$ and $D=8$. Use the rows $12345$, $12678$, $12367$, $12346$, where the digits list the elements of a set. For target $j=1$ the intersection sizes are $5,2,3,4$. Take the zero mask and offset $(5,0)\in U$. The three selected columns, displayed together, are
+\[
+         \begin{pmatrix}1&0&0\\1&0&1\\1&0&1\\1&1&0\end{pmatrix}.
+\]
+The last three rows exhibit all three nonzero control pairs. Subtracting the last two columns from the first leaves $e_1$.
+
+\section{Choosing the scale}\label{sec:length}
+Let $r\ge1$ be an integer and put $s=2^r$. We choose
+\[
+ A_2=2s,\qquad A_3=3^{\lceil\log_3 s\rceil},\qquad
+ h=A_2A_3-1,\qquad D=s^8,\qquad g(r)=rs^2.
+\]
+Since $s\le A_3<3s$, we have $s^2\le h\le 6s^2$. Also $6(s+1)\le s^6$ for $s\ge2$, so $h(s+1)\le D$. It follows that
+\[
+   \binom Dh=\prod_{l=0}^{h-1}\frac{D-l}{h-l}
+     \ge (D/h)^h\ge s^h\ge 2^{g(r)}.
+\]
+Hence this scale covers every dimension $k\le2^{g(r)}$.
+
+Both list sizes in Proposition~\ref{prop:slice} are at most $B=D^{3s}$, since the subset sizes are at most $3s-1$ and $1+D^{3s-1}\le D^{3s}$. By Proposition~\ref{prop:masks},
+\[
+ \log_2 N \le 8+4B^8+2B
+       \le 16B^8=2^{4+192rs}\le 2^{196rs}.
+\]
+The gap between the two exponents is decisive. The row count uses subsets of size proportional to $s^2$, while each list uses subsets of size at most $3s$. The fixed depth of the tree costs only a constant power of the list size.
+
+Now take the least positive $r$ with $k\le 2^{g(r)}$. Since $k>16$ we have $r\ge2$. Thus $g(r-1)\le\logf(k)$ and
+\[
+ \frac{g(r)}{g(r-1)}=\frac{4r}{r-1}\le 8,\qquad
+ 2^r\le (r-1)2^{2r-2}=g(r-1).
+\]
+In particular $r\le\logf(\logf(k))$. With $A=196rs$ this gives
+\[
+       A^2=196^2 r g(r)\le307328\,\logf(k)\,\logf(\logf(k)).
+\]
+This proves the numerical bounds in Theorem~\ref{thm:main}. Since $A/\log_2 k\to0$, for every fixed positive integer $d$ and all large enough $k$ we have $N\le2^e$ with $e=2^A$ and $e^d\le k$.
+
+\section{Decoding and distance}\label{sec:decode}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Let $M$ be an additive abelian group and let $x\in M^k$. For a position $q$, encode by
+\[
+                     C(x)_q=\sum_{i=1}^k G_{iq}x_i,
+\]
+where integers act by repeated addition and inverses. By~\eqref{eq:identity} the signed sum of the three symbols in any triple for $j$ equals $x_j$. If $x,z$ differ at $j$, their encodings must disagree somewhere in every one of the $m$ disjoint triples for $j$. Hence their Hamming distance is at least $m=N/8$. In particular the map is injective, and over a field $F$ the formula defines an $F$-linear map.
+
+For a received word $y$ with $f$ changed positions, at most $f$ triples for $j$ meet a changed position. Every other triple returns $x_j$. Thus the failure probability for a uniform triple is at most $f/m=8f/N$. Taking $f\le\delta N$ gives the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:bits}
+With $\lceil\log_2 m\rceil+2$ independent fair bits, three nonadaptive queries suffice for success probability at least $3/4$ whenever $40f\le N$. This holds over every additive abelian group.
+\end{corollary}
+\begin{proof}
+Number the triples from $0$ to $m-1$. Use the bits to choose a uniform integer in $[0,L-1]$ with $L=2^{\lceil\log_2 m\rceil+2}$, and reduce it modulo $m$. Each residue occurs at most $\lfloor L/m\rfloor+1$ times. Since $L\ge4m$ and $5f\le m$, at most
+\[
+                f(\lfloor L/m\rfloor+1)\le (L+m)/5\le L/4
+\]
+of the bit strings can give an incorrect symbol.
+\end{proof}
+
+The query distribution depends only on $j$ and the chosen code. To enumerate the triples one can choose bases for the five spans by elimination, list the masks by basis coefficients, and, for each mask $H$, use the $18$ offsets $c=u-H(j)$ for $u\in U$. Equation~\eqref{eq:move} determines the positions. The theorem bounds the number of symbols read. It does not assert a polylogarithmic running time for computing their addresses or a uniform marginal distribution for each query.
+
+\section*{Formal verification and availability}
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/51a5778337230fc8797674e66aaa54d3520a75d0/integer-three-query-codes/code}{Lean 4 source and verification script} use integer counts for the probability estimates. In namespace \texttt{ThreeRead}, \texttt{integer\_designs} gives the finite construction of Proposition~\ref{prop:slice} with its length bound. The theorem \texttt{integer\_ldc} states the matrix identity, disjointness, field-linear encoding and $1/32$ guarantee. The cardinality bound in \texttt{Design.charge} gives the full error tradeoff. Theorems \texttt{group\_code} and \texttt{subexp\_three\_queries} give the additive-group and asymptotic conclusions, respectively. The finite tests are verified by reduction in Lean. The separate Python checks illustrate the table and are independent of the logical proof.
+
+\paragraph{Author statement.} OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed and understood the problem and the main theorem statement. The detailed proofs and the Lean source have not been reviewed by a human.
+
+\newpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{thesis} K.~Efremenko.
+\href{https://www.cs.tau.ac.il/~amnon/Students/klim.efremenko.thesis.pdf\#page=49}{A theory of locally decodable codes}.
+Ph.D. thesis, Tel Aviv University, 2012. See Definition 2.1.1, Example 2.2.11 and Section 5.1.
+
+\bibitem{gro} V.~Grolmusz.
+\href{https://doi.org/10.1007/s004930070032}{Superpolynomial size set-systems with restricted intersections mod 6 and explicit Ramsey graphs}.
+\emph{Combinatorica} \textbf{20} (2000), 71--85.
+
+\bibitem{efr} K.~Efremenko.
+\href{https://doi.org/10.1137/090772721}{3-query locally decodable codes of subexponential length}.
+\emph{SIAM J. Comput.} \textbf{41} (2012), 1694--1703.
+
+\bibitem{dgy} Z.~Dvir, P.~Gopalan and S.~Yekhanin.
+\href{https://doi.org/10.1137/100804322}{Matching vector codes}.
+\emph{SIAM J. Comput.} \textbf{40} (2011), 1154--1178.
+\href{https://www.cs.princeton.edu/~zdvir/papers/DvirGopalanYekhanin10.pdf\#page=14}{Preprint, Section 5.1}.
+
+\bibitem{gk} F.~Ghasemi and S.~Kopparty.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.68}{Fourier sparsity of delta functions and matching vector PIRs}.
+In \emph{ITCS 2026}, LIPIcs \textbf{362}, Article 68.
+\href{https://arxiv.org/pdf/2512.09941\#page=19}{Proposition C.1}.
+
+\bibitem{bpp} M.~Ball, V.~Podolskii and M.~Prior.
+Quasipolynomial-size private simultaneous messages, improved PIR and LDC.
+\href{https://arxiv.org/abs/2612.15483}{arXiv:2612.15483}, 2026.
+
+\bibitem{bh} A.~Bhattacharyya.
+Improved bounds for binary linear 3-query locally decodable codes.
+\href{https://hexagonmath.org/2612.01538v1}{Hexagon 2612.01538v1}, 2026.
+
+\bibitem{dv} Z.~Dvir. Constant query LCCs over the reals.
+\href{https://arxiv.org/abs/2611.13281}{arXiv:2611.13281}, 2026.
+
+\bibitem{sta} J.~Stade. A simple 3-query locally correctable linear code over arbitrary fields.
+\href{https://arxiv.org/abs/2612.07561}{arXiv:2612.07561}, 2026.
+\end{thebibliography}
+\end{document}
