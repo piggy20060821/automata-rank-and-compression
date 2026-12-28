@@ -1,10 +1,52 @@
-# Rank and compression in finite automata
+# Finite automata and locally decodable codes
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-These nine preprints study the images of words in finite automata, from the rank of a transformation to the fate of a single state. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+This collection contains thirteen preprints on finite automata and one on locally decodable codes. Each entry links the paper to its mathematical statements in Lean. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
 
 The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below identify each paper and the precise scope of its Lean proofs.
+
+## Five preprints of 28 December 2026
+
+### [Three-query linear locally decodable codes of subexponential length over every field](integer-three-query-codes/)
+
+One zero-one matrix and one set of query positions work over every field, including the complex numbers. For each message coordinate, $N/8$ disjoint triples recover that coordinate by the same signed sum over the integers. The length satisfies $\log\log N=O(\sqrt{\log k\,\log\log k})$. This answers [Efremenko’s question on three-query decoding over the complex numbers](https://www.cs.tau.ac.il/~amnon/Students/klim.efremenko.thesis.pdf#page=49). The decoder recovers a message symbol. Local correction of arbitrary encoded symbols remains a separate problem.
+
+[PDF · 7 pages](integer-three-query-codes/paper/integer-three-query-codes.pdf) · [LaTeX](integer-three-query-codes/paper/main.tex) · [Zenodo · 10.5281/zenodo.25717910](https://doi.org/10.5281/zenodo.25717910) · [Source archive](https://zenodo.org/records/25717910/files/integer-three-query-codes-sources.zip?download=1) · [Hexagon 2612.10344v1](https://hexagonmath.org/2612.10344v1)
+
+[14 Lean modules](integer-three-query-codes/code/) · [All fields](integer-three-query-codes/code/Universal.lean#L25) · [Length](integer-three-query-codes/code/Recovery.lean#L128) · [Fair bits](integer-three-query-codes/code/FairBits.lean#L62) · [Abelian groups](integer-three-query-codes/code/FairBits.lean#L92) · [Kernel replay](integer-three-query-codes/verification/lean.log) · [Finite checks](integer-three-query-codes/verification/audit.py)
+
+### [A square bound for every defect in strongly connected automata of high minimum rank](high-minimum-rank/)
+
+In a strongly connected automaton of minimum rank $r\ge n/3$, a word of length at most $k^2$ attains rank at most $n-k$ for every $0\le k\le n-r$. After any prefix of defect $i<n-r$, another rank drop takes at most $2i+1$ letters. Binary examples attain the local bound for every positive $i$.
+
+[PDF · 6 pages](high-minimum-rank/paper/high-minimum-rank.pdf) · [LaTeX](high-minimum-rank/paper/main.tex) · [Zenodo · 10.5281/zenodo.25718864](https://doi.org/10.5281/zenodo.25718864) · [Source archive](https://zenodo.org/records/25718864/files/high-minimum-rank-sources.zip?download=1) · [Hexagon 2612.10375v1](https://hexagonmath.org/2612.10375v1)
+
+[22 Lean modules](high-minimum-rank/code/) · [Every defect](high-minimum-rank/code/ThirdSquare175.lean#L46) · [Minimum rank](high-minimum-rank/code/ThirdSquare175.lean#L56) · [Prefix bound](high-minimum-rank/code/PrefixBound.lean#L40) · [Sharp local examples](high-minimum-rank/code/Sharpness.lean#L185) · [Kernel replay](high-minimum-rank/verification/lean.log) · [Finite checks](high-minimum-rank/verification/audit.py)
+
+### [Subcubic minimum-rank words from a transitive permutation subalphabet](transitive-permutation-rank/)
+
+If the bijective letters act transitively on all states, a word of minimum rank has length $O(n^{41/14}\log^{2/7}(2n))$. The remaining letters can have arbitrary ranks. The bound counts letters in the given alphabet and applies to reset words when synchronization is possible.
+
+[PDF · 6 pages](transitive-permutation-rank/paper/transitive-permutation-rank.pdf) · [LaTeX](transitive-permutation-rank/paper/main.tex) · [Zenodo · 10.5281/zenodo.25719788](https://doi.org/10.5281/zenodo.25719788) · [Source archive](https://zenodo.org/records/25719788/files/transitive-permutation-rank-sources.zip?download=1) · [Hexagon 2612.10416v1](https://hexagonmath.org/2612.10416v1)
+
+[422 Lean modules](transitive-permutation-rank/code/) · [Minimum rank](transitive-permutation-rank/code/Threshold193.lean#L33) · [Reset](transitive-permutation-rank/code/Threshold193.lean#L43) · [Uniform bound](transitive-permutation-rank/code/UniformSaving.lean#L67) · [Kernel replay](transitive-permutation-rank/verification/lean.log) · [Finite checks](transitive-permutation-rank/verification/audit.py)
+
+### [Subcubic minimum-rank words from a bounded number of cycles](bounded-cycle-rank/)
+
+Each terminal component may have its own word of length at most $b$ with at most $q$ directed cycles there. With $D=(8q)^{q+1}$, some word of minimum rank has length $O_q((b+1)n^{3-1/D})$. This is subcubic for fixed $q$ and bounded $b$. The lengths of the cycles can vary freely.
+
+[PDF · 7 pages](bounded-cycle-rank/paper/bounded-cycle-rank.pdf) · [LaTeX](bounded-cycle-rank/paper/main.tex) · [Zenodo · 10.5281/zenodo.25720520](https://doi.org/10.5281/zenodo.25720520) · [Source archive](https://zenodo.org/records/25720520/files/bounded-cycle-rank-sources.zip?download=1) · [Hexagon 2612.10460v1](https://hexagonmath.org/2612.10460v1)
+
+[422 Lean modules](bounded-cycle-rank/code/) · [Terminal components](bounded-cycle-rank/code/ExactCycleBound.lean#L21) · [Global witness](bounded-cycle-rank/code/ExactCycleBound.lean#L37) · [Reset](bounded-cycle-rank/code/ExactCycleBound.lean#L46) · [Uniform bound](bounded-cycle-rank/code/UniformCycles.lean#L20) · [Kernel replay](bounded-cycle-rank/verification/lean.log) · [Finite checks](bounded-cycle-rank/verification/audit.py)
+
+### [Fractional coverage of joint mergers and the cost of a reset word](fractional-mergers/)
+
+Assign nonnegative weights to words so that each group of $k$ states is merged with total weight at least one. Minimize the weighted sum of word lengths. We determine the worst ratio of the reset threshold to this cost for fixed $k$, for growing $k=n^{o(1)}$, and for $k\sim n^\theta$ with $0<\theta<1$. In the last regime the ratio tends to $\lceil1/\theta\rceil$. All three limits also hold in the strongly connected binary class.
+
+[PDF · 9 pages](fractional-mergers/paper/fractional-mergers.pdf) · [LaTeX](fractional-mergers/paper/main.tex) · [Zenodo · 10.5281/zenodo.25722983](https://doi.org/10.5281/zenodo.25722983) · [Source archive](https://zenodo.org/records/25722983/files/fractional-mergers-sources.zip?download=1) · [Hexagon 2612.10512v1](https://hexagonmath.org/2612.10512v1)
+
+[263 Lean modules](fractional-mergers/code/) · [Fixed groups](fractional-mergers/code/SharpRatios.lean#L33) · [Growing groups](fractional-mergers/code/SharpRatios.lean#L38) · [Power growth](fractional-mergers/code/SharpRatios.lean#L46) · [Pair constant](fractional-mergers/code/PairConstant.lean#L106) · [Kernel replay](fractional-mergers/verification/lean.log) · [Finite checks](fractional-mergers/verification/audit.py)
 
 ## Three preprints of 27 December 2026
 
@@ -84,7 +126,7 @@ In a strongly connected synchronizing automaton, a specified state merges with s
 
 ## Checking a theorem
 
-Use [elan](https://github.com/leanprover/elan) and Python 3.10 or later. From the directory of any of the three preprints of 27 December, run
+Use [elan](https://github.com/leanprover/elan) and Python 3.10 or later. From the directory of any of the eight preprints of 27 or 28 December, run
 
 ~~~sh
 cd code
@@ -92,7 +134,7 @@ lake exe cache get
 sh check.sh
 ~~~
 
-These projects use Lean 4.35.0. The verifier rebuilds the dependency graph locally in an empty directory, checks the listed theorem types and their axiom dependencies, and calls LeanChecker’s `replayFromImports` for each module. Identical sources shared by the three preprints were checked once per distinct file in the archived logs. For the binary avoidance construction, run `python3 -B verification/audit.py` from the paper directory to reproduce the 103 finite tests.
+These projects use Lean 4.35.0. The verifier rebuilds the dependency graph locally in an empty directory, checks the listed theorem types and their axiom dependencies, and calls LeanChecker’s `replayFromImports` for each module. The build logs reuse identical modules across projects. To reproduce the independent finite tests for each of the five preprints of 28 December, run `python3 -B verification/audit.py` from its paper directory. The GitHub and Zenodo archives preserve the individual Lean files. For the three largest submissions of 28 December, the Hexagon source packages group the proofs into fewer Lean files under `anc/`. Each grouped project was separately compiled and checked. For the binary avoidance construction, run `python3 -B verification/audit.py` from the paper directory to reproduce the 103 finite tests.
 
 For the six earlier preprints, run the following from the selected paper directory.
 
@@ -105,14 +147,19 @@ python3 -B verify.py
 
 For those six projects the verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-Across the nine projects, 692 Lean module files represent 442 distinct sources after exact duplicates are removed. The three preprints of 27 December use 472 module files, of which 283 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+Across the fourteen projects, 1,835 Lean module files represent 783 distinct sources after exact duplicates are removed. The five preprints of 28 December use 1,143 module files, of which 538 are distinct. The three preprints of 27 December use 472 module files, of which 283 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
 
-## Rebuilding the three PDFs
+## Rebuilding the PDFs of 27 and 28 December
 
-Each manuscript has a single self-contained `paper/main.tex`. Compile it three times with pdfLaTeX from its own folder. The public Zenodo sources reproduced all three archived PDFs byte for byte with pdfTeX 1.40.29 (TeX Live 2026) and the following build timestamps. These are the timestamps embedded in the original PDFs. The DOI records give the publication dates.
+Each of these eight manuscripts has a self-contained `paper/main.tex`. Compile it three times with pdfLaTeX from its own folder. The public Zenodo sources reproduced all eight archived PDFs byte for byte with pdfTeX 1.40.29 (TeX Live 2026) and the following build timestamps. These are the timestamps embedded in the original PDFs. The DOI records give the publication dates.
 
 | Directory | SOURCE_DATE_EPOCH |
 | --- | ---: |
+| `integer-three-query-codes` | 1798463618 |
+| `high-minimum-rank` | 1798465894 |
+| `transitive-permutation-rank` | 1798467895 |
+| `bounded-cycle-rank` | 1798469225 |
+| `fractional-mergers` | 1798474944 |
 | `binary-state-avoidance` | 1798312070 |
 | `prescribed-state-merging` | 1798313220 |
 | `one-third-rank-reduction` | 1798313760 |
@@ -133,7 +180,7 @@ Other TeX distributions can produce a different file hash. Hexagon recompiles th
 
 ## Provenance
 
-OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
+OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. For the five preprints of 28 December 2026 the author checked and understood the questions and main theorem statements. The detailed proofs in these five papers have not been reviewed by a human. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
 
 ## License
 
