@@ -1,0 +1,5 @@
+through n 2 {'1<r<n': 0, 'SC': 7, 'cycles 1': 6, 'cycles 2': 1, 'fall': 4, 'fall to positive': 0, 'light': 4, 'longest chain': 1}
+through n 3 {'1<r<n': 6, 'SC': 84, 'cycles 1': 66, 'cycles 2': 16, 'cycles 3': 2, 'fall': 222, 'fall to positive': 0, 'light': 222, 'longest chain': 1}
+through n 4 {'1<r<n': 190, 'SC': 1588, 'cycles 1': 1002, 'cycles 2': 524, 'cycles 3': 56, 'cycles 4': 6, 'fall': 11876, 'fall to positive': 0, 'light': 11876, 'longest chain': 1}
+including C_5 to C_12 {'1<r<n': 190, 'SC': 1596, 'cycles 1': 1010, 'cycles 2': 524, 'cycles 3': 56, 'cycles 4': 6, 'fall': 12605, 'fall to positive': 177, 'light': 12428, 'longest chain': 4}
+including seed 192 {'1<r<n': 190, 'SC': 1620, 'cycles 1': 1014, 'cycles 2': 535, 'cycles 3': 62, 'cycles 4': 9, 'fall': 13295, 'fall to positive': 177, 'light': 13118, 'longest chain': 4}
