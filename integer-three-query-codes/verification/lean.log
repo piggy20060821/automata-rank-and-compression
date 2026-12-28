@@ -1,0 +1,84 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+998f7d0c35ddf7b7da9281931c868da9d1054ccda820d961962cbf76d7367e01 TreeGate.lean
+d8c4bf3a2415aacfbc65eae091a35653b94ab834f5f21176f807fe50a6e1d6c9 SignedTriples.lean
+c2822783c8b4f39e307ee3c49b099140e6c2f3a3342b6db048495eadbb443070 Products.lean
+a6fd3d195d51bcda375d288eb18275500129ce88d07f65522f159868562a1401 PrefixBits.lean
+ce379f656023ec4f6f5d1c49f51a7c40e2070a6cf183ca27c30993646288b82e ClosedMasks.lean
+80ef7b6df4386bf76042172fbc3486b13d6419251b63d462dc8267e70d42d696 Capacity.lean
+277cbeb2b8c1b593e842786b3eef8a8668dd58bfe6d11391e061b54bd74b552b PrimePowers.lean
+7697f3bc4ab2c05642997b66cf2bf395f81fe894e0b06a9706b17be2ca52f3fc SliceTests.lean
+c44cc4810b0883fa6bcb555dee19b3cf0e364dfd3c758309434ca611c11b98b0 IntegerDesigns.lean
+712dbf0104d27a719b22d3175546feb0ce2e29abfbc915b86e5e5ccf273b0016 DyadicScale.lean
+2b1cde6d15c68427e67850dfa3f7fae4ae4e95045564d00ff2525e6983cb1eaa LengthBound.lean
+288f3af0fe4617f5986283bf0706c5ee02f0e805d1023cd59c9b914a75ec311a Recovery.lean
+28a1b497b56dd32c5982d20e0732a6643c4418557c4d60235b9ceef5e283de0f Universal.lean
+af231fe20b5632fcc1e4636b1f83af8711782edd9c0d28d14e105f6f6e3d0856 FairBits.lean
+ThreeRead.integer_ldc.{u} (K : ℕ) (big : 16 < K) :
+  ∃ a n m,
+    a ^ 2 ≤ 307328 * Nat.log 2 K * Nat.log 2 (Nat.log 2 K) ∧
+      0 < m ∧
+        8 * m = n ∧
+          n ≤ 2 ^ 2 ^ a ∧
+            ∃ G q,
+              (∀ (i : Fin K) (p : Fin n), G i p = 0 ∨ G i p = 1) ∧
+                (∀ (j : Fin K) (b c : Fin m) (t u : Fin 3), q j b t = q j c u → b = c ∧ t = u) ∧
+                  (∀ (i j : Fin K) (b : Fin m),
+                      G i (q j b 0) - G i (q j b 1) - G i (q j b 2) = if i = j then 1 else 0) ∧
+                    ∀ (F : Type u) [inst : Field F],
+                      ∃ E,
+                        Function.Injective ⇑E ∧
+                          (∀ (x : Fin K → F) (p : Fin n), E x p = ∑ i, G i p • x i) ∧
+                            ∀ (x : Fin K → F) (y : Fin n → F) (j : Fin K),
+                              32 * {p | y p ≠ E x p}.card ≤ n →
+                                3 * m ≤ 4 * {b | y (q j b 0) - y (q j b 1) - y (q j b 2) = x j}.card
+'ThreeRead.integer_ldc' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeRead.integer_designs {h : ℕ} (u v : ℕ) {d K : ℕ} (rule : h + 1 = 2 ^ u * 3 ^ v) (room : K ≤ d.choose h) :
+  ThreeRead.Available (Fin K) (ThreeRead.lengthCap d u v)
+'ThreeRead.integer_designs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeRead.subexp_three_queries.{u} (r : ℕ) :
+  ∃ N,
+    ∀ K ≥ N,
+      ∃ e n m, e ^ r ≤ K ∧ 0 < m ∧ 8 * m = n ∧ n ≤ 2 ^ e ∧ ∃ d, ∀ (F : Type u) [inst : Field F], ThreeRead.Works F d
+'ThreeRead.subexp_three_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeRead.Design.distance.{u_1, u_2} {I : Type u_1} {M : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup M]
+  {n m : ℕ} (d : ThreeRead.Design I n m) (x z : I → M) (diff : x ≠ z) : m ≤ d.errors x (d.encode z)
+'ThreeRead.Design.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeRead.Design.fair_bits.{u_1, u_2} {I : Type u_1} {M : Type u_2} [Fintype I] [DecidableEq I] [AddCommGroup M]
+  {n m : ℕ} (d : ThreeRead.Design I n m) (pos : 0 < m) (size : 8 * m = n) (x : I → M) (y : Fin n → M) (j : I)
+  (bad : 40 * d.errors x y ≤ n) :
+  have L := 2 ^ (Nat.clog 2 m + 2);
+  3 * L ≤ 4 * {p | d.read y j (ThreeRead.Design.residue pos p) = x j}.card
+'ThreeRead.Design.fair_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThreeRead.group_code.{u} (K : ℕ) (big : 16 < K) :
+  ∃ a n m,
+    a ^ 2 ≤ 307328 * Nat.log 2 K * Nat.log 2 (Nat.log 2 K) ∧
+      8 * m = n ∧
+        n ≤ 2 ^ 2 ^ a ∧
+          ∃ d,
+            ∃ (pos : 0 < m),
+              ∀ (M : Type u) [inst : AddCommGroup M],
+                Function.Injective d.encode ∧
+                  (∀ (x z : Fin K → M), x ≠ z → m ≤ d.errors x (d.encode z)) ∧
+                    ∀ (x : Fin K → M) (y : Fin n → M) (j : Fin K),
+                      m ≤ d.good x y j + d.errors x y ∧
+                        (32 * d.errors x y ≤ n → 3 * m ≤ 4 * d.good x y j) ∧
+                          (40 * d.errors x y ≤ n →
+                            have L := 2 ^ (Nat.clog 2 m + 2);
+                            3 * L ≤ 4 * {p | d.read y j (ThreeRead.Design.residue pos p) = x j}.card)
+'ThreeRead.group_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replayed TreeGate
+replayed SignedTriples
+replayed Products
+replayed PrefixBits
+replayed ClosedMasks
+replayed Capacity
+replayed PrimePowers
+replayed SliceTests
+replayed IntegerDesigns
+replayed DyadicScale
+replayed LengthBound
+replayed Recovery
+replayed Universal
+replayed FairBits
+Kernel replay complete for 14 local modules.

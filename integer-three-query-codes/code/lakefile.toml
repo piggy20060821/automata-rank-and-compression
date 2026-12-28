@@ -1,0 +1,13 @@
+name = "IntegerRecovery"
+version = "1.0.0"
+defaultTargets = ["IntegerRecovery"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "IntegerRecovery"
+roots = ["Capacity", "ClosedMasks", "DyadicScale", "FairBits", "IntegerDesigns", "LengthBound", "PrefixBits", "PrimePowers", "Products", "Recovery", "SignedTriples", "SliceTests", "TreeGate", "Universal"]
+moreLeanArgs = ["-DwarningAsError=true"]

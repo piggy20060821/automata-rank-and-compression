@@ -1,0 +1,5 @@
+192 gate inputs, both inverse tables and every prefix checked
+24 prime-power pairs, all intersection sizes checked
+Four-row example: [(1, 0, 0), (1, 0, 1), (1, 0, 1), (1, 1, 0)]
+One triple on all 53130 rows: [((0, 0, 0), 401), ((1, 0, 0), 1), ((1, 0, 1), 23217), ((1, 1, 0), 29511)]
+Fixed-bit decoder count checked for 1 <= m <= 8192
