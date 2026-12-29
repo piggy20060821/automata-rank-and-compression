@@ -1,0 +1,18 @@
+36 state-size/defect pairs, 204 exact covers, 12 strictly below reset cost
+All extracted words reset. All lower bounds and independently computed shortest lengths agree.
+The incomplete cover is rejected.
+{
+  "n": 5,
+  "k": 2,
+  "d": 3,
+  "reset_lower": 2,
+  "fractional_lower_if_synchronizing": "5/3",
+  "fractional_upper": "5/3",
+  "optimal_cover": true,
+  "reset_word": [
+    0,
+    4
+  ],
+  "reset_upper": 2,
+  "optimal_word": true
+}
