@@ -38,6 +38,9 @@ Checking Selection110
 Checking Trace114
 'Cerny114.Trail.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Inside114
+Checking MissingTimes
+'Cerny114.Five.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny114.missing_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Path110
 Checking Records117
 Checking Calm114
@@ -135,6 +138,17 @@ Cerny117.first_linear.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] {
 'Cerny114.reset_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerny117.Sparse.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cerny117.first_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny114.missing_compression.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [DecidableEq Q] [Fintype Q] {δ : A → Q → Q}
+  {h : ℕ} {Y X : Finset Q} {D : Finset ℕ} (large : 2 ≤ X.card) (yr : X.card ≤ Y.card)
+  (drop : ∃ w, (Cerny105.go δ X w).card < X.card) (slots : Cerny114.MissingSlots δ Y D) (before : ∀ i ∈ D, i ≤ h)
+  (many : (Fintype.card Q - X.card + 2).choose 2 < D.card + (Y.card - X.card + 2).choose 2) :
+  ∃ w, w.length ≤ h ∧ (Cerny105.go δ X w).card < X.card
+Cerny114.Five.sharp :
+  (∀ (X : Finset Cerny114.Five.V), X.card = 3 → ∃ w, w.length ≤ 5 ∧ (Cerny105.go Cerny114.Five.step X w).card < 3) ∧
+    Cerny114.Five.extremal.card = 3 ∧
+      ∀ (w : List Bool), (Cerny105.go Cerny114.Five.step Cerny114.Five.extremal w).card < 3 → 5 ≤ w.length
+'Cerny114.missing_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cerny114.Five.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 All local sources compiled with warnings fatal.
 replaying Add117
 replaying Adaptive117
@@ -170,46 +184,47 @@ replaying Labels114
 replaying Interior117
 replaying Linear117
 replaying Ledger117
-replaying Moment115
+replaying MissingTimes
 replaying Minimum106
-replaying Ordered117
 replaying Motion117
-replaying Palette117
+replaying Moment115
 replaying Orders114
-replaying Path110
+replaying Ordered117
 replaying Partition117
-replaying Peel117
+replaying Palette117
 replaying Payment110
-replaying Prices114
+replaying Path110
 replaying Plan114
-replaying Rank110
+replaying Peel117
 replaying Radii110
-replaying RankBounds
+replaying Prices114
 replaying Rank114
-replaying Reach117
+replaying Rank110
 replaying Reach105
-replaying Regions117
+replaying RankBounds
 replaying Records117
-replaying Rows105
+replaying Reach117
 replaying Restrict110
-replaying Schedule110
+replaying Regions117
 replaying Scale110
-replaying Series117
+replaying Rows105
 replaying Selection110
-replaying Shell110
+replaying Schedule110
 replaying Shared115
-replaying Slack114
+replaying Series117
 replaying Singles114
-replaying Slots117
+replaying Shell110
 replaying Slice117
-replaying Star115
+replaying Slack114
 replaying Split110
-replaying Suffix112
+replaying Slots117
 replaying Start114
-replaying Tangents114
+replaying Star115
 replaying Tail114
-replaying Total114
+replaying Suffix112
 replaying Thresholds114
-replaying Two117
+replaying Tangents114
 replaying Trace114
-Kernel replay complete for 76 local modules. Package dependencies from cache.
+replaying Total114
+replaying Two117
+Kernel replay complete for 77 local modules. Package dependencies from cache.

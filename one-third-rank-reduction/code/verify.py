@@ -7,8 +7,8 @@ import os
 import re
 import subprocess
 
-ROOTS = ['ThirdAll157', 'ThirdReach157']
-CLAIMS = ['Cerny157.sync_third', 'Cerny157.target_third', 'Cerny157.connected_third']
+ROOTS = ['ThirdAll157', 'ThirdReach157', 'FinalStretch']
+CLAIMS = ['Cerny157.sync_third', 'Cerny157.target_third', 'Cerny157.connected_third', 'Cerny157.finish_exact', 'Cerny157.target_cubic', 'Cerny157.uniform_cubic', 'Cerny157.connected_finish']
 HERE = Path(__file__).resolve().parent
 KNOWN = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -37,7 +37,7 @@ def main():
                 raise RuntimeError('Missing dependency ' + imp)
         dependencies[name] = [imp for imp in imports if imp in local]
     order = list(TopologicalSorter(dependencies).static_order())
-    if len(order) != 241:
+    if len(order) != 242:
         raise RuntimeError('Unexpected source count')
     with TemporaryDirectory(prefix='checked-lean-') as build:
         env = dict(os.environ, LEAN_NUM_THREADS='1', LEAN_PATH=build+os.pathsep+os.environ['LEAN_PATH'])
