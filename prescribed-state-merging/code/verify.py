@@ -7,8 +7,8 @@ import os
 import re
 import subprocess
 
-ROOTS = ['Partner156']
-CLAIMS = ['Cerny156.Growth.state', 'Cerny156.Growth.partner', 'Cerny156.Growth.enlarge']
+ROOTS = ['Partner156', 'CoupledCover', 'Quadratic113']
+CLAIMS = ['Cerny156.Growth.state', 'Cerny156.Growth.partner', 'Cerny156.Growth.enlarge', 'Cerny113.collision_bound', 'Cerny113.catch_coupled']
 HERE = Path(__file__).resolve().parent
 KNOWN = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -37,7 +37,7 @@ def main():
                 raise RuntimeError('Missing dependency ' + imp)
         dependencies[name] = [imp for imp in imports if imp in local]
     order = list(TopologicalSorter(dependencies).static_order())
-    if len(order) != 201:
+    if len(order) != 223:
         raise RuntimeError('Unexpected source count')
     with TemporaryDirectory(prefix='checked-lean-') as build:
         env = dict(os.environ, LEAN_NUM_THREADS='1', LEAN_PATH=build+os.pathsep+os.environ['LEAN_PATH'])
