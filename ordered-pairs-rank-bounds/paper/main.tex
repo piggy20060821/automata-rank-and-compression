@@ -25,16 +25,28 @@
 Xinping Su\\[-1pt]
 \small Independent researcher, Wuhan, China\\[-1pt]
 \href{mailto:13124268021@163.com}{13124268021@163.com}\quad\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\\[4pt]
-14 December 2026
+Revised 29 December 2026
 \end{center}
 
 \begin{abstract}
-Every complete deterministic automaton on \(n\) states has a word of minimum rank of length at most \((12998/90000)n^3+O(n^2)\), uniformly in the alphabet. This gives a reset bound strictly below \(13n^3/90\) for all sufficiently large \(n\). On a shortest path compressing a set, we order the pairs that merge by their exact remaining distances. Each pair supplies a new cut of the earlier pairs. Counting inside a short word's image yields a saving in the Frankl--Pin bound even below half the size of that image. We also give a separate two-image argument with an error linear in the deficit from half. Both bounds are formalized in Lean~4.
+How soon must a compressible set lose a state? Choose a reference set $Y$ and list the positive integers that never occur as shortest pair-merger distances inside $Y$. We show that the position of one missing distance bounds the first compression time of every compressible set of a given size. A five-state binary automaton attains the bound, which improves the usual estimate from six to five letters on that instance. The proof orders marked pairs along a shortest compression path. We also give a two-image estimate with linear dependence on the deficit from half the reference rank, and retain a uniform cubic bound with an explicit quadratic remainder for minimum-rank words. The local criterion and the sharp example are verified in Lean.
 \end{abstract}
 \noindent{\small\textit{Keywords.} Reset words, minimum rank, synchronizing automata.\quad\textit{MSC 2020.} 68Q45, 20M35.}
 
 \section{Introduction}\label{sec:results}
 A letter acts by a total map on a nonempty finite set \(Q\). A word acts from left to right, with the empty word acting identically. Write \(n=|Q|\), \(Xw=\{xw:x\in X\}\) and \(\rk(w)=|Qw|\). Put \(\rho=\min_w\rk(w)\). A word of rank one is a reset word. For every integer \(s\ge\rho\) put \(T_s=\min\{|w|:\rk(w)\le s\}\).
+
+If $X$ is a set of $b\ge2$ states, its first compression time is the least length of a word $w$ with $|Xw|<b$. We call $X$ \emph{compressible} if such a word exists. For a set $Y$ of $r\ge b$ states, let $D_Y$ consist of the finite shortest merger distances of its distinct pairs. The integers missing from $D_Y$ give a bound that holds simultaneously for all compressible $b$-sets, including sets disjoint from $Y$.
+
+\begin{theorem}[Missing merger times]\label{missing}
+List the positive integers outside $D_Y$ in increasing order $g_1,g_2,\ldots$ and put
+\[
+    a=\Fp{n}{b}-\Fp{r}{b}.
+\]
+Every compressible $b$-set has first compression time at most $g_{a+1}-1$. For a fixed $Y$, the list needed for this bound can be obtained from one search in the pair graph.
+\end{theorem}
+
+A long compression path needs a marked pair of each distance from one to its length. At most $a$ marks can fall outside $Y$. This forces compression as soon as the missing times would require one more outside mark. Section~\ref{sec:pairs} proves the bound and gives a sharp example. A separate question concerns the total cost of a whole sequence of compressions.
 
 \begin{theorem}\label{main}
 There is an absolute constant \(U\) such that for every action as above and every \(s\ge\rho\),
@@ -46,11 +58,7 @@ The bound applies in particular to \(T_\rho\), and to the reset threshold when \
 There is no connectivity hypothesis. All lengths count the original letters. The quantifier over \(s\) can equivalently be replaced by \(s=\rho\). Tracking the thresholds separately lets us replace words at intermediate steps and pass over ranks which never occur.
 
 \paragraph{Comparison.}
-For synchronizing automata Hong~\cite[Theorem~1.1]{hong} obtained a uniform coefficient \(7/48\) with a lower-order remainder. Borisov~\cite[Theorem~1.1]{borisov} gave a strict improvement. Tanaka~\cite[Theorem~3.1]{tanaka} gives \(7/48-121/10^{15}\) with a quadratic remainder. Our coefficient is smaller, with
-\[
-      \frac{7}{48}-\frac{12998}{90000}=\frac{127}{90000}.
-\]
-The remainder in our proof is very large. The comparison concerns the leading term.
+Theorem~\ref{main} gives a coefficient below the $7/48$ bound of Hong \cite{hong} and the displayed coefficient $7/48-121/10^{15}$ of Tanaka \cite{tanaka}. Borisov \cite{borisov} also improved on $7/48$. For synchronizing automata, Gu \cite{gu} and Wang and Dong \cite{wd} give stronger asymptotic estimates, the latter strictly below $0.111$. For arbitrary attainable rank targets, the partial reduction in \cite{third} followed by Frankl--Pin gives $19/162+o(1)$ on the cubic scale. The explicit quadratic remainder in Theorem~\ref{main} is large. The local results here concern the time needed to compress a given set, which a bound on the cost of reaching an intermediate rank need not control.
 
 \paragraph{The source of the saving.}
 Suppose that a short word has image \(Y\) of size \(r\). A set of \(b\) states is to be compressed, meaning that its size should strictly decrease. On a shortest compression path mark one pair of states at every step. If \(M\) marks lie entirely in \(Y\), we can replace the usual first-compression bound by
@@ -69,7 +77,7 @@ The classical compression bound comes from the set-pairs method of Frankl and Pi
 
 Theorem~\ref{main} is cubic. It leaves open the quadratic bound \((n-1)^2\) of \v Cern\'y's conjecture~\cite{cerny}. Section~\ref{linear} gives a further local estimate. Its proof uses more of the graph of short merges, and it does not enter the coefficient in Theorem~\ref{main}.
 
-\section{Counting the pairs on a compression path}
+\section{Counting the pairs on a compression path}\label{sec:pairs}
 
 For states \(x,y\) let \(d(x,y)\) be the least length of a word merging them, with value \(+\infty\) if they never merge. In particular \(d(x,x)=0\). Fix a shortest compression word of length \(L\) for a set \(X\) of size \(b\). For \(0\le t<L\), let \(X_t\) be its image after the first \(L-1-t\) letters. Then \(|X_t|=b\) and no word of length at most \(t\) compresses \(X_t\). Choose a pair \(e_t\) in \(X_t\) merged by the last \(t+1\) letters. Its distance is exactly \(t+1\), so the pairs are distinct.
 
@@ -90,7 +98,34 @@ Evaluation at \((a_x,a_y)\) is nonzero exactly for \(\{x,y\}\subseteq T\). Evalu
 The rows \((X_t,e_t)\) in \emph{decreasing} order of \(t\) have the required property, by the resistance of \(X_t\). This proves the ordinary bound. Delete the \(M\) rows marked in \(Y\). Choose \(b-2\) fixed points of \(Y\) and prepend the rows obtained by adjoining and marking each pair of the remaining points of \(Y\). These rows respect the condition among themselves. No later mark is contained in \(Y\). This proves the discount.
 \end{proof}
 
-\paragraph{A five-state example.}
+\begin{proof}[Proof of Theorem~\ref{missing}]
+Each marked pair $e_t$ has exact distance $t+1$. Among the first $L$ positive integers, every distance missing from $D_Y$ therefore requires a distinct mark outside $Y$. Lemma~\ref{discount} bounds the number of such marks by $L-M\le a$. Thus $L<g_{a+1}$. This test uses only missing times in the prefix. Simply counting all distinct distances would give the potentially weaker $L\le a+|D_Y|$.
+
+For computation, collapse the diagonal of the unordered pair graph to one vertex. A reverse breadth-first search from this vertex gives all finite distances in $O(|\Sigma|n^2)$ time for an explicitly given finite alphabet $\Sigma$. For a fixed $Y$ mark the distances of pairs in $Y$ and scan the integers through $a+|D_Y|+1$. At least $a+1$ of these integers are missing. Unreachable pairs add no distance.
+\end{proof}
+
+\paragraph{A sharp certificate.}
+On $Q=\{0,1,2,3,4\}$ take the two letters whose images in order are
+\[
+ (2,1,3,4,0),\qquad (1,0,4,3,4).
+\]
+The matrix of pair distances is
+\[
+ \begin{pmatrix}
+ 0&5&7&2&7\\
+ 5&0&4&3&6\\
+ 7&4&0&9&1\\
+ 2&3&9&0&8\\
+ 7&6&1&8&0
+ \end{pmatrix}.
+\]
+Every off-diagonal entry is one plus the smaller of its two successor entries. The diagonal is the zero set. Following a decreasing successor proves the upper bounds, and each step decreases an entry by at most one, proving the lower bounds. For $b=3$ and $Y=\{0,2,3,4\}$ we have
+\[
+ D_Y=\{1,2,7,8,9\},\qquad a=\binom42-\binom32=3 .
+\]
+The fourth missing time is six. Every triple therefore compresses within five letters. The three pair distances in $\{0,1,4\}$ are $5,7,6$, so five is exact. The ordinary bound is six and the estimate $a+|D_Y|$ is eight. This example illustrates the gain from locating the gaps. It makes no claim of optimality among all choices of other compression methods.
+
+\paragraph{An example with a prescribed path.}
 On \(\mathbb Z/5\mathbb Z\) let \(a\) add one and let \(b'\) fix all states except \(4\), which goes to \(0\). Take \(Y=Qb'\) and \(X=\{0,2,3\}\). The word \(a^2b'\) compresses \(X\), whereas none of \(X,Xa,Xb'\) contains both \(4\) and \(0\), so three steps are necessary. In reading order the marks can be \(\{2,3\},\{3,4\},\{4,0\}\). Only the first is in \(Y\), so \(M=1\). The synchronizing height of all pairs in \(Y\) is ten. For a short check, the distances in lexicographic order on all ten pairs in \(Q\) are
 \(5,10,7,1,4,9,6,3,8,2\).
 They satisfy the recursion of one plus the smaller successor distance, with distance zero on the diagonal.
@@ -415,17 +450,22 @@ Take \(g\) disjoint bipartite blocks with \(s\) vertices on each side, \(s\ge3\)
 At a mark take its two ends and the full left side of every other block. This side is independent and has constant size \(b\). Each open degree is at least the maximum closed degree \(K\) minus three, including partway through a round. With \(m\) total vertices and \(z=m-2b\ge0\), there are at most \(zK+3m\) monochromatic directed incidences. Thus \(h=\max(3,z,\lceil\sqrt{2m}\rceil)\) suffices. There are \(gs^2\) marks. Without added blocks \(m=2gs\), \(z=2s-4\), so \(gs^2\ge mz/4\), even with \(g=\lfloor\sqrt{s}\rfloor\) and \(z/m\to0\). With the added blocks and \(g=s\), \(m=2b\le6s^2\) and \(s^3\ge(m/6)^{3/2}\). These examples establish the order in the abstract list problem. Realizability by words would impose further constraints.
 
 \section{Verification and limits}
-The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/ordered-pairs-rank-bounds/code}{\underline{Lean sources}} use Lean~4.35.0 and Mathlib. Start with \word{RankBounds.lean}. The declaration \word{Cerny114.uniform} states Theorem~\ref{main} with the premise that some word has rank at most the requested threshold. The direct reset statement \word{Cerny114.reset\_bound} gives \(90|w|\le13n^3\) for sufficiently large \(n\). A finite proof of the threshold summation, including rounding, is in \word{Cerny114.Plan.total}. The exact coefficient of the quadratic error in the integer inequality can be taken to be
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/996226f161bae89beae6a29c50c3780393bb4388/ordered-pairs-rank-bounds/code}{\underline{Lean sources}} use Lean~4.35.0 and Mathlib. Start with \word{RankBounds.lean}. The declaration \word{Cerny114.uniform} states Theorem~\ref{main} with the premise that some word has rank at most the requested threshold. The direct reset statement \word{Cerny114.reset\_bound} gives \(90|w|\le13n^3\) for sufficiently large \(n\). A finite proof of the threshold summation, including rounding, is in \word{Cerny114.Plan.total}. The exact coefficient of the quadratic error in the integer inequality can be taken to be
 \[
    U=P(P+1)+1\,080\,000\big[7+(2H+1)(P^2+1)+H\big],
    \quad P=10\,800\,000,\quad H=4^{P^2},
 \]
 as in \word{Cerny114.all\_components} and \word{Cerny114.overhead}.
 
+In \word{MissingTimes.lean}, \word{Cerny114.missing\_compression} proves the finite certificate for Theorem~\ref{missing}. The argument takes the first $a+1$ absent distances as input, each shifted down by one, and sets the time bound to $g_{a+1}-1$. The declaration \word{Cerny114.Five.sharp} verifies the upper bound and the attaining triple, using an exact distance table. The algorithmic running time is a paper estimate.
+
 In the namespace \word{Cerny117}, \word{Sparse.linear} proves Lemma~\ref{sample} by finite sums, \word{double\_cover} proves the two-image count, and \word{first\_linear} states Theorem~\ref{second}. The examples illustrating the order of growth are paper arguments. Controlling the entire rank range at quadratic cost remains open.
 
+\paragraph{Version history.}
+This revision of the \href{https://doi.org/10.5281/zenodo.25242615}{original preprint} adds Theorem~\ref{missing} and its sharp example. The uniform cubic result and the two-image estimate are retained from that version.
+
 \paragraph{AI assistance.}
-OpenAI Codex assisted with mathematical exploration, proofs, Lean formalization, computational checks and preparation of this manuscript.
+OpenAI Codex assisted with mathematical exploration, proofs, Lean formalization, computational checks and preparation of this manuscript. The new text was mainly generated by AI. No human review is claimed for the additions or for the Lean code.
 
 \begin{thebibliography}{10}
 \small\raggedright
@@ -438,5 +478,8 @@ OpenAI Codex assisted with mathematical exploration, proofs, Lean formalization,
 \bibitem{hong} S. Hong, A uniform \(7/48\) cubic upper bound for reset thresholds, preprint, \href{https://hexagonmath.org/pdf/2611.00506v1}{Hexagon 2611.00506v1} (2026).
 \bibitem{borisov} A. Borisov, Breaking the \((7/48)n^3\) barrier for synchronizing automata, preprint, \href{https://hexagonmath.org/pdf/2611.00932v1}{Hexagon 2611.00932v1} (2026).
 \bibitem{tanaka} T. Tanaka, Sub-\(7/48\) asymptotic, explicit all-\(n\), and corank-gap reset-threshold bounds for synchronizing automata, preprint, \href{https://isitsolved.com/journal/2612.01250/sub-7-48-asymptotic-explicit-all-n-and-corank-gap-reset}{Is it solved? 2612.01250} (2026).
+\bibitem{gu} A.~Gu, \emph{Reset thresholds of synchronizing automata are at most $(1/8-\delta)n^3$}, 2026. \href{https://doi.org/10.5281/zenodo.25196201}{doi:10.5281/zenodo.25196201}.
+\bibitem{wd} Q.~Wang and D.~Dong, \emph{An asymptotic bound of $0.111n^3$ for the reset thresholds of synchronizing automata}, 2026. \href{https://arxiv.org/abs/2612.32328v2}{arXiv:2612.32328v2}.
+\bibitem{third} X.~Su, \emph{Subcubic rank reduction to one third in synchronizing automata}, Theorem~1, 2026. \href{https://doi.org/10.5281/zenodo.25666813}{doi:10.5281/zenodo.25666813}. The \href{https://github.com/piggy20060821/automata-rank-and-compression/blob/996226f161bae89beae6a29c50c3780393bb4388/one-third-rank-reduction/code/FinalStretch.lean}{formal suffix estimate} gives the comparison above.
 \end{thebibliography}
 \end{document}

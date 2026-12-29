@@ -18,10 +18,10 @@
 Independent researcher, Wuhan, China\\[2pt]
 {\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
 \href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
-27 December 2026
+Revised 29 December 2026
 \end{center}
 \begin{abstract}
-Every sufficiently large synchronizing automaton on $n$ states has a word of rank at most $\lfloor n/3\rfloor$ and length $o(n^3)$, uniformly over the alphabet and without a connectivity assumption. More generally, if rank at most $r$ is attainable, the same length suffices for rank at most $r+\lfloor\max(0,n-r-2)/3\rfloor$. Under strong connectivity the target improves to $\max(r,\lfloor n/3\rfloor)$. The key estimate bounds successive increases in the shortest length needed to reduce rank above density one third. A quadratic delay would force many fibres of size one or two to meet every short image. We rule this out by keeping the possible origins of each output together and applying triangle removal along one word. The rank bounds are formalized in Lean.
+Every sufficiently large synchronizing automaton on $n$ states admits a word of rank at most $\lfloor n/3\rfloor$ and length $o(n^3)$ as $n\to\infty$, uniformly in the alphabet. More generally, two thirds of every attainable rank reduction can be obtained at subcubic cost. Completing the reduction by the Frankl--Pin bound gives a word of any attainable target rank or lower in at most $(19/162)(n-r)^3+o(n^3)$ letters, where $1\le r\le n$ is the target. For an automaton with several terminal components the final cost can be restricted to components whose minimum rank is below one third of their size. The proof of the partial reduction counts pairs meeting every short image and uses triangle removal to rule out long delays.
 \end{abstract}
 \noindent\textbf{Keywords.} Synchronizing automata, rank reduction, required sets, triangle removal.\\
 \textbf{MSC 2020.} 68Q45, 20M35, 05C35.
@@ -39,7 +39,12 @@ For every positive integer $s$ there is $N$ such that for every action on $n\ge 
 For a strongly connected action the target may be taken to be $\max(r,\lfloor n/3\rfloor)$. For a synchronizing action the first bound gives $\lfloor n/3\rfloor$, whether or not the action is strongly connected.
 \end{theorem}
 
-Even without synchronization, this realizes at least two thirds of any requested rank reduction, up to integer rounding. A word witnessing attainability is used only to specify the target and can have arbitrary length. No bound for reaching rank one in $o(n^3)$ follows from our theorem alone.
+Even without synchronization, this realizes at least two thirds of any requested rank reduction, up to integer rounding. A word witnessing attainability is used only to specify the target and can have arbitrary length. In Section~\ref{sec:tail} we complete the reduction. Writing $T_r$ for the shortest length reaching rank at most $r$ and $d=n-r$ for $1\le r\le n$, we obtain
+\[
+ T_r\le\frac{19d^3+21d^2}{162}+o(n^3)
+       \le\left(\frac{19}{162}+o(1)\right)n^3 .
+\]
+The error is uniform on the scale $n^3$. It need not be small compared with $d^3$ when the requested reduction is small.
 
 \subsection{Rank gaps and relation to earlier work}
 Fix an attainable $r$. For $0\le i\le n$ write
@@ -59,7 +64,9 @@ uniformly in the action, $r$ and $i$.
 
 Szyku{\l}a \cite{survey} describes the role of short avoiding words in rank reduction. A fibre of a word $w$ over $y\in Qw$ is the set $\{x:xw=y\}$. If a prepended word misses this fibre, the output $y$ disappears. Above rank $n/2$, counting alone forces singleton fibres. Between $n/3$ and $n/2$ all fibres can have size at least two. A bound for avoiding one state, such as \cite{avoid}, need not let us omit both elements of a pair with the same word.
 
-Wang and Dong \cite[Sections~2 and~5]{wd} study the full reset threshold and prove that its asymptotic cubic coefficient is below $0.111$. Their Lemma~5.1 uses the density of mergeable tuples to bound the cost of compressing a set. For triples their estimate depends on the threshold $\kappa_3$. Our Theorem~2 gives a vanishing quadratic coefficient for the gaps between optimal rank costs above one third, without a hypothesis on $\kappa_3$. It concerns images of optimal words and makes no such assertion about arbitrary subsets. In the terminology of \cite[Section~2]{wd}, Theorem~1 implies that the subcubic rank density $\alpha$ of a synchronizing family is at most $1/3$. We do not improve the full reset coefficient here.
+For arbitrary complete actions the coefficient $19/162=0.11728\ldots$ improves the asymptotic $12998/90000=0.14442\ldots$ in \cite{ordered}. That earlier estimate has an explicit quadratic remainder. The new argument controls its leading term asymptotically.
+
+For synchronization, Gu \cite{gu} obtains a coefficient strictly below $1/8$. Wang and Dong \cite[Sections~2 and~5]{wd} study the full reset threshold and prove that its asymptotic cubic coefficient is below $0.111$. Their Lemma~5.1 uses the density of mergeable tuples to bound the cost of compressing a set. For triples their estimate depends on the threshold $\kappa_3$. Our Theorem~2 gives a vanishing quadratic coefficient for the gaps between optimal rank costs above one third, without a hypothesis on $\kappa_3$. It concerns images of optimal words and makes no such assertion about arbitrary subsets. In the terminology of \cite[Section~2]{wd}, Theorem~1 implies that the subcubic rank density $\alpha$ of a synchronizing family is at most $1/3$. We do not improve the full reset coefficient here.
 
 \paragraph{Proof idea.}
 A long gap makes the image of an optimal word resistant to compression by appending a short word. At the same time, every fibre must meet every short image, by prepending. We show that under these conditions the union of all pairs meeting every short image has size $o(n)$. This is the estimate needed to count fibres of size at most two.
@@ -205,22 +212,86 @@ For an arbitrary action use the closed strongly connected components with no out
 If all \(k_j=r_j\), the achieved rank is at most \(r\). Otherwise at some index \(3k_j+2\le n_j+2r_j\). For every other component \(3k_j\le n_j+2r_j\). Add to get \(3\sum k_j+2\le n+2r\), which gives the claimed integer bound. For synchronization \(r=1\) and \(n\ge3\) this bound is exactly \(\lfloor n/3\rfloor\).\end{proof}
 
 
+\section{Completing a reduction to any attainable rank}\label{sec:tail}
+For a nonnegative integer $x$ write $V(x)=\binom{x+2}{3}$ and $B(d,k)=V(d)-V(d-k)$ for $0\le k\le d$. The final $k$ possible rank drops have a uniform price even if some intermediate ranks never occur.
+
+\begin{lemma}\label{lem:finish}
+Suppose rank at most $r$ is attainable, $1\le r\le n$, and $d=n-r$. If $|X|\le r+k$ with $0\le k\le d$, some word of length at most $B(d,k)$ sends $X$ to at most $r$ states.
+\end{lemma}
+\begin{proof}
+If the current size is $b>r$, any word taking $Q$ to at most $r$ states strictly decreases the current size. The Frankl--Pin inequality \cite{frankl,pin} gives such a decrease in at most $\binom{n-b+2}{2}$ letters. In detail, for a shortest decreasing word take the successive images before the final step. All have size $b$. Mark in each image a pair merged by the remaining suffix. No earlier image can contain that pair, or one could skip the intervening segment. The set-pairs inequality applied to the marked pairs and complements of these images gives the stated bound. This is the standard estimate in \cite[Lemma~2]{ordered}.
+
+Repeat until the current size is at most $r$. Every visited size is charged at most once. Inserting the nonnegative prices of any skipped sizes gives
+\[
+ \sum_{b=r+1}^{r+k}\binom{n-b+2}{2}
+ =\sum_{i=d-k}^{d-1}\binom{i+2}{2}=B(d,k).
+\]
+The empty sum covers the case $k=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:full}
+For each positive integer $s$ there is an $N(s)$ such that for all $n\ge N(s)$, every action as above and every attainable $1\le r\le n$ satisfy
+\[
+ T_r\le n^3/s+B(d,k),\quad
+ k=\left\lfloor\frac{\max(0,d-2)}3\right\rfloor,\qquad
+ 162\,B(d,k)\le 19d^3+21d^2\le 19n^3.
+\]
+For a strongly connected action the suffix can instead be charged at
+$B(d,\max(0,\lfloor n/3\rfloor-r))$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:third} for the prefix and Lemma~\ref{lem:finish} on its image. If $d<2$ the first suffix is empty. Otherwise $3(d-k)\ge2d+2$, so
+\begin{align*}
+ 162\,B(d,k)
+ &\le 27d(d+1)(d+2)-(2d+2)(2d+5)(2d+8)\\
+ &=19d^3+21d^2-78d-80 .
+\end{align*}
+The final inequality follows from $d+1\le n$. As $s$ is arbitrary, this proves the asymptotic estimate in the introduction.
+\end{proof}
+
+\subsection{Where the cubic part can occur}
+Let $Q_1,\ldots,Q_q$ be the terminal strongly connected components, $D$ their union, $m_i=|Q_i|$ and $\rho_i$ the minimum rank on $Q_i$. Put
+\[
+ k_i=\max(0,\lfloor m_i/3\rfloor-\rho_i),\qquad
+ \rho=\min_w |Qw|.
+\]
+\begin{corollary}\label{cor:components}
+We have $\rho=\sum_i\rho_i$ and
+\[
+ T_\rho\le \sum_{i:k_i>0} B(m_i-\rho_i,k_i)+o(n^3).
+\]
+In particular $T_\rho=o(n^3)$ along every family in which the largest component with $k_i>0$ has size $o(n)$, interpreting an empty maximum as zero.
+\end{corollary}
+\begin{proof}
+Each terminal component contributes at least $\rho_i$ distinct outputs. As in Section~8, move all images into $D$ at a cost of at most $(n-|D|)(n-1)$. Concatenate one minimum-rank word for each terminal component. Each such word works on every subset of that component, and later letters preserve the achieved upper bound on its size. This proves the equality and bounds $T_\rho$ by the initial routing cost plus the sum of the local costs.
+
+Fix $s$. For components of size at least $N(s)$ apply the connected part of Corollary~\ref{cor:full}. Their prefix costs sum to at most $n^3/s$. The smaller components cost $O_s(n)$ in total by Lemma~\ref{lem:finish} with $k=m_i-\rho_i$. Divide by $n^3$ and then let $s$ increase. If $m_*$ is the stated maximum, the sum of suffix costs is $O(\sum_{k_i>0}m_i^3)=O(nm_*^2)$.
+\end{proof}
+
 \section{Scope and verification}
-The argument uses both ends of a word realizing an optimal rank cost. Its limiting step is the binary choice in Section~4. With three candidate blocks, three distinct old blocks might each rule out one candidate. A joint exclusion of those three blocks need not contradict the pairwise invariant. We obtain no uniform estimate for the remaining rank gaps below one third, or for the full reset time at that scale.
+The argument uses both ends of a word realizing an optimal rank cost. Its limiting step is the binary choice in Section~4. With three candidate blocks, three distinct old blocks might each rule out one candidate. A joint exclusion of those three blocks need not contradict the pairwise invariant. We obtain no uniform subquadratic estimate for the remaining rank gaps below one third. The final compression estimate is cubic in general. The quadratic minimum-rank conjecture remains open in this work.
 
 \paragraph{Formalization.}
 \begingroup\raggedright
-The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/ae93f7ad5fc3e395c9e1e20075a3290dd02c681a/one-third-rank-reduction/code}{versioned Lean 4.35.0 project} contains all 241 local modules. In the namespace \texttt{Cerny157}, the declarations \texttt{target\_third} and \texttt{sync\_third} in \texttt{ThirdAll157.lean} give the general and synchronizing assertions. The connected assertion is \texttt{connected\_third} in \texttt{ThirdReach157.lean}. The finite gap estimate is \texttt{Scale.gap} in \texttt{Fibres157.lean}, using \texttt{Scale.sparse} in \texttt{PairSupport157.lean}. The choices of integer parameters in \texttt{Calibrate157.lean} and \texttt{ScaleChoice157.lean} implement the uniform order of the quantifiers. The triangle removal theorem is imported from Mathlib.
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/996226f161bae89beae6a29c50c3780393bb4388/one-third-rank-reduction/code}{versioned Lean 4.35.0 project} contains all 242 local modules. In the namespace \texttt{Cerny157}, the declarations \texttt{target\_third} and \texttt{sync\_third} in \texttt{ThirdAll157.lean} give the general and synchronizing assertions. The connected assertion is \texttt{connected\_third} in \texttt{ThirdReach157.lean}. The finite gap estimate is \texttt{Scale.gap} in \texttt{Fibres157.lean}, using \texttt{Scale.sparse} in \texttt{PairSupport157.lean}. The choices of integer parameters in \texttt{Calibrate157.lean} and \texttt{ScaleChoice157.lean} implement the uniform order of the quantifiers. The triangle removal theorem is imported from Mathlib.
 
 The written and formal derivations of the rank bound use slightly different intermediate lemmas. The formal proof uses a marked-set argument for the final choice of origins and previously established auxiliary estimates included in the project. The direct lift of Section~4 is also verified in \texttt{BlockDirect157.lean}. Its application for $|q|\le2n$ is formalized separately in \texttt{TwoChoices157.lean} and \texttt{TripleTrace157.lean}. Sections~4--5 allow any fixed $C$ in $|q|\le Cn$ on paper. The formal derivation of Theorem~1 does not depend on that extension.
+\texttt{FinalStretch.lean} proves \texttt{finish\_exact}, \texttt{target\_cubic}, \texttt{uniform\_cubic} and \texttt{connected\_finish}. These verify Lemma~\ref{lem:finish} and the general and connected bounds of Corollary~\ref{cor:full}. The summation over components in Corollary~\ref{cor:components} is a paper argument.
 \par\endgroup
 
+\paragraph{Version history.}
+Section~\ref{sec:tail} extends the \href{https://doi.org/10.5281/zenodo.25666813}{original preprint}. Its starting point is the partial reduction proved in that version.
+
 \paragraph{AI assistance.}
-OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed the manuscript and its proofs. The Lean code was machine-checked and has not been reviewed by a human.
+OpenAI Codex assisted with the mathematical arguments and Lean proofs and generated most of the text. The author reviewed the original manuscript and its proofs. No human review is claimed for the additions in this revision or for the Lean code.
 \begin{thebibliography}{9}\raggedright
 \bibitem{survey} M.~Szyku{\l}a, \emph{Synchronizing automata: Open problems}, EPTCS 451 (2026), 33--47. \href{https://arxiv.org/abs/2608.24245v2}{arXiv:2608.24245v2}.
 \bibitem{avoid} X.~Su, \emph{Avoiding a state by counting suffix images}, version 2, 2026. \href{https://doi.org/10.5281/zenodo.25337336}{doi:10.5281/zenodo.25337336}.
+\bibitem{gu} A.~Gu, \emph{Reset thresholds of synchronizing automata are at most $(1/8-\delta)n^3$}, 2026. \href{https://doi.org/10.5281/zenodo.25196201}{doi:10.5281/zenodo.25196201}.
 \bibitem{wd} Q.~Wang and D.~Dong, \emph{An asymptotic bound of $0.111n^3$ for the reset thresholds of synchronizing automata}, 2026. \href{https://arxiv.org/abs/2612.32328v2}{arXiv:2612.32328v2}.
+\bibitem{frankl} P. Frankl, An extremal problem for two families of sets, \emph{European Journal of Combinatorics} \textbf{3} (1982), 125--127. \href{https://doi.org/10.1016/S0195-6698(82)80025-5}{doi:10.1016/S0195-6698(82)80025-5}.
+\bibitem{pin} J.-E. Pin, On two combinatorial problems arising from automata theory, \emph{Combinatorial Mathematics}, North-Holland Mathematics Studies \textbf{75} (1983), 535--548. \href{https://doi.org/10.1016/S0304-0208(08)73432-7}{doi:10.1016/S0304-0208(08)73432-7}.
+\bibitem{ordered} X.~Su, \emph{Ordered pairs and a uniform cubic bound for minimum-rank words}, version 1, 2026. \href{https://doi.org/10.5281/zenodo.25242615}{doi:10.5281/zenodo.25242615}.
 \bibitem{rs} I.~Z.~Ruzsa and E.~Szemer\'edi, \emph{Triple systems with no six points carrying three triangles}, in Combinatorics (Keszthely, 1976), Vol.~II, Colloq. Math. Soc. J.~Bolyai 18, North-Holland, 1978, 939--945.
 \bibitem{cf} D.~Conlon and J.~Fox, \emph{Graph removal lemmas}, in Surveys in Combinatorics 2013, London Math. Soc. Lecture Note Ser. 409, Cambridge University Press, 2013. \href{https://doi.org/10.1017/CBO9781139506748.002}{doi:10.1017/CBO9781139506748.002}.
 \end{thebibliography}

@@ -21,7 +21,7 @@
 Xinping Su\\[-1pt]
 \small Independent researcher, Wuhan, China\\[-1pt]
 \href{mailto:13124268021@163.com}{13124268021@163.com}\quad\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\\[4pt]
-13 December 2026
+13 December 2026 \quad\textperiodcentered\quad Bibliographic update 29 December 2026
 \end{center}
 \begin{abstract}
 In a strongly connected synchronizing automaton on \(n\) states, every specified state can be merged with some other initial state in \(n^2/4+O(n^{5/3})\) letters. We give a second explicit bound with smaller error terms. The proof covers the state set by images of short words. The number of new states contributed by each image determines both a lower bound on the number of distant pairs and an upper bound on the cost of removing nearby pairs by prefixes. The same sum of squares occurs in both counts and cancels.
@@ -47,6 +47,8 @@ For every \(n\) we also have
 \end{theorem}
 
 A shortest path to a merger visits no unordered pair twice, giving the elementary bound \(\binom n2\). The second estimate has leading coefficient \((\sqrt5-1)/4=0.3090169\ldots\) and is useful before the asymptotic estimate takes over. Szyku{\l}a asks whether \(C(p)=O(n)\)~\cite[Conjecture~6]{survey}. Wang and Dong prove \(C(p)=4n/3\) for the specified state of their completed version of the binary family in that survey~\cite{wd}.
+
+\paragraph{Update.} The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/main/prescribed-state-merging}{consolidated treatment} supersedes the estimate below, replacing $10j^2+12j$ by $6j^2+8j+6$ in Theorem~\ref{main}. The linear conjecture has a counterexample \cite{dm}. The body preserves the argument of the \href{https://doi.org/10.5281/zenodo.25242883}{original note}.
 
 A reset word eventually merges every state with another. To exploit a single early merger after a partial reset one would need a partner still present in the current image. This distinction is essential. Our estimates allow the partner to be any initial state.
 
@@ -196,7 +198,7 @@ Moving the term \(-2C(p)\) to the left and discarding a saving of \(6n\) proves 
 Take \(j=\lceil n^{1/3}\rceil\), \(e=j^2\), \(k=2j^2\). Then \(2\lfloor n/k\rfloor\le j\), which gives the first estimate of Theorem~\ref{main}.
 
 \paragraph{Scope.}
-The covering argument controls a single specified initial state. The linear estimate asked for in~\cite{survey} remains open here. For a simple illustration of the partner issue, in the four-state cyclic automaton with a second letter fixing \(0,1,2\) and sending \(3\) to \(0\), the state \(0\) can merge in one step. The reachable image \(\{0,1\}\) contains no pair that can merge in one step. Indeed if the cycle is \(a\) and the other letter is \(b\), the word \(ba^3b\) has this image.
+The covering argument controls a single specified initial state. Douglas and Mghirbi \cite[Theorem~B]{dm} refuted the linear estimate in \cite{survey}. The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/main/prescribed-state-merging}{consolidated revision} incorporates this proof, sharpens its finite bound and gives a subquadratic bound with a restricted choice of partner. For a simple illustration of the partner issue, in the four-state cyclic automaton with a second letter fixing \(0,1,2\) and sending \(3\) to \(0\), the state \(0\) can merge in one step. The reachable image \(\{0,1\}\) contains no pair that can merge in one step. Indeed if the cycle is \(a\) and the other letter is \(b\), the word \(ba^3b\) has this image.
 
 \paragraph{Formal verification.}
 The namespace in the \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/merging-a-specified-state/code}{\underline{Lean sources}} is \texttt{Cerny113}. The declaration \texttt{collision\_bound} gives the square-root estimate. The prefix cost and pair count are \texttt{cover\_catch} and \texttt{far\_budget}. Together they yield \texttt{quarter\_bound}, the formal version of Theorem~\ref{param}. The declaration \texttt{catch\_quarter} handles any positive integer \(j\) with \(n\le j^3\), in particular the ceiling used in Theorem~\ref{main}. The proofs use the original input letters throughout.
@@ -208,5 +210,6 @@ OpenAI Codex assisted with mathematical exploration, proofs, Lean formalization,
 \bibitem{pin} J.-E. Pin, Utilisation de l'alg\`ebre lin\'eaire en th\'eorie des automates, \emph{Actes du premier colloque AFCET-SMF de math\'ematiques appliqu\'ees} (1978), 85--92. \href{https://www.irif.fr/~jep/PDF/AlgebreLineaire.pdf\#page=4}{Author's text, Proposition~5}.
 \bibitem{survey} M. Szyku{\l}a, Synchronizing automata: Open problems, \emph{EPTCS} \textbf{451} (2026), 33--47. Numbering follows \href{https://arxiv.org/pdf/2608.24245}{arXiv:2608.24245}.
 \bibitem{wd} Q. Wang and D. Dong, An exact compress-with-another threshold in a binary automaton family, \href{https://arxiv.org/abs/2610.07044}{arXiv:2610.07044} (2026).
+\bibitem{dm} S.~Douglas and N.~Mghirbi, \emph{Quadratic extension of reachable images and superlinear merging of a prescribed state}, version 1.0.0, 20 December 2026, Theorem~B and Sect.~4. \href{https://doi.org/10.5281/zenodo.25461657}{doi:10.5281/zenodo.25461657}.
 \end{thebibliography}
 \end{document}

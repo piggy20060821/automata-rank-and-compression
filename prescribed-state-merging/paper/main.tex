@@ -6,6 +6,9 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\N}{\mathcal N}
 \providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
 \setlength{\emergencystretch}{2em}
 \clubpenalty=9500\widowpenalty=9500
@@ -18,10 +21,10 @@
 Independent researcher, Wuhan, China\\[2pt]
 {\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
 \href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
-27 December 2026
+Revised 29 December 2026
 \end{center}
 \begin{abstract}
-In a strongly connected synchronizing automaton on $n$ states, every prescribed state can be merged with some other initial state in $o(n^2)$ letters, uniformly over all alphabets. This improves the previous upper bound $n^2/4+O(n^{5/3})$ for the same problem. The partner may be chosen in the image of any specified word of length $O(n)$ and rank at least two. We prove a local expansion theorem for the graph of pairs that merge within a given time. Failure of expansion would force linearly many well-separated pairs to become close along a single word. Recording these pairs at successive cuts gives induced matchings forbidden by the triangle removal lemma. The finite bounds are formalized in Lean.
+In a strongly connected synchronizing automaton on $n$ states, every prescribed state can be merged with a second initial state in $o(n^2)$ letters, uniformly over the alphabet. The partner may be chosen from the image of any given word of length $O(n)$ and rank at least two. We prove this by showing that a failure of local expansion in the graph of mergeable pairs would contradict triangle removal. For an unrestricted partner we also give explicit bounds valid at every order. Tracking the rank and the length of one word together reduces the coefficient of $n^{5/3}$ in the earlier finite bound from $5/2$ to $3/2$. The superlinear lower bound of Douglas and Mghirbi leaves a gap between order $n^{3/2}$ and our subquadratic estimate.
 \end{abstract}
 \noindent\textbf{Keywords.} Synchronizing automata, prescribed-state merging, induced matchings.\\
 \textbf{MSC 2020.} 68Q45, 20M35, 05C35.
@@ -39,7 +42,13 @@ where an empty minimum is infinite. In particular $d(x,x)=0$. We prove that
 \]
 over all strongly connected synchronizing automata of order $n$. The result holds simultaneously for all choices of $x$, with the word allowed to depend on $x$.
 
-Szyku{\l}a asks whether this \emph{compress-with-another threshold} is $O(n)$ \cite[Conjecture~6]{survey}. Wang and Dong \cite{wd} establish the exact value $4n/3$ for a distinguished state of a binary family with $n=3p$, $p\ge3$. The author's earlier upper estimate $n^2/4+O(n^{5/3})$ uses a covering of $Q$ by short images \cite{earlier}. The argument here gives a vanishing quadratic coefficient and allows the partner to be chosen in a prescribed short image. The proposed linear upper bound remains open.
+Szyku{\l}a formulated a linear bound for this quantity \cite[Conjecture~6]{survey}. Wang and Dong \cite{wd} obtained the exact value $4n/3$ for a distinguished state of a binary family with $n=3p$, $p\ge3$. Douglas and Mghirbi \cite[Theorem~B]{dm} have since given a binary family refuting the linear bound. Writing $M_n$ for the supremum above, their result and ours give
+\[
+ \left(\frac{1}{8\sqrt3}+o(1)\right)n^{3/2}\le M_n,\qquad M_n=o(n^2).
+\]
+The growth rate between these bounds is unknown. The lower bound already allows the best possible choice of the second state.
+
+The earlier finite estimate \cite{earlier} and our expansion argument answer different quantitative questions. Corollary~\ref{cor:partner} permits a restricted choice of partner and gives a vanishing quadratic coefficient. For an unrestricted partner, Theorem~\ref{main} gives a computable bound for each $n$, improving the earlier error term by coupling two costs of the same cover.
 
 The additional restriction on the partner is useful when a word $v$ already maps a set to a single point $x$. To enlarge this set by extending the same word, one needs a merger of $x$ with a second point of $Qv$. A merger with an arbitrary point outside $Qv$ gives no such extension.
 
@@ -159,20 +168,178 @@ Write $\delta(\epsilon)>0$ for the triangle removal constant in Mathlib. If a gr
 \begin{proof}[Proof of Theorem~1]Set \(T=h+|v|\) and put \(P=\{y:yv\notin N_h[R]\}\), which is nonempty. Suppose (1) fails. For any \(X\) independent through \(L+|v|\), the word \(v\) acts injectively on \(X\), and \((X\setminus P)v\) is independent through \(L\) in \(Qv\cap N_h[R]\). Hence \(|X\setminus P|\le|R|\). The definition of $P$ gives separation. Since $v$ is injective on $X$, the output size is $|R|+|X\cap P|\ge |X|$. Thus \((v,R,P)\) is a transfer. For \(n\ge N(a,c)\) the available time is at least \(cn\), since \(n\ge ac\). Lemma 5 and the finite Theorem 4 give a contradiction. \end{proof}
 
 
+\section{Explicit bounds at every order}\label{sec:finite}
+Fix the prescribed state $p$. Write $C(p)=\mu(p)$, $\rk(v)=|Qv|$ and $\N_h(x)=N_h[\{x\}]$. The partner in this section can be any initial state different from $p$.
+\begin{theorem}\label{main}
+For $j=\lceil n^{1/3}\rceil$,
+\[
+ C(p)\le\min\left\{\binom n2,\quad
+ n+\frac n4\left(\sqrt{5n^2+8n-20}-n\right),\quad
+ \frac{n^2+(6j^2+8j+6)n}{4}\right\}.
+\]
+\end{theorem}
+The first bound counts the unordered pairs visited before a shortest merger. The second is from \cite{earlier}. In the last bound the former correction $(10j^2+12j)n/4$ is replaced by $(6j^2+8j+6)n/4$. For $n=1\,000$ the square-root bound gives $310\,462$ letters after rounding down, below $421\,500$ from the last bound. For $n=10^6$ the last bound gives $265\,201\,500\,000$ letters, below both the square-root bound and the earlier $275\,300\,000\,000$.
+
+\subsection{Two costs of a delay}
+If \(C(p)>|u|+h\) and \(pu=x\), then
+\begin{equation}\tag{2}\label{star}
+ Qu\cap\N_h(x)=\{x\},\qquad
+ \N_h(x)=\{y\in Q:d(x,y)\le h\}.
+\end{equation}
+Indeed \(yu\in\N_h(x)\) implies \(y=p\) by appending a word of length at most \(h\). This holds simultaneously for all the neighbors even though their merging words may differ.
+
+For \(0\le h<C(p)\) there are at least \(h\) distinct unordered pairs at distance at most \(h\). Along a shortest merging word for \(p\) and an optimal partner, the remaining pair distance decreases by exactly one at each step. We use this count twice.
+
+\begin{lemma}\label{bridge}
+If \(\rk(w)\ge2\), the image \(Qw\) contains distinct points at distance at most \(|w|+n-\rk(w)+1\).
+\end{lemma}
+\begin{proof}
+We recall the bridge in the proof of Pin's Proposition~5~\cite{pin}. Write \(r=\rk(w)\) and let the \(r\) points of \(Qw\) initially carry one unit each. Transport this row by words. Rows with total one in each of the \(r\) fibres of \(w\) form an affine space of dimension \(n-r\). A reset takes the row outside this space. The affine spans through successive lengths start at dimension zero and grow strictly until an exit, since equality implies invariance under every letter. Thus there is an exit word \(z\) of length at most \(n-r+1\). Since the entries are nonnegative integers and sum to \(r\), some fibre has no mass. Now \(\rk(wzw)<r\), so \(zw\) merges a pair in \(Qw\).
+\end{proof}
+
+Fix a nonnegative integer \(h\). Call \(x\in Qw\) \emph{active} if \(x\) has a distinct partner in \(Qw\) within distance \(h\). Write \(A(w)\) for the active outputs and \(S(w)=\{z:zw\in A(w)\}\). Prepending a word only shrinks \(Qw\), hence
+\[
+ A(uw)\subseteq A(w).
+\]
+
+\begin{lemma}\label{one}
+If \(A(w)\ne\varnothing\), some \(u\) with \(|u|\le n-|S(w)|\) satisfies either \(C(p)\le |u|+|w|+h\) or \(|A(uw)|\le|A(w)|-2\).
+\end{lemma}
+\begin{proof}
+Take a shortest path from \(p\) to the set \(S(w)\). Its label \(u\) has the required length. Put \(x=puw\), and choose a distinct partner \(y\) witnessing \(x\in A(w)\). If the stated bound on \(C(p)\) fails,~\eqref{star} applied to \(uw\) makes \(x\) inactive in \(Quw\) and \(y\) absent. Both have left the active set.
+\end{proof}
+
+In particular, one input path can remove two candidates for future pairs while it reduces rank by only one. This is why the argument tracks active outputs.
+
+
+\subsection{The square-root bound}
+\begin{proposition}\label{fixed}
+For any word \(v\) of rank \(r\), set \(m=\lfloor(r-1)/2\rfloor\). Then
+\[
+ C(p)\le 2\big(|v|+m(n-1-m)\big)+n-1 .
+\]
+\end{proposition}
+\begin{proof}
+Let \(W=|v|+m(n-1-m)\) and \(h=W+n-1\). Suppose \(C(p)>W+h\). Initially \(pv\) is inactive by~\eqref{star}, leaving at most \(r-1\) active points. Repeatedly use Lemma~\ref{one} while there are any. With \(a\) active points there are at least \(a\) possible targets in \(S(w)\), so the prefix costs at most \(n-a\). A nonempty active set always contains at least two points. If its consecutive sizes decrease by at least two, the sum of the prefix costs is at most
+\[
+ \sum_{i=1}^m(n-2i)=m(n-1-m).
+\]
+The same bound holds including the next proposed prefix, by listing the active sizes up to that step in reverse order. Thus every proposed word has length at most \(W\), and the collision alternative is excluded. The final image has no active point. If it has size one, it already merges \(p\). Otherwise Lemma~\ref{bridge} contradicts the choice of \(h\).
+\end{proof}
+
+Let \(D\) be the largest loss \(n-\rk(v)\) among words of length at most \(n-1\). For each state \(x\), choose a path from \(p\) of length at most \(n-1\). For \(C(p)>n\), put \(h=C(p)-n\). Each path misses every other member of \(\N_h(x)\) by~\eqref{star}, so \(2h\le nD\). For smaller \(C(p)\) the resulting bound is immediate. Combining with Proposition~\ref{fixed} at a word realizing \(D\) gives
+\[
+ 2C(p)\le\min\{2n+nD,\ n^2+4n-5-D^2\}.
+\]
+Here \(4m(n-1-m)=(n-1)^2-(n-1-2m)^2\le(n-1)^2-D^2\). The increasing and decreasing terms meet at \(D=(\sqrt{5n^2+8n-20}-n)/2\). This proves the square-root estimate in Theorem~\ref{main}.
+
+\paragraph{Where the improvement comes from.}
+Replacing \(|S(w)|\) by the number of active outputs ignores every multiple fibre. We next use short word images to bound the size of \(S(w)\) itself. If one such image contains few of its points, prepending the corresponding word already removes many active outputs. Otherwise all the images constrain the next path length. The issue is to account for overlaps between these images.
+
+
+\subsection{The cost of an ordered cover}
+Let \(v\) have rank \(r\). Suppose \(Q\) is covered by \(Y_i=Qf_i\), \(1\le i\le l\), with \(|Y_i|\le r\) and \(|f_i|\le L\). Choose any order and put
+\[
+ B_i=Y_i\setminus\bigcup_{j<i}Y_j,\qquad b_i=|B_i|,\qquad \sum_i b_i=n .
+\]
+For a positive integer \(k\) define
+\[
+ P(a)=\sum_i\min\{b_i,r-a+k\}\quad(1\le a\le r),\qquad
+ M=\sum_{a=1}^r P(a).
+\]
+\begin{proposition}\label{price}
+Under these hypotheses,
+\[
+ C(p)\le 2|v|+ M+2L\lfloor r/k\rfloor+n-1,\qquad
+ 2M+\sum_i b_i^2+n\le 2(r+k)n.
+\]
+\end{proposition}
+\begin{proof}
+Let \(W=2|v|+M+2L\lfloor r/k\rfloor\) and \(h=\lfloor W/2\rfloor+n-1\). Suppose \(C(p)>W+n-1\). Starting with \(w=v\), write \(a=|A(w)|\). We maintain
+\[
+ 2|w|+\sum_{j=1}^{a}P(j)+2L\lfloor a/k\rfloor\le W .
+\]
+If some \(f_iw\) has at most \(a-k\) active outputs, replace \(w\) by \(f_iw\). The last term pays the whole cost. Otherwise, for each \(i\), every active output of \(f_iw\) comes from \(Y_i\cap S(w)\), since it was already active in \(Qw\). Thus \(|Y_i\cap S(w)|\ge a-k\) and
+\[
+ |B_i\setminus S(w)|\le\min\{b_i,r-a+k\},\qquad n-|S(w)|\le P(a).
+\]
+If \(a>0\), we have \(a\ge2\). The prefix of Lemma~\ref{one} has twice its cost bounded by \(2P(a)\le P(a)+P(a-1)\). In particular the proposed word has length at most \(\lfloor W/2\rfloor\), which excludes the collision alternative. The removal of two active points maintains the inequality. At \(a=0\), Lemma~\ref{bridge} or a word of rank one gives the same contradiction as before.
+
+For the sum, a fixed piece of size \(b\) contributes at most
+\[
+ \sum_{j=0}^{r-1}\min(b,j+k)
+ \le rb-\frac{b(b+1)}2+kb .
+\]
+Only the first \(b\) summands can increase when \(k\) is added. Summing proves the result.
+\end{proof}
+
+
+\subsection{How the same cover counts distant pairs}
+\begin{lemma}\label{double}
+Suppose in addition that for every \(i\) each member of \(Y_i\) has at least \(r-e-1\) other points of \(Y_i\) at distance greater than \(s\), where \(0\le s<C(p)\). Then
+\[
+ 2M+2s\le n^2+2(e+k)n.
+\]
+\end{lemma}
+\begin{proof}
+For each \(x\in B_i\), count the points \(y\in Y_i\) with \(d(x,y)>s\). There are at least \(n(r-e-1)\) ordered incidences. A pair counted in both directions must have both ends in one \(B_i\), since each point was assigned to its first set. At most \(\binom n2-s\) unordered pairs have distance greater than \(s\). Hence
+\[
+ n(r-e-1)\le \binom n2-s+\sum_i\binom{b_i}2 .
+\]
+Combining with Proposition~\ref{price} cancels the sum of squares and even saves \(n\) on the displayed bound. We retain the weaker form used in the formal proof.
+\end{proof}
+
+\subsection{Keeping the stopping index}\label{sec:coupled}
+The independent worst cases for the length of the cover words and the rank $r$ are incompatible. Every unsuccessful test for a stable rank consumes length and forces a loss of at least $j^2$ states. This loss reduces the number of expensive prefixes in Proposition~\ref{price}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Put $k=j^2$ and $e=k-1$. Start with the empty word. At a current word $v$ of rank $r$, replace it by any word of length at most $|v|+2n$ and rank at most $r-k$ if one exists. After $i$ replacements,
+\[
+ |v|\le2in,\qquad 1\le r\le n-ik\le (j-i)k .
+\]
+Thus the procedure stops at some $i<j$, and at that point all words of length at most $|v|+2n$ have rank at least $r-e$. Write $L=(2i+1)n$ and $H=L+n$. If $C(p)\le H$, the inequality
+\[
+ 4C(p)\le n^2+2(e+k)n+6L+4L\lfloor r/k\rfloor \tag{3}
+\]
+follows from $L\ge n$ and $e+k\ge1$.
+
+Otherwise, for each $x\in Q$, append to $v$ a path of length at most $n-1$ from $pv$ to $x$. The resulting words $f_x$ have length at most $L$ and their images $Y_x$ cover $Q$. For each $y\in Y_x$ prepend to $f_x$ a path $u$ of length at most $n-1$ taking $p$ to an $f_x$-preimage of $y$. Since $|uf_x|\le |v|+2n$, its image has size at least $r-e$. For $s=C(p)-1-H$, equation~\eqref{star} puts every other member of this image at distance greater than $s$ from $y$. Lemma~\ref{double} applies. Substitution in Proposition~\ref{price} yields
+\begin{align*}
+ 2C(p)&\le4|v|+2M+4L\lfloor r/k\rfloor+2n-2\\
+ &\le4(L-n)+n^2+2(e+k)n-2(C(p)-1-H)\\
+ &\hspace{2em}{}+4L\lfloor r/k\rfloor+2n-2 .
+\end{align*}
+This proves (3), since $H=L+n$. Finally,
+\[
+ 6L+4L\lfloor r/k\rfloor
+ \le 2n(2i+1)(2j-2i+3)\le 2n(j+2)^2.
+\]
+The two factors have fixed sum $2j+4$. Adding $2(e+k)n=(4j^2-2)n$ proves the claim.
+\end{proof}
+
+\subsection{Comparison with the obstruction}
+Douglas and Mghirbi \cite[Theorem~B]{dm} take $d\ge3$, $R=3d$, $m=R(d+1)$ and $n_d=4m-R+1$. They obtain $\mu(P)=(d+1)m-dR+d+3$ for one state $P$ at order $n_d$, and for $d\ge10$ at each order $n_d\le n<n_{d+1}$. Since $n_d=12d^2+9d+1$ and the merger length is $3d^3+O(d^2)$, this gives the constant in the introduction. This comparison uses the unrestricted partner in precisely the definition of $\mu$. A breadth-first search in the unordered pair graph, started from all pairs containing $P$, independently reproduces their value at $n_d$ for $3\le d\le12$. It gives $5\,667$ at $n_{12}=1\,837$. The general lower bound and the interpolation between orders are due to \cite{dm}.
+
 \section{Scope and verification}
 The extension argument starts with a word of length $O(n)$. The first extension can already exceed that budget, so iterating the corollary does not yield a subcubic reset bound. Nor does (1) imply that a larger independent set found in one neighbourhood avoids the neighbourhoods of other specified states. The obstruction of Theorem~4 holds for arbitrary actions. The passage to Theorem~1 uses a reset in Lemma~5.
 
 \paragraph{Formalization.}
 \begingroup\raggedright
-The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/fc78f4130368324a3e8f93fbf180598fd94f9887/prescribed-state-merging/code}{versioned Lean 4.35.0 project} contains all 201 local modules, a locked dependency manifest and a verification script. In the namespace \texttt{Cerny156.Growth}, \texttt{Local156.lean} proves \texttt{expand} and \texttt{Partner156.lean} proves \texttt{partner}, \texttt{state} and \texttt{enlarge}. The finite obstruction is \texttt{Forcing.impossible} in \texttt{Obstruction156.lean}. The matching argument uses \texttt{RedirectMatching156.lean} and the triangle removal theorem from Mathlib. The asymptotic conclusions follow by choosing the positive integer $a$ before the order threshold and the action.
+The \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/996226f161bae89beae6a29c50c3780393bb4388/prescribed-state-merging/code}{versioned Lean 4.35.0 project} contains all 223 local modules, a locked dependency manifest and a verification script. In the namespace \texttt{Cerny156.Growth}, \texttt{Local156.lean} proves \texttt{expand} and \texttt{Partner156.lean} proves \texttt{partner}, \texttt{state} and \texttt{enlarge}. The finite obstruction is \texttt{Forcing.impossible} in \texttt{Obstruction156.lean}. The matching argument uses \texttt{RedirectMatching156.lean} and the triangle removal theorem from Mathlib. The asymptotic conclusions follow by choosing the positive integer $a$ before the order threshold and the action.
+The finite estimates in Section~\ref{sec:finite} are \texttt{Cerny113.collision\_bound} and \texttt{Cerny113.catch\_coupled}. In \texttt{CoupledCover.lean}, \texttt{indexed\_level} retains the rank loss and \texttt{coupled\_price} bounds the product. The lower-bound computation is a separate check of ten examples.
 \par\endgroup
 
+\paragraph{Version history.}
+This revision of \href{https://doi.org/10.5281/zenodo.25666512}{the 27 December preprint} corrects its statement about Conjecture~6. The local expansion theorem and its proof are unchanged. Section~\ref{sec:finite} incorporates the covering argument of \cite{earlier} and strengthens its finite estimate.
+
 \paragraph{AI assistance.}
-OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed the manuscript and its proofs. The Lean code was machine-checked and has not been reviewed by a human.
+OpenAI Codex assisted with the mathematical arguments and Lean proofs and generated most of the text. The author reviewed the original manuscript and its proofs. No human review is claimed for the additions in this revision or for the Lean code.
 \begin{thebibliography}{9}\raggedright
 \bibitem{survey} M.~Szyku{\l}a, \emph{Synchronizing automata: Open problems}, EPTCS 451 (2026), 33--47. \href{https://arxiv.org/abs/2608.24245v2}{arXiv:2608.24245v2}.
 \bibitem{wd} Q.~Wang and D.~Dong, \emph{An exact compress-with-another threshold in a binary automaton family}, 2026. \href{https://arxiv.org/abs/2610.07044}{arXiv:2610.07044}.
+\bibitem{dm} S.~Douglas and N.~Mghirbi, \emph{Quadratic extension of reachable images and superlinear merging of a prescribed state}, version 1.0.0, 20 December 2026, Theorem~B and Sect.~4. \href{https://doi.org/10.5281/zenodo.25461657}{doi:10.5281/zenodo.25461657}.
 \bibitem{earlier} X.~Su, \emph{A one-quarter bound for merging a specified state}, 2026. \href{https://doi.org/10.5281/zenodo.25242883}{doi:10.5281/zenodo.25242883}.
+\bibitem{pin} J.-E. Pin, Utilisation de l'alg\`ebre lin\'eaire en th\'eorie des automates, \emph{Actes du premier colloque AFCET-SMF de math\'ematiques appliqu\'ees} (1978), 85--92. \href{https://www.irif.fr/~jep/PDF/AlgebreLineaire.pdf\#page=4}{Author's text, Proposition~5}.
 \bibitem{rs} I.~Z.~Ruzsa and E.~Szemer\'edi, \emph{Triple systems with no six points carrying three triangles}, in Combinatorics (Keszthely, 1976), Vol.~II, Colloq. Math. Soc. J.~Bolyai 18, North-Holland, 1978, 939--945.
 \bibitem{cf} D.~Conlon and J.~Fox, \emph{Graph removal lemmas}, in Surveys in Combinatorics 2013, London Math. Soc. Lecture Note Ser. 409, Cambridge University Press, 2013. \href{https://doi.org/10.1017/CBO9781139506748.002}{doi:10.1017/CBO9781139506748.002}.
 \end{thebibliography}

@@ -2,9 +2,17 @@
 
 [Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
 
-This collection contains thirteen preprints on finite automata and one on locally decodable codes. Each entry links the paper to its mathematical statements in Lean. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
+The papers here concern finite automata and locally decodable codes. Earlier notes and revised proofs are linked by topic. Each entry links the paper to its mathematical statements in Lean. Each directory is a self-contained Lean 4 project with its own copy of the necessary local modules. The projects share the same Lean and Mathlib versions.
 
 The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below identify each paper and the precise scope of its Lean proofs.
+
+## Reading guide · 29 December 2026
+
+- **Prescribed-state merging.** Read the [joint treatment](prescribed-state-merging/paper/prescribed-state-merging.pdf). It corrects the status of the linear conjecture, incorporates the earlier note and improves the finite bound. The binary lower bound is due to [Douglas and Mghirbi](https://doi.org/10.5281/zenodo.25461657).
+- **Reaching minimum rank.** The [one-third paper](one-third-rank-reduction/) gives the general asymptotic estimate. For the time needed to shrink an individual set, use the [missing-distance theorem](ordered-pairs-rank-bounds/).
+- **Invariant spaces and rank obstructions.** The [extended treatment](monolith-ranks-and-radicals/) develops the six-state example from the [early collection](https://doi.org/10.5281/zenodo.24707138). The [matrix mortality revision](https://doi.org/10.5281/zenodo.24784251) concerns a separate question.
+
+The archive links below identify the specific deposited versions. The revised PDFs and verification logs are available here alongside the earlier references.
 
 ## Five preprints of 28 December 2026
 
@@ -60,19 +68,19 @@ For every fixed ε > 0 and all sufficiently large n, we construct a strongly con
 
 ### [A subquadratic bound for merging a prescribed state in synchronizing automata](prescribed-state-merging/)
 
-In every strongly connected synchronizing automaton, each prescribed state can be merged with some other initial state in o(n²) letters, uniformly over the alphabet. This improves [the one-quarter estimate](merging-a-specified-state/). The partner can be chosen in the image of a specified word of length O(n) and rank at least two. A linear bound remains open.
+A prescribed state merges with a partner from any specified image of rank at least two reached in O(n) steps, in total time o(n²). For an unrestricted partner the finite bound now reads 4μ ≤ n² + (6j² + 8j + 6)n, with j the ceiling of the cube root of n. The earlier correction was (10j² + 12j)n. [Douglas and Mghirbi, Theorem B](https://doi.org/10.5281/zenodo.25461657) refute the linear conjecture with a binary family requiring Ω(n^(3/2)) letters.
 
-[PDF · 6 pages](prescribed-state-merging/paper/prescribed-state-merging.pdf) · [LaTeX](prescribed-state-merging/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666512](https://doi.org/10.5281/zenodo.25666512) · [Source archive](https://zenodo.org/records/25666512/files/prescribed-state-merging-sources.zip?download=1) · [Hexagon 2612.08622v1](https://hexagonmath.org/2612.08622v1)
+[Revised PDF · 10 pages](prescribed-state-merging/paper/prescribed-state-merging.pdf) · [LaTeX](prescribed-state-merging/paper/main.tex) · [v1 · 10.5281/zenodo.25666512](https://doi.org/10.5281/zenodo.25666512) · [v1 sources](https://zenodo.org/records/25666512/files/prescribed-state-merging-sources.zip?download=1) · [Hexagon 2612.08622v1](https://hexagonmath.org/2612.08622v1)
 
-[201 Lean modules](prescribed-state-merging/code/) · [Prescribed state](prescribed-state-merging/code/Partner156.lean#L54) · [Partner in a short image](prescribed-state-merging/code/Partner156.lean#L29) · [Extension](prescribed-state-merging/code/Partner156.lean#L68) · [Kernel replay](prescribed-state-merging/verification/lean.log)
+[223 Lean modules](prescribed-state-merging/code/) · [Prescribed state](prescribed-state-merging/code/Partner156.lean#L54) · [Partner in a short image](prescribed-state-merging/code/Partner156.lean#L29) · [Extension](prescribed-state-merging/code/Partner156.lean#L68) · [Kernel replay](prescribed-state-merging/verification/lean.log) · [Finite estimate](prescribed-state-merging/code/CoupledCover.lean#L116)
 
 ### [Subcubic rank reduction to one third in synchronizing automata](one-third-rank-reduction/)
 
-For every sufficiently large n, any synchronizing automaton on n states admits a word of rank at most ⌊n/3⌋ and length o(n³), without a connectivity assumption. A general estimate covers any attainable target rank and improves under strong connectivity. These estimates concern partial compression and give no subcubic bound on the length of a reset word.
+A synchronizing automaton can reach rank ⌊n/3⌋ at cost o(n³) for large n. For every attainable target r, including in nonsynchronizing automata, the revised paper bounds the remaining cost by a binomial difference and the full cost by (19/162)(n−r)³ + o(n³). The error is uniform on the n³ scale. [Wang and Dong](https://arxiv.org/abs/2612.32328v2) give a stronger coefficient for synchronization.
 
-[PDF · 9 pages](one-third-rank-reduction/paper/one-third-rank-reduction.pdf) · [LaTeX](one-third-rank-reduction/paper/main.tex) · [Zenodo · 10.5281/zenodo.25666813](https://doi.org/10.5281/zenodo.25666813) · [Source archive](https://zenodo.org/records/25666813/files/one-third-rank-reduction-sources.zip?download=1) · [Hexagon 2612.08625v1](https://hexagonmath.org/2612.08625v1)
+[Revised PDF · 11 pages](one-third-rank-reduction/paper/one-third-rank-reduction.pdf) · [LaTeX](one-third-rank-reduction/paper/main.tex) · [v1 · 10.5281/zenodo.25666813](https://doi.org/10.5281/zenodo.25666813) · [v1 sources](https://zenodo.org/records/25666813/files/one-third-rank-reduction-sources.zip?download=1) · [Hexagon 2612.08625v1](https://hexagonmath.org/2612.08625v1)
 
-[241 Lean modules](one-third-rank-reduction/code/) · [One third](one-third-rank-reduction/code/ThirdAll157.lean#L78) · [Attainable target](one-third-rank-reduction/code/ThirdAll157.lean#L66) · [Strong connectivity](one-third-rank-reduction/code/ThirdReach157.lean#L83) · [Kernel replay](one-third-rank-reduction/verification/lean.log)
+[242 Lean modules](one-third-rank-reduction/code/) · [One third](one-third-rank-reduction/code/ThirdAll157.lean#L78) · [Attainable target](one-third-rank-reduction/code/ThirdAll157.lean#L66) · [Strong connectivity](one-third-rank-reduction/code/ThirdReach157.lean#L83) · [Kernel replay](one-third-rank-reduction/verification/lean.log) · [Suffix cost](one-third-rank-reduction/code/FinalStretch.lean#L28) · [General bound](one-third-rank-reduction/code/FinalStretch.lean#L113)
 
 ## Earlier preprints
 
@@ -92,13 +100,13 @@ If a letter has just one cycle, a word of length at most (n − r)² attains the
 
 ### [Ordered pairs and a uniform cubic bound for minimum-rank words](ordered-pairs-rank-bounds/)
 
-A complete deterministic automaton on n states admits a word of minimum rank of length at most (12998/90000)n³ + O(n²), uniformly over alphabets. This improves the leading term for reset words. The proof has a large quadratic remainder.
+A set of reference states gives a certificate for the first compression of every compressible set of a given size. It uses the positive distances missing from the reference set. On a five-state example, the bound drops from six to five and a triple requires all five steps. For the global asymptotic bound see [the one-third reduction](one-third-rank-reduction/).
 
-[PDF · 11 pages](ordered-pairs-rank-bounds/paper/ordered-pairs-rank-bounds.pdf) · [DOI 10.5281/zenodo.25242615](https://doi.org/10.5281/zenodo.25242615) · [Download source archive](https://zenodo.org/records/25242615/files/ordered-pairs-rank-bounds-lean-sources.zip?download=1) · [Hexagon 2612.02394v1](https://hexagonmath.org/abs/2612.02394v1) · [LaTeX](ordered-pairs-rank-bounds/paper/main.tex)
+[Revised PDF · 13 pages](ordered-pairs-rank-bounds/paper/ordered-pairs-rank-bounds.pdf) · [v1 · 10.5281/zenodo.25242615](https://doi.org/10.5281/zenodo.25242615) · [v1 sources](https://zenodo.org/records/25242615/files/ordered-pairs-rank-bounds-lean-sources.zip?download=1) · [Hexagon 2612.02394v1](https://hexagonmath.org/abs/2612.02394v1) · [LaTeX](ordered-pairs-rank-bounds/paper/main.tex)
 
-To compile the [Hexagon preprint](https://hexagonmath.org/pdf/2612.02394v1) locally, keep [profile.pdf](ordered-pairs-rank-bounds/paper/profile.pdf) and [regions.pdf](ordered-pairs-rank-bounds/paper/regions.pdf) beside `main.tex`. The [paper directory](ordered-pairs-rank-bounds/paper/) and the Zenodo source archive include both figures.
+To compile the revised paper locally, keep [profile.pdf](ordered-pairs-rank-bounds/paper/profile.pdf) and [regions.pdf](ordered-pairs-rank-bounds/paper/regions.pdf) beside `main.tex`. The [paper directory](ordered-pairs-rank-bounds/paper/) and the Zenodo source archive include both figures.
 
-[76 Lean modules](ordered-pairs-rank-bounds/code/Proofs/RankBounds.lean) · [Rank threshold](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L55) · [Reset words](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L84) · [Replay log](ordered-pairs-rank-bounds/verification/lean.log)
+[77 Lean modules](ordered-pairs-rank-bounds/code/Proofs/RankBounds.lean) · [Rank threshold](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L55) · [Reset words](ordered-pairs-rank-bounds/code/Proofs/Rank114.lean#L84) · [Replay log](ordered-pairs-rank-bounds/verification/lean.log) · [Missing distances](ordered-pairs-rank-bounds/code/Proofs/MissingTimes.lean#L48) · [Sharp example](ordered-pairs-rank-bounds/code/Proofs/MissingTimes.lean#L120)
 
 ### [A monolith obstruction and sharp rank bounds for finite automata](monolith-ranks-and-radicals/)
 
@@ -116,11 +124,11 @@ For N = n − |P| + 1, some word of length at most N(N + 1)/2 − min(2, N − 1
 
 [20 Lean modules](avoiding-a-state/code/Proofs/AvoidingState.lean) · [Target set](avoiding-a-state/code/Proofs/Omit146.lean#L69) · [One state](avoiding-a-state/code/Proofs/Omit146.lean#L100) · [Replay log](avoiding-a-state/verification/lean.log) · [Finite checks](avoiding-a-state/checks/triangle.py)
 
-### [A one-quarter bound for merging a specified state](merging-a-specified-state/)
+### Earlier note · [A one-quarter bound for merging a specified state](merging-a-specified-state/)
 
-In a strongly connected synchronizing automaton, a specified state merges with some other initial state in n²/4 + O(n^(5/3)) letters. A separate square-root estimate can give a better bound at finite sizes.
+The [consolidated paper](prescribed-state-merging/) incorporates this argument, improves the finite formula and supplies the subquadratic bound. The original note predates the [counterexample to a linear estimate](https://doi.org/10.5281/zenodo.25461657). This copy updates the references and retains the original proof.
 
-[PDF · 6 pages](merging-a-specified-state/paper/merging-a-specified-state.pdf) · [DOI 10.5281/zenodo.25242883](https://doi.org/10.5281/zenodo.25242883) · [Download source archive](https://zenodo.org/records/25242883/files/merging-a-specified-state-lean-sources.zip?download=1) · [Hexagon 2612.02740v1](https://hexagonmath.org/abs/2612.02740v1) · [LaTeX](merging-a-specified-state/paper/main.tex)
+[Revised PDF · 6 pages](merging-a-specified-state/paper/merging-a-specified-state.pdf) · [v1 · 10.5281/zenodo.25242883](https://doi.org/10.5281/zenodo.25242883) · [v1 sources](https://zenodo.org/records/25242883/files/merging-a-specified-state-lean-sources.zip?download=1) · [Hexagon 2612.02740v1](https://hexagonmath.org/abs/2612.02740v1) · [LaTeX](merging-a-specified-state/paper/main.tex)
 
 [33 Lean modules](merging-a-specified-state/code/Proofs/MergingState.lean) · [One-quarter estimate](merging-a-specified-state/code/Proofs/Quarter113.lean#L88) · [Square-root estimate](merging-a-specified-state/code/Proofs/Quadratic113.lean#L95) · [Replay log](merging-a-specified-state/verification/lean.log)
 
@@ -147,9 +155,13 @@ python3 -B verify.py
 
 For those six projects the verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-Across the fourteen projects, 1,835 Lean module files represent 783 distinct sources after exact duplicates are removed. The five preprints of 28 December use 1,143 module files, of which 538 are distinct. The three preprints of 27 December use 472 module files, of which 283 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+Across the fourteen projects, 1,859 Lean module files represent 786 distinct sources after exact duplicates are removed. The five preprints of 28 December use 1,143 module files, of which 538 are distinct. The three preprints of 27 December use 495 module files, of which 306 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
 
-## Rebuilding the PDFs of 27 and 28 December
+## Rebuilding the PDFs
+
+For the four files revised on 29 December, run pdfLaTeX three times with shell escapes disabled, in the paper directory with the source filename `main.tex`. For matching PDF timestamps use `TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1798531200`. The table below refers to the original archives.
+
+### Original PDFs from 27 and 28 December
 
 Each of these eight manuscripts has a self-contained `paper/main.tex`. Compile it three times with pdfLaTeX from its own folder. The public Zenodo sources reproduced all eight archived PDFs byte for byte with pdfTeX 1.40.29 (TeX Live 2026) and the following build timestamps. These are the timestamps embedded in the original PDFs. The DOI records give the publication dates.
 
@@ -180,7 +192,7 @@ Other TeX distributions can produce a different file hash. Hexagon recompiles th
 
 ## Provenance
 
-OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. For the five preprints of 28 December 2026 the author checked and understood the questions and main theorem statements. The detailed proofs in these five papers have not been reviewed by a human. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
+OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. The review statements below concern the original manuscripts. No human review is claimed for additions made on 29 December. For the five preprints of 28 December 2026 the author checked and understood the questions and main theorem statements. The detailed proofs in these five papers have not been reviewed by a human. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
 
 ## License
 

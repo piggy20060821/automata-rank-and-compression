@@ -1,10 +1,12 @@
 # Ordered pairs and a uniform cubic bound for minimum-rank words
 
-[Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
+[Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China · Revised 29 December 2026
 
-[Read the 11-page preprint](paper/ordered-pairs-rank-bounds.pdf) · [LaTeX](paper/main.tex) · [Lean entry point](code/Proofs/RankBounds.lean) · [Verification log](verification/lean.log)
+[PDF · 13 pages](paper/ordered-pairs-rank-bounds.pdf) · [LaTeX](paper/main.tex) · [Lean at the cited revision](https://github.com/piggy20060821/automata-rank-and-compression/tree/996226f161bae89beae6a29c50c3780393bb4388/ordered-pairs-rank-bounds/code) · [Verification log](verification/lean.log) · [First version](https://doi.org/10.5281/zenodo.25242615)
 
-For every nonempty finite state set and every attainable rank threshold, a single absolute quadratic remainder works for all alphabets. In a synchronizing automaton the minimum rank is one. The leading term improves the comparison in the introduction, but the large remainder prevents a claim of shorter words for every finite size.
+A set of reference states gives a certificate for the first compression of every compressible set of a given size. It uses the positive distances missing from the reference set. On a five-state example, the bound drops from six to five and a triple requires all five steps. For the global asymptotic bound see [the one-third reduction](../one-third-rank-reduction/).
+
+[MissingTimes.lean](code/Proofs/MissingTimes.lean) contains the general certificate and the sharp example. The classical upper bound and its old numerical comparison are retained for their explicit remainder. The earlier coefficient 12998/90000 is superseded asymptotically by 19/162 for arbitrary attainable rank targets.
 
 Order the pairs merged on a shortest compression path by the time they still need to merge. A cut separates each successive pair from the earlier ones. Counting the cuts inside a short word's image reduces the first-compression cost. The separate two-image argument concerns a single compression near half the image size.
 
@@ -12,8 +14,10 @@ Order the pairs merged on a shortest compression path by the time they still nee
 
 ## Reproducing the proofs
 
-The source cited in the paper is [pinned to this commit](https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/ordered-pairs-rank-bounds/code). The local project contains 76 Lean modules, the Lean 4.35.0 toolchain specification and the Mathlib dependency manifest. The main checks in `RankBounds.lean` are
+The source cited in the paper is [pinned to this commit](https://github.com/piggy20060821/automata-rank-and-compression/tree/996226f161bae89beae6a29c50c3780393bb4388/ordered-pairs-rank-bounds/code). The local project contains 77 Lean modules, the Lean 4.35.0 toolchain specification and the Mathlib dependency manifest. The main checks in `RankBounds.lean` are
 
+- `Cerny114.missing_compression`
+- `Cerny114.Five.sharp`
 - `Cerny114.uniform`
 - `Cerny114.thirteen_ninetieths`
 - `Cerny114.reset_bound`
@@ -51,6 +55,6 @@ The outputs are in [verification](verification/). These finite checks supplement
 
 ## Attribution
 
-OpenAI Codex assisted with mathematical exploration, proof development, formalization, computation and manuscript preparation. The manuscript text was primarily AI-generated. The author reports that parts of the work have been checked and understood by a human.
+OpenAI Codex assisted with mathematical exploration, proof development, formalization, computation and manuscript preparation. The manuscript text was primarily AI-generated. The author checked the original problem and main statements. No human review is claimed for the added material or Lean code.
 
 Original material is licensed under [CC BY 4.0](LICENSE). The author is [Xinping Su](https://orcid.org/0009-0000-5308-3012).

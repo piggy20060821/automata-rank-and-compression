@@ -1,12 +1,12 @@
 # A one-quarter bound for merging a specified state
 
-[Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China
+[Xinping Su](https://orcid.org/0009-0000-5308-3012) · Independent researcher, Wuhan, China · Earlier note · Bibliography updated 29 December 2026
 
-[Read the 6-page preprint](paper/merging-a-specified-state.pdf) · [LaTeX](paper/main.tex) · [Lean entry point](code/Proofs/MergingState.lean) · [Verification log](verification/lean.log)
+[PDF · 6 pages](paper/merging-a-specified-state.pdf) · [LaTeX](paper/main.tex) · [Lean at the cited revision](https://github.com/piggy20060821/automata-rank-and-compression/tree/a875c872e550ca379e588c63b2f0310bb0ec1ea4/merging-a-specified-state/code) · [Verification log](verification/lean.log) · [First version](https://doi.org/10.5281/zenodo.25242883)
 
-Fix a state p in a strongly connected synchronizing automaton with n ≥ 2 states. The partner may be any other initial state. For j = ⌈n^(1/3)⌉, the bound is (n² + (10j² + 12j)n)/4. A second estimate with a square root gives a different trade-off for finite n.
+The [consolidated paper](../prescribed-state-merging/) incorporates this argument, improves the finite formula and supplies the subquadratic bound. The original note predates the [counterexample to a linear estimate](https://doi.org/10.5281/zenodo.25461657). This copy updates the references and retains the original proof.
 
-The proof uses short images to cover the state set. Counting distant pairs and estimating prefix costs introduce the same sum of squares, which cancels. Lean proves the explicit estimates. The paper leaves the proposed linear bound open. The result concerns one prescribed state and does not give this estimate for an arbitrary prescribed pair.
+Use the joint treatment for current estimates. This note supplies provenance for the square-root formula and covers the earlier finite constants.
 
 ## Reproducing the proofs
 
