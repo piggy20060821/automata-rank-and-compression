@@ -10,6 +10,7 @@ The general quadratic Černý conjecture remains open in this work. Each article
 
 - **Prescribed-state merging.** Read the [joint treatment](prescribed-state-merging/paper/prescribed-state-merging.pdf). It corrects the status of the linear conjecture, incorporates the earlier note and improves the finite bound. The binary lower bound is due to [Douglas and Mghirbi](https://doi.org/10.5281/zenodo.25461657).
 - **Reaching minimum rank.** The [one-third paper](one-third-rank-reduction/) gives the general asymptotic estimate. For the time needed to shrink an individual set, use the [missing-distance theorem](ordered-pairs-rank-bounds/).
+- **Fractional coverage.** The [revised study](fractional-mergers/) gives a sharp lower certificate from the ranks of the letters. A [small checker](fractional-mergers/verification/rank_budget.py) turns a supplied feasible cover into a reset word.
 - **Invariant spaces and rank obstructions.** The [extended treatment](monolith-ranks-and-radicals/) develops the six-state example from the [early collection](https://doi.org/10.5281/zenodo.24707138). The [matrix mortality revision](https://doi.org/10.5281/zenodo.24784251) concerns a separate question.
 
 The archive links below identify the specific deposited versions. The revised PDFs and verification logs are available here alongside the earlier references.
@@ -52,9 +53,9 @@ Each terminal component may have its own word of length at most $b$ with at most
 
 Assign nonnegative weights to words so that each group of $k$ states is merged with total weight at least one. Minimize the weighted sum of word lengths. We determine the worst ratio of the reset threshold to this cost for fixed $k$, for growing $k=n^{o(1)}$, and for $k\sim n^\theta$ with $0<\theta<1$. In the last regime the ratio tends to $\lceil1/\theta\rceil$. All three limits also hold in the strongly connected binary class.
 
-[PDF · 9 pages](fractional-mergers/paper/fractional-mergers.pdf) · [LaTeX](fractional-mergers/paper/main.tex) · [Zenodo · 10.5281/zenodo.25722983](https://doi.org/10.5281/zenodo.25722983) · [Source archive](https://zenodo.org/records/25722983/files/fractional-mergers-sources.zip?download=1) · [Hexagon 2612.10512v1](https://hexagonmath.org/2612.10512v1)
+[Revised PDF · 11 pages](fractional-mergers/paper/fractional-mergers.pdf) · [LaTeX](fractional-mergers/paper/main.tex) · [Zenodo · 10.5281/zenodo.25722983](https://doi.org/10.5281/zenodo.25722983) · [Source archive](https://zenodo.org/records/25722983/files/fractional-mergers-sources.zip?download=1) · [Hexagon 2612.10512v1](https://hexagonmath.org/2612.10512v1)
 
-[263 Lean modules](fractional-mergers/code/) · [Fixed groups](fractional-mergers/code/SharpRatios.lean#L33) · [Growing groups](fractional-mergers/code/SharpRatios.lean#L38) · [Power growth](fractional-mergers/code/SharpRatios.lean#L46) · [Pair constant](fractional-mergers/code/PairConstant.lean#L106) · [Kernel replay](fractional-mergers/verification/lean.log) · [Finite checks](fractional-mergers/verification/audit.py)
+[264 Lean modules](fractional-mergers/code/) · [Letter-rank certificate](fractional-mergers/code/RankBudget.lean) · [Fixed groups](fractional-mergers/code/SharpRatios.lean#L33) · [Growing groups](fractional-mergers/code/SharpRatios.lean#L38) · [Power growth](fractional-mergers/code/SharpRatios.lean#L46) · [Pair constant](fractional-mergers/code/PairConstant.lean#L106) · [Kernel replay](fractional-mergers/verification/lean.log) · [Finite checks](fractional-mergers/verification/audit.py)
 
 ## Three preprints of 27 December 2026
 
@@ -155,11 +156,11 @@ python3 -B verify.py
 
 For those six projects the verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-Across the fourteen projects, 1,859 Lean module files represent 786 distinct sources after exact duplicates are removed. The five preprints of 28 December use 1,143 module files, of which 538 are distinct. The three preprints of 27 December use 495 module files, of which 306 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+Across the fourteen projects, 1,860 Lean module files represent 787 distinct sources after exact duplicates are removed. The five preprints of 28 December use 1,144 module files, of which 539 are distinct. The three preprints of 27 December use 495 module files, of which 306 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
 
 ## Rebuilding the PDFs
 
-For the four files revised on 29 December, run pdfLaTeX three times with shell escapes disabled, in the paper directory with the source filename `main.tex`. For matching PDF timestamps use `TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1798531200`. The table below refers to the original archives.
+For the five files revised on 29 December, run pdfLaTeX three times with shell escapes disabled, in the paper directory with the source filename `main.tex`. For matching PDF timestamps use `TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1798531200`. The table below refers to the original archives.
 
 ### Original PDFs from 27 and 28 December
 

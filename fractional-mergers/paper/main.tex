@@ -27,10 +27,10 @@
 Independent researcher, Wuhan, China\\[2pt]
 {\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
 \href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
-28 December 2026
+Revised 29 December 2026
 \end{center}
 \begin{abstract}
-A reset word sends every state of an automaton to one state. Suppose instead that we may buy fractions of words, paying for their lengths, and every set of $k$ states must be merged with total weight at least one. We determine the worst ratio of the shortest reset length to this fractional cost. For fixed $k\ge 2$ it is $(C_k+o(1))\log n$, where $C_k=\sup_{0<x<1}x^k/[-\log(1-x)]$. For $k\to\infty$ with $\log k=o(\log n)$ it is asymptotic to $\log n/\log k$. For $k\sim n^\theta$, $0<\theta<1$, it tends to $\lceil 1/\theta\rceil$. All three answers hold even for strongly connected binary automata. The upper bound counts how many groups each word merges within the current image. A product estimate saves a full step at reciprocal integer exponents. For the lower bound a binary automaton delays each test of a random set while allowing a short input to choose the test locations uniformly.
+A reset word sends every state of an automaton to one state. Suppose instead that we may buy fractions of words, paying for their lengths, and every set of $k$ states must be merged with total weight at least one. We determine the worst ratio of the shortest reset length to this fractional cost. For fixed $k\ge 2$ it is $(C_k+o(1))\log n$, where $C_k=\sup_{0<x<1}x^k/[-\log(1-x)]$. For $k\to\infty$ with $\log k=o(\log n)$ it is asymptotic to $\log n/\log k$. For $k\sim n^\theta$, $0<\theta<1$, it tends to $\lceil 1/\theta\rceil$. All three answers hold even for strongly connected binary automata. For a given automaton we also derive a sharp lower bound on the fractional cost using only the ranks of its letters. In particular, when each letter loses at most one state, the fractional cost is at least $n-1$ even for tests on pairs. The upper bound counts how many groups each word merges within the current image. A product estimate saves a full step at reciprocal integer exponents. For the lower bound a binary automaton delays each test of a random set while allowing a short input to choose the test locations uniformly.
 \end{abstract}
 \noindent\textbf{Keywords.} Synchronizing automata, reset words, fractional covering, random sets.\\
 \textbf{MSC 2020.} 68Q45, 05D40.
@@ -63,6 +63,9 @@ For $k=\lfloor n^\theta\rfloor$ or $k=\lceil n^\theta\rceil$, the last limit hol
 \end{theorem}
 
 In particular, testing groups of size $\lfloor n^{0.49}\rfloor$ gives limiting ratio $3$, whereas testing $\lfloor\sqrt n\rfloor$ gives $2$. The difference at the endpoint matters. Counting the steps of a descending chain gives an upper bound of $3$ at the square root. To obtain $2$ we track how much those steps cost.
+
+\paragraph{A finite application.}
+The ratio theorem compares two optima. In practice one may have only the transition table and a proposed cover. Section~\ref{sec:letter} gives a lower certificate from the table and a procedure for producing a reset word from the cover. The shortest merging word for each pair can have length one even when the minimum cost of covering all pairs is $n-1$. This revision adds a finite lower certificate and a family attaining it to the asymptotic results of~\cite{first}.
 
 \paragraph{Context.}
 Behague and Johnson~\cite{bj} study the first time at which \emph{some} $k$ states merge. A second approach, due to Gerbush and Heeringa~\cite[Theorem~1]{gh}, selects a small group at each stage and uses a short word merging it. Their approximation factor is $\lceil(n-1)/(k-1)\rceil$ relative to the optimum reset length. Here the benchmark $F_k$ requires coverage of \emph{every} group by one system of weights. Theorem~\ref{th:main} compares two optimum costs. Finding those weights may involve exponentially many transformations, so the theorem gives no polynomial-time approximation guarantee.
@@ -119,6 +122,43 @@ Averaging the covering inequalities gives
 \]
 If every positive summand had $|w|>B_0p_k(s,|Sw|)$, summing the strict inequalities with weights $\lambda_w$ would exceed the total cost. This proves the choice. Apply it to the successive images, concatenating the chosen words. The size decreases strictly to one, and~\eqref{eq:chain} bounds the total charge.
 \end{proof}
+
+\subsection{A certificate from the ranks of the letters}\label{sec:letter}
+Suppose every letter loses at most $d$ states, meaning $|Qa|\ge n-d$ for every letter $a$, where $1\le d\le n-1$. Scanning the transition table gives the least such $d$. Define
+\[
+  \tau=\left\lceil\frac{n-1}{d}\right\rceil,\quad q=\tau-1,\quad m=1+dq,\qquad
+  L_{n,k,d}=
+  \begin{cases}
+    \min\left\{\tau,\ q\binom nk/\binom mk\right\},&k\le m,\\
+    \tau,&k>m.
+  \end{cases}
+\]
+The last incomplete step matters when $d$ does not divide $n-1$. In particular $L_{5,2,3}=5/3$ while $\tau=2$.
+
+\begin{theorem}\label{letter}
+Every synchronizing automaton satisfying the rank restriction has $T\ge\tau$ and $F_k\ge L_{n,k,d}$. For each $n,d$ one strongly connected automaton attains both bounds simultaneously for all $2\le k\le n$. If $d$ divides $n-1$, the certificate gives $F_k\ge\tau$, hence $F_k=T$ whenever $T=\tau$.
+\end{theorem}
+\begin{proof}
+For $S\subseteq Q$ we have $|Qa|\le |Sa|+n-|S|$, so a step loses at most $d$ states on every current image. After $\ell$ letters the image has size at least $n-d\ell$. This proves the bound on $T$. By the fibre count in Lemma~\ref{lem:choice}, a word of length $\ell$ merges at most $\binom{\min(n,1+d\ell)}k$ tests. For $1\le\ell\le q$ the number per letter is bounded by
+\[
+ \frac{\binom{1+d\ell}k}{\ell}
+     =\frac{d(1+d\ell)}{k(k-1)}\binom{d\ell-1}{k-2},
+\]
+which is nondecreasing. If $q=0$ this range is empty. For $\ell\ge\tau$ the number per letter is at most $\binom nk/\tau$. Thus every positive-length word merges at most $\binom nk/L_{n,k,d}$ tests per letter. The empty word merges none. Summing these inequalities with the cover weights proves the bound on $F_k$. When $d\mid n-1$, the displayed monotonicity extends through $\ell=\tau$ with $1+d\tau=n$. This proves $F_k\ge\tau$, and $F_k\le T$ proves the last assertion.
+
+For equality, include for every $(d+1)$-set $Y$ and every $y\in Y$ the map sending $Y$ to $y$ and fixing its complement. There is a one-letter path between any two distinct states. To reset, fix an anchor $y$ and partition the other states into groups of size at most $d$. Collapse each group to $y$, padding the last letter with already covered states as needed. This uses $\tau$ letters, so $F_k\le T=\tau$.
+
+For $k\le m$ we have $q\ge1$. Each $m$-set has a word of length $q$ merging it, by the same construction on that set. Give each such word weight $1/\binom{n-k}{m-k}$, adding weights if several sets use the same word. Each $k$-set lies in exactly $\binom{n-k}{m-k}$ of the $m$-sets. The cost is
+\[
+      q\binom nm\Big/\binom{n-k}{m-k}=q\binom nk\Big/\binom mk.
+\]
+Using the cheaper of the two covers proves equality for all $k$.
+\end{proof}
+
+At $d=1$ this family has $F_k=T=n-1$ while every prescribed pair has a one-letter merger. This separates the fractional certificate from the longest individual pair test by a factor of $n-1$. The equality construction uses many letters. The binary restriction in Theorem~\ref{th:main} concerns the asymptotic ratios.
+
+\paragraph{Using a supplied cover.}
+Given an explicit feasible cover of cost $B_0$, the quotient $B_0/L_{n,k,d}$ bounds its cost relative to the unknown optimum. If it equals one, the cover is optimal. To construct a reset word, at each current image $S$ test each positive-weight word $w$, put $s=|S|$ and $t=|Sw|$, and select one with $t<s$ and $|w|\le B_0p_k(s,t)$. Lemma~\ref{lem:choice} guarantees a choice. After at most $n-1$ rounds the concatenation resets and has length at most $B_0U_k(n)$. This extraction is polynomial in the supplied list and the automaton size with rational weights. Testing feasibility by enumerating all $\binom nk$ constraints need not be polynomial when $k$ varies. The procedure assumes no efficient way to solve the original optimization problem.
 
 \subsection{Two logarithmic estimates}
 For this subsection use the formula for $C_k$ also at $k=1$. All $C_k$ are positive and finite since $-\log(1-x)\ge x$. We claim
@@ -361,13 +401,15 @@ For the decimal bounds, at each of $t=1.256431$ and $t=1.256432$ use
 The bound follows by comparing successive terms in the tail. Substitution gives $e^t-1-2t<0$ at the first point and $>0$ at the second. The displayed rational function decreases for $t>1/2$, which gives the stated interval.
 
 \section{Formal verification and availability}\label{sec:verify}
-The accompanying \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/eac5feea0b922ccb4d7f6262522fda936549e0be/fractional-mergers/code}{Lean 4 source} uses Lean 4.35.0 with a locked Mathlib revision. In \texttt{ResetGap.lean}, the parameter of $G$ selects arbitrary finite alphabets or strongly connected binary automata. The definition takes a supremum of the ratio of the shortest length to the infimum of feasible costs. The files \texttt{AllStates.lean} and \texttt{MinimumCover.lean} justify the equivalent constraints on all sizes from two through $k$ and attainment of the infimum.
+The accompanying \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/d697f39a2b17fc429b15b0e72489454e47ecf2ee/fractional-mergers/code}{Lean 4 source} uses Lean 4.35.0 with a locked Mathlib revision. In \texttt{ResetGap.lean}, the parameter of $G$ selects arbitrary finite alphabets or strongly connected binary automata. The definition takes a supremum of the ratio of the shortest length to the infimum of feasible costs. The files \texttt{AllStates.lean} and \texttt{MinimumCover.lean} justify the equivalent constraints on all sizes from two through $k$ and attainment of the infimum.
 
 In \texttt{SharpRatios.lean}, the statements \texttt{G\_fixed}, \texttt{G\_growing} and \texttt{G\_power} give the three limits directly. The file also treats floors, ceilings and the two exponents in the introduction. The binary lower bound is an existence proof with a finite product distribution. The upper proof in Lean uses decreasing image sizes and inequalities on their cumulative costs. In particular the numerical bounds for reset words are verified directly, without introducing the maximum in~\eqref{eq:chain} as a separate function. Proposition~\ref{prop:example} is covered by \texttt{TwoStepFamily.lean} and \texttt{ExactExample.lean}. For $C_2$, \texttt{PairConstant.lean} verifies the decimal bounds independently using estimates for the logarithm on three intervals. The rank extension is in \texttt{FloorCover195.lean}.
 
 The source archive includes a verifier and a separate Python check using rational primal and dual certificates. Up to relabelling states and interchanging the letters, the latter examines all binary automata on two through four states. In that range it finds $T=F_k$ for every synchronizing example and every admissible $k$. It also tests the family in Proposition~\ref{prop:example} through eight states using a cyclic successor, and 330 small instances of the binary construction in Section~\ref{sec:machine}. These finite computations are independent of the proof of Theorem~\ref{th:main}.
 
-\paragraph{Author statement.} OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed and understood the problem and the main theorem statement. The detailed proofs and the Lean source have not been reviewed by a human.
+The new \texttt{RankBudget.lean} proves the lower certificate in the equivalent form $c\le F_k$ whenever $0\le c\le q+1$ and $c\binom{1+dq}k\le q\binom nk$. Its \texttt{exact\_blocks} proves equality given a reset word of length at most $q+1$ and a word of length at most $q$ for each $(1+dq)$-set. The construction of these words for the anchor family is a paper argument. The executable \texttt{rank\_budget.py} tests all 204 triples $(n,d,k)$ with $2\le n\le9$, $1\le d<n$ and $2\le k\le n$, using exact cover weights and an independent search for shortest reset words.
+
+\paragraph{Author statement.} OpenAI Codex assisted with the mathematical arguments and Lean formalization and generated most of the text. The author reviewed the original problem and main theorem statement. No human review is claimed for the detailed proofs, the Lean code or the new material in this revision.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -396,5 +438,8 @@ In \emph{CIAA 2010}, Springer, 2011, 154--162.
 \bibitem{mc} C.~McDiarmid.
 \href{https://doi.org/10.1017/CBO9781107359949.008}{On the method of bounded differences}.
 In \emph{Surveys in Combinatorics, 1989}, Cambridge University Press, 1989, 148--188.
+\bibitem{first} X.~Su.
+\href{https://doi.org/10.5281/zenodo.25722983}{Fractional coverage of joint mergers and the cost of a reset word}.
+First version, 28 December 2026.
 \end{thebibliography}
 \end{document}

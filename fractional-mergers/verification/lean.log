@@ -262,6 +262,30 @@ bbfe1ebd9b8a8aaca7fb82e5d4ace9df372dbdfdded0dba0c09979ab6b3e1429 ResetGap.lean
 6f77fdb9a58f60e55cf5da2157605a764e683b35b4356377db0fef35dcfaa1a0 TwoStepFamily.lean
 fb905786724c716721c2d832735607e434f8505590a5a1885ebd61d26c6c9b02 ExactExample.lean
 62217ae571e3ea086eeb939a5ed809550b1bc60ebb94677dc7b664c5e0a2af2d PairConstant.lean
+dbe8347e0ec3597be8f33747f649bd287c4c2fe50d1103bded09b556b5365997 RankBudget.lean
+Cerny195.Limit.rank_budget {Q A : Type} [DecidableEq Q] [Fintype Q] {δ : A → Q → Q} {d k n q : ℕ}
+  (h : ∀ (a : A), Fintype.card Q ≤ (Cerny105.out δ [a]).card + d) (s : Cerny195.Limit.Sync δ) (num : Fintype.card Q = n)
+  (hk : 2 ≤ k) (kn : k ≤ n) {c : ℝ} (cn : 0 ≤ c) (cl : c ≤ ↑q + 1)
+  (ch : c * ↑((d * q + 1).choose k) ≤ ↑q * ↑(n.choose k)) : c ≤ Cerny195.Limit.cost δ k
+'Cerny195.Limit.rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.block_cover {Q A : Type} [DecidableEq Q] [Fintype Q] {δ : A → Q → Q} {k n q : ℕ}
+  (num : Fintype.card Q = n) {m : ℕ} (hk : 2 ≤ k) (km : k ≤ m) (mn : m ≤ n)
+  (existsWord : ∀ (X : Finset Q), X.card = m → ∃ u, u.length ≤ q ∧ (Cerny105.go δ X u).card = 1) :
+  Cerny195.Limit.cost δ k ≤ ↑q * ↑(n.choose k) / ↑(m.choose k)
+'Cerny195.Limit.block_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.exact_reset {Q A : Type} [DecidableEq Q] [Fintype Q] {δ : A → Q → Q} {d k q : ℕ}
+  (h : ∀ (a : A), Fintype.card Q ≤ (Cerny105.out δ [a]).card + d) (num : Fintype.card Q = d * (q + 1) + 1) (hk : 2 ≤ k)
+  (kn : k ≤ d * (q + 1) + 1) {w : List A} (reset : (Cerny105.out δ w).card = 1) (len : w.length ≤ q + 1) :
+  Cerny195.Limit.cost δ k = ↑q + 1 ∧ Cerny195.Limit.shortest δ = q + 1
+'Cerny195.Limit.exact_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny195.Limit.exact_blocks {Q A : Type} [DecidableEq Q] [Fintype Q] {δ : A → Q → Q} {d k n q : ℕ}
+  (h : ∀ (a : A), Fintype.card Q ≤ (Cerny105.out δ [a]).card + d) (num : Fintype.card Q = n) (hk : 2 ≤ k) (kn : k ≤ n)
+  (mn : d * q + 1 ≤ n)
+  (allBlocks : ∀ (X : Finset Q), X.card = d * q + 1 → ∃ u, u.length ≤ q ∧ (Cerny105.go δ X u).card = 1) {w : List A}
+  (reset : (Cerny105.out δ w).card = 1) (len : w.length ≤ q + 1) :
+  Cerny195.Limit.cost δ k =
+    if k ≤ d * q + 1 then min (↑q + 1) (↑q * ↑(n.choose k) / ↑((d * q + 1).choose k)) else ↑q + 1
+'Cerny195.Limit.exact_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cerny195.Play.Joint.reset.{uQ, uA, uI} {Q : Type uQ} {A : Type uA} {I : Type uI} [DecidableEq Q] [Fintype I]
   {δ : A → Q → Q} {p : I → ℝ} {W : I → List A} {k : ℕ} [Fintype Q] (H : Cerny195.Play.Joint δ k p W) (hk : 2 ≤ k)
   (kn : k ≤ Fintype.card Q) :
@@ -643,4 +667,5 @@ replayed SharpRatios
 replayed TwoStepFamily
 replayed ExactExample
 replayed PairConstant
-Kernel replay complete for 263 local modules.
+replayed RankBudget
+Kernel replay complete for 264 local modules.
