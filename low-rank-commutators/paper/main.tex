@@ -1,0 +1,441 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[inner=25mm,outer=25mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,56,76}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksopen=true,pdfauthor={Xinping Su},pdftitle={Subcubic minimum-rank words from low-rank commutators}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cerny}{\v Cern\'y}
+\newcommand{\prooflink}[2]{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/41d4b16a7d1d3da7cd95d1e0fbb155daf69d30bc/low-rank-commutators/code/#1.lean}{\texttt{#2}}}
+\newcommand{\codebase}{\href{https://github.com/piggy20060821/automata-rank-and-compression/tree/41d4b16a7d1d3da7cd95d1e0fbb155daf69d30bc/low-rank-commutators/code}{proof sources}}
+\newcommand{\replaylog}{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/41d4b16a7d1d3da7cd95d1e0fbb155daf69d30bc/low-rank-commutators/verification/lean.log}{replay log}}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9500
+\widowpenalty=9500
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Subcubic minimum-rank words from\\[3pt] low-rank commutators\par}
+\vspace{.72em}
+{\large Xinping Su}\par
+\vspace{.15em}
+Independent researcher, Wuhan, China\par
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad 31 December 2026}
+\end{center}
+
+\newcommand{\row}[1]{\mathbf 1_{#1}}
+\newcommand{\gap}{\operatorname{dist}}
+\newcommand{\prob}{\mathbb{P}}
+\begin{abstract}
+Let \(M_a\) denote the transition matrix of a letter in an \(n\)-state complete deterministic automaton. If every \(M_aM_b-M_bM_a\) has real rank at most a fixed \(k\), then the shortest length of a minimum-rank word is \(o(n^3)\), uniformly over alphabets. More precisely, we save a factor of order \(2^{\sqrt{\log_2 n}/51}\) for sufficiently large \(n\). The hypothesis holds after a bounded number of changes to each of a family of commuting letters, at locations that can differ from letter to letter. To exploit it we follow a state that disappears from an image. A rank factorization and two choices of basis give at most \(2n\) short words that detect such disappearances for every continuation. We compare their effects at a common suffix and control how much rank can be lost between successive length budgets. The finite bounds and a binary example are formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Finite automata, synchronization, minimum rank, commutators, rank metric.\\
+\textbf{2020 Mathematics Subject Classification.} 68Q45, 20M35.}
+
+\section{Introduction}
+Two commuting instructions produce the same result in either order. A change to just one transition can make synchronization possible while forcing a quadratic wait. In the classical \Cerny{} examples with \(n\ge3\), one letter is a cycle and the other changes just one entry of the identity. The two unmodified maps commute. After the change a shortest reset word has length \((n-1)^2\)~\cite{cer}. We prove that a bound on the rank of each error in interchanging two instructions still forces a uniform improvement over cubic length.
+
+Let \(Q\) be a nonempty set of \(n\) states. Every letter in an alphabet \(\Sigma\) acts on \(Q\) by a total map. We write \(xuv=(xu)v\) and allow the empty word \(\varepsilon\). For \(X\subseteq Q\), put \(Xw=\{xw:x\in X\}\). The rank of \(w\) is the size of the image \(Qw\). We study the two parameters
+\[
+  r=\min_{w\in\Sigma^*}|Qw|,\qquad
+  T=\min\{|w|:|Qw|=r\}.
+\]
+When \(r=1\), the automaton is synchronizing and \(T\) is its reset threshold. The matrix \(M_w\) has a single one in row \(x\), in column \(xw\), and zeros elsewhere. Thus \(M_{uv}=M_u M_v\), columns satisfy \((M_wf)(x)=f(xw)\), and the matrix \(M_w\) has real rank \(|Qw|\).
+
+\begin{theorem}\label{main}
+Fix a nonnegative integer \(k\). If
+\begin{equation}\label{br}
+   \operatorname{rank}_{\R}(M_cM_a-M_aM_c)\le k
+   \qquad\text{for all letters \(c,a\),}
+\end{equation}
+then \(T=o_k(n^3)\). The estimate is uniform in the alphabet and in the minimum rank. It requires no connectivity assumption.
+\end{theorem}
+
+The minimum-rank conjecture asks for \(T\le(n-r)^2\). Kari, Ryzhikov and Varonka~\cite[\S1]{krv} attribute the restriction to the true minimum to Pribavkina. We prove neither this quadratic estimate nor a subcubic bound without a hypothesis on the letters.
+
+\subsection*{Comparison with earlier work}
+Rystsov~\cite{ryst} obtained a linear bound for commuting synchronizing automata. For commuting letters one can see \(T\le n-r\) directly. Every letter maps \(Qw\) into itself. If none reduces its size, all act on it by permutations, so \(Qw\) already has minimum size. The example above shows why the linear conclusion fails even at \(k=2\). For other algebraic conditions giving linear bounds see Volkov~\cite[Class C3]{vol}. The rank metric also occurs in matrix approximation. Elek and Grabowski~\cite[Theorem~1]{eg} study approximation by commuting matrices for unitary or self-adjoint inputs. Here the transition maps can be singular and we must use the original letters.
+
+For general synchronizing automata Wang and Dong~\cite[Theorem~1.1]{wd} give an asymptotic cubic coefficient below \(0.111\). Their Lemma~9.1 compares defects at two length scales through cliques of pairs that are slow to merge. Our finite comparison in Lemma~\ref{twice} uses nested images and gives an error quadratic in the difference of the ranks. It applies also when the minimum rank exceeds one.
+
+Earlier work of the author gives a power saving when the permutation letters act transitively~\cite{perm} or a bounded-length word has a bounded number of cycles~\cite{cycles}. Proposition~\ref{grid} gives binary examples outside both uniform hypotheses. Those bounds have a stronger rate where they apply. The signed averaging step in Lemma~\ref{twice} adapts the cancellation argument of~\cite[pp.~2--3]{third}, which reached one third of the states in the synchronizing case. Here the initial positive mass is the difference of two image sizes. This change controls small rank losses all the way to a word of minimum rank.
+
+\subsection*{Proof idea}
+A useful starting point is Gu's observation~\cite[Lemma~2.3]{gu} that, in the synchronizing case, a short input can make the number of arrivals from a given set of at least two states into a fixed target set differ from one. A common basis in~\cite[Lemma~4]{perm} tests deterministic preimage counts from the full state set. Here the starting image may have been moved by a random word. A nonzero difference for just one history could have arbitrarily small probability.
+
+Choose a minimum-rank word \(z\), with no bound on its length. After any suffix \(v\), a state in \(Qv\setminus Qzv\) disappears when \(z\) is inserted. The first step of the proof detects such a loss by comparing two short inputs. A basis in a space of dimension at most \(k\) gives a lower bound on the probability of detection. A second basis in dimension \(n\) makes the list of inputs independent of both \(v\) and the state. A convex function of the error probabilities then forces many errors or a substantial drop in rank. Finally we show that a long delay would supply an actual image on which every subsequent loss of rank is too expensive for either outcome.
+
+\section{Quantitative statement and examples}\label{edit}
+Let \(H,k,s\) be nonnegative integers. For linear maps \(A,B\) on \(\R^Q\) put \(\gap(A,B)=\operatorname{rank}_{\R}(A-B)\). Write \(u\sim w\) when the two words belong to the same connected component of the following undirected graph. Its vertices have length at most \(H\). Two vertices \(u,w\) are adjacent if \(\gap(M_u,M_w)\le k\). We can discard duplicate letters representing identical maps.
+
+\begin{theorem}\label{finite}
+Let \(2\le H\le n\). Suppose that
+\begin{equation}\label{graph}
+   \text{for every \(c,a\in\Sigma\) there is a \(b\in\Sigma\) with }
+   ca\sim bc .
+\end{equation}
+For every integer \(d\ge21\),
+\begin{equation}\label{budget}
+   k+1\le 2^d,\qquad 2^{2601d^2}\le n
+   \qquad\Longrightarrow\qquad 2^d T\le n^3 .
+\end{equation}
+The number of edges in the paths is unrestricted.
+\end{theorem}
+
+Under~\eqref{br} take \(H=2\) and \(b=a\), using just one edge. With \(d=\lfloor\sqrt{\log_2 n}/51\rfloor\), Theorem~\ref{finite} gives
+\begin{equation}\label{rate}
+  T\le 2 n^3\cdot 2^{-\sqrt{\log_2 n}/51}
+\end{equation}
+once \(d\ge21\) and \(k+1\le2^d\). Indeed \(2601d^2\le\log_2 n\) and rounding down costs at most a factor of two. If \(x=\sqrt{\log_2 n}\), then \(x^{2p}2^{-x/51}\to0\) for every fixed real \(p\). Thus even for \(k+1\le C(\log_2 n)^p\) with fixed \(C,p\), the dimension condition eventually holds and \(T(\log_2 n)^q=o(n^3)\) for every fixed \(q\). This proves Theorem~\ref{main}. The threshold is large and the estimate gives no fixed power saving in \(n\).
+
+\begin{corollary}\label{edits}
+Let \(B_a\) be real linear maps such that for each \(c,a\) some \(b\) satisfies \(B_cB_a=B_bB_c\). Suppose \(\gap(M_a,B_a)\le s\) for every \(a\). Then~\eqref{budget} holds with \(k=4s\). In particular one may start with commuting letters and change their transitions on at most \(s\) states per letter.
+\end{corollary}
+\begin{proof}
+The difference \(M_cM_a-B_cB_a=(M_c-B_c)M_a+B_c(M_a-B_a)\) has rank at most \(2s\). The same holds for \(M_bM_c-B_bB_c\). The triangle inequality gives an edge from \(ca\) to \(bc\) at cost \(4s\) in rank. Changing at most \(s\) rows changes a matrix by rank at most \(s\).
+\end{proof}
+
+\begin{proposition}\label{grid}
+For every \(m\ge2\), a single edit to the two translations of the \(m\)-by-\(m\) grid yields a strongly connected action with minimum rank \(m\) and commutator rank at most two. Its permutation letters act intransitively. Every word of length \(h\) has at least \(m-h\) cycles, counting fixed points.
+\end{proposition}
+\begin{proof}
+Work on \((\mathbb Z/m\mathbb Z)^2\). The letter \(b\) adds \((0,1)\). The letter \(a\) adds \((1,0)\) except that \((0,0)a=(2,0)\). Both \((0,0)\) and \((1,0)\) have the same \(a\)-image. The only permutation letter is \(b\). Before the edit the two translations commute, and each product \(M_aM_b,M_bM_a\) differs from their common unedited product by rank at most one.
+
+Use \(b\) to reach row \(1\), translate horizontally by any chosen amount there, then use \(b\) again to reach any row. This proves strong connectivity. On a whole starting row the same procedure realizes any prescribed horizontal shift into row zero. Distinct rows always stay distinct. Two points in a single row at cyclic difference \(j\), \(1\le j<m\), can be shifted to \((0,0)\) and \((j,0)\). Now \(a\) changes their difference to \(j-1\). Repeating merges the pair. Thus any image larger than \(m\) can be reduced and every image has at least \(m\) points.
+
+Let \(w\) have length \(h\). On the unedited grid \(w^m\) is the identity. For each of its \(mh\) positions, at most one input can have its first deviation there, since every unedited prefix is bijective. Thus at least \(m^2-mh\) points are fixed by \(w^m\). Each such point lies on a cycle of \(w\) of length dividing \(m\), proving the count.
+\end{proof}
+
+No fixed bounds on both word length and cycle count work along this family. The single edit also prevents the use of a transitive group of permutation letters, a hypothesis in the extension bound of Liu and Wang~\cite[Theorem~A]{lw} for synchronizing automata. The example separates hypotheses. We make no optimality claim for its time bound.
+
+\section{A list of short words for all continuations}\label{short}
+For now assume strong connectivity and~\eqref{graph}. Fix a minimum-rank word \(z\). For a set \(P\subseteq Q\), let \(U\) have a finitely supported distribution \(\mu\) on words. Write \(\mu a\) for the distribution of \(Ua\) when \(a\) is a fixed word. Define
+\[
+  H_y(\mu,v)=\prob\bigl(\#\{i\in P:iUv=y\}\ne1\bigr).
+\]
+The count uses the original labels in \(P\). Two labels that have already merged still count twice. We use \(D=k+1\) and \(L=2n+H\).
+
+\begin{lemma}\label{list}
+Let \(x\in Q\) have \(\alpha=\prob(x\in PU)>0\). There is a list \(\mathcal A\subseteq\Sigma^{\le L}\) with \(|\mathcal A|\le 2n\) such that for all \(v\) and \(y\in Qv\setminus Qzv\),
+\begin{equation}\label{detect}
+   H_y(\mu a,v)\ \ge\ \alpha/(2D)
+   \qquad\text{for some \(a\in\mathcal A\).}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first locate two short words that differ on a test. Fix \(v,y\) as above. Prepend the letters of \(z\) to \(v\) from right to left until \(y\) first disappears. There are a letter \(c\) and a suffix \(t\) of \(z\) with \(y\in Qtv\setminus Qctv\). By strong connectivity some word takes a point of \(Qc\) into \(\{i:itv=y\}\). Choose a shortest such word. It is nonempty, say \(a f\) with \(a\) a letter. Then
+\[
+       y\in Qcaftv,\qquad y\notin Qcftv .
+\]
+Indeed \(f\) alone would be shorter. In particular \(y\notin Qbcftv\) for every letter \(b\). Along a path in~\eqref{graph} at least one edge \(u,w\), oriented suitably, has
+\[
+       y\in Qut'v,\qquad y\notin Qwt'v,\qquad t'=ft.
+\]
+A word \(R\) of length at most \(n-1\) sends \(x\) to a witness of the first inclusion. Then \(xRut'v=y\) and \(y\notin QRwt'v\).
+
+\paragraph{First basis.}
+Factor \(M_u-M_w=AB\) through \(\R^k\), padding with zeros if needed. For a history \(h\) put \(g_h=\row{P} M_h M_R\), where \(\row{P}\) is an indicator row. Call a column \(b\in\R^k\) rare if \(\prob(g_U A b\ne0)<\alpha/D\). Choose a basis of the span of these columns from the rare columns themselves. By the union bound the probability of a nonzero reading on at least one basis column is at most \(k\alpha/D<\alpha\). Hence some history \(h\) with \(x\in Ph\) satisfies
+\begin{equation}\label{common}
+      g_h A b\ne0\ \Longrightarrow\ \prob(g_U A b\ne0)\ge\alpha/D
+      \quad\text{for every \(b\in\R^k\).}
+\end{equation}
+In fact it annihilates the whole rare span.
+
+Put \(C=M_v e_y\), with \(e_y\) a unit column. The row \(g_h(M_u-M_w)\) has positive value on \(M_{t'}C\) by the choice of \(R\). There is a word \(s\) of length at most \(n\) for which
+\[
+                \xi=g_h(M_u-M_w)M_s,\qquad \xi C\ne0 .
+\]
+To see this, take the span of \(M_s C\) for \(|s|\le j\). Equality at consecutive depths makes the span invariant under all letters, and the dimension is at most \(n\). This is the standard ascending-chain argument, used for instance in~\cite[\S3]{bs}.
+
+Keep \(Rus\) and \(Rws\) with the row \(\xi\). For \emph{any} other \(v',y'\) with \(\xi M_{v'}e_{y'}\ne0\), apply~\eqref{common} to \(b=B M_sM_{v'}e_{y'}\). With probability at least \(\alpha/D\) the two counts at \(y'\) after \(URusv'\) and \(URwsv'\) differ. At least one of them then differs from one. Thus one of the two retained words gives an error probability at least \(\alpha/(2D)\).
+
+\paragraph{Second basis.}
+For each initial test \(v,y\) we have produced a row together with two words. Choose a basis from these rows in \(\R^Q\) and retain the words attached to the selected rows. Whenever an initial test reads nonzero on its own row, it must read nonzero on a basis row. The preceding paragraph therefore applies. The resulting list has size at most \(2n\), and each member costs at most \((n-1)+H+n\). Neither the path in~\eqref{graph} nor \(t'\) occurs in a retained input.
+\end{proof}
+
+\section{Comparing all tests at one suffix}\label{balance}
+An image \(P=Qp\) may have the property that each further unit of rank reduction requires many letters. We show that such an image cannot be reached too cheaply while it is still far from minimum rank.
+
+\begin{lemma}\label{exclude}
+Let \(\lambda\ge1\), \(C=4096\lambda^2D\), and \(\gamma>0\). Suppose \(P=Qp\), \(N=|P|\) and
+\begin{equation}\label{stable}
+    n\le 2\lambda(N-r),\qquad
+    N-|Pu|\le\gamma |u|\quad\text{for every word \(u\)} .
+\end{equation}
+The following inequalities cannot hold simultaneously.
+\begin{equation}\label{cheap}
+ C\gamma(|p|+L+1)\le n,\qquad C\gamma(L+1)\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose both hold. For a finite law \(\mu\) on words let \(c(\mu)=\E_\mu |U|\). Set \(\tau=1/(16\lambda D)\), let \(s_+=\max\{s,0\}\), and put
+\[
+ F(\mu,v)=\sum_{y\in P}\big(H_y(\mu,v)-\tau\big)_+,\qquad
+ J(\mu,w)=F(\mu,wp)+4\gamma\big(c(\mu)-|w|\big).
+\]
+The suffix \(p\) brings every label back into \(P\). For a fixed \(U\), the counts on \(P\) sum to \(N\), so their total absolute deviation from one equals twice the number of unoccupied states in \(P\). Each nonzero deviation is at least one in absolute value. By~\eqref{stable},
+\begin{equation}\label{mass}
+  F(\mu,wp)\le\sum_{y\in P}H_y(\mu,wp)
+    \le 2\gamma\big(c(\mu)+|w|+|p|\big).
+\end{equation}
+
+Let \(\beta=\inf_\nu\sup_w J(\nu,w)\), taking the infimum over finitely supported laws. The empty suffix gives a lower bound of zero. The law supported on the empty word and~\eqref{mass} give \(\beta\le2\gamma|p|\). Choose \(\mu\) with \(B=\sup_w J(\mu,w)<\beta+\gamma\). Then \(4\gamma c(\mu)\le B\), so \(c(\mu)\le |p|+1\). Conversely every finite law \(G\) admits a suffix \(w\) with \(J(G,w)>B-\gamma\). Neither extremum has to be attained.
+
+By~\eqref{stable} and~\eqref{cheap}, \(\E_\mu|PU|\ge N-\gamma c(\mu)>n/(4\lambda)\). Choose \(x\) with \(\prob(x\in PU)>1/(4\lambda)\). Apply Lemma~\ref{list}, adjoining the empty word to its list if needed to make it nonempty. Write \(q=|\mathcal A|\le 2n+1\). Let \(G\) be the uniform mixture of the laws \(\mu a\) over \(a\in\mathcal A\). Choose \(w\) with \(J(G,w)>B-\gamma\) and set \(v=wp\). We now have a single suffix at which to compare all these laws. From \(J(G,w)>-\gamma\) and~\eqref{mass},
+\[
+  |w|\le 3c(G)+|p|+1,\qquad
+  \sum_{y\in P}H_y(G,v)\le 12\gamma(|p|+L+1),
+\]
+using \(c(G)\le |p|+1+L\).
+
+The positive part is convex. Its loss under mixing, multiplied by \(q\), is
+\[
+ D_y=\sum_{a\in\mathcal A}(H_y(\mu a,v)-\tau)_+
+       -q(H_y(G,v)-\tau)_+\ge0 .
+\]
+Since \(J(\mu a,w)=J(\mu,aw)+8\gamma |a|\) and \(c(G)\) is the average cost,
+\begin{equation}\label{mix}
+ \sum_{y\in P}D_y
+ =\sum_{a\in\mathcal A}J(\mu a,w)-qJ(G,w)\le q\gamma(8L+1).
+\end{equation}
+For each \(y\in P\setminus Qzv\) we claim \(H_y(G,v)+D_y\ge\tau\). This holds immediately when the first term is at least \(\tau\), in particular if \(y\notin Qv\). Otherwise Lemma~\ref{list} gives one member with error probability at least \(2\tau\), and the subtracted term in \(D_y\) vanishes. This proves the claim even when different states require different members.
+
+There are at least \(N-r\) such states. Summing and using~\eqref{cheap} yields
+\[
+ \frac{n}{32\lambda^2 D}\le (N-r)\tau
+ \le 12\gamma(|p|+L+1)+(2n+1)\gamma(8L+1)
+ \le \frac{36n}{C},
+\]
+contrary to \(C=4096\lambda^2D\).
+\end{proof}
+
+
+\section{Rank losses on an interval of lengths}\label{profile}
+Keep strong connectivity and write
+\[
+     R(t)=\min_{|w|\le t}|Qw|,\qquad t=0,1,2,\ldots .
+\]
+This section uses no relation between the letters. We first compare two losses after returning to nested images. Then we turn the comparison into a bound proportional to the ratio of two time budgets.
+
+\begin{lemma}\label{twice}
+If \(2u+2n^2\le t\le v\) and \(w\ge 2v+3u+2n^2\), then
+\begin{equation}\label{second}
+ R(w)\big(R(t)+R(w)-2R(v)\big)\le 3\big(R(u)-R(w)\big)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose words \(p,z_0\) attaining \(R(u),R(v)\) within the respective budgets. Put \(S=Qp\), \(X=Qz_0p\subseteq S\), \(s=|S|\), \(m=|X|\), \(\Delta=s-m\). Thus \(R(w)\le m\le R(v)\). If \(\Delta=0\), monotonicity gives the result. Assume \(\Delta>0\) and write
+\[
+   \eta=\Delta/n,\qquad \rho=1+2\Delta/m,\qquad
+   E=s-R(t),\qquad F=m-R(w).
+\]
+
+\paragraph{Cancellation.}
+The signed row \(\row{S}-\rho\row{X}\) has total mass \(-\Delta\) and positive mass \(\Delta\). We construct a random word \(b\) of length at most \(2n(n-1)\) for which the positive mass of the \emph{mean} row
+\(\E[(\row{S}-\rho\row{X})M_b]\) is at most \(\eta\). This is the averaging operation in~\cite[\S2]{third}, with nested initial supports.
+
+Start from the empty word. If the present mean has positive mass \(P_+>\eta\), one coordinate has value at most \(-\eta\). With probability \(1/2\) append nothing. Otherwise choose a positive coordinate \(j\) with probability proportional to its mass \(p_j\) and append a route from the negative coordinate to \(j\) of length at most \(n-1\). The appended word is independent of the previous draw, so its expected matrix acts on the present mean. At each positive \(j\) the unchanged half retains at least \(p_j/2\) in positive contributions. The other half sends at least \(\eta p_j/(2P_+)\) in negative contributions there. Before cancellation total positive contributions are \(P_+\), since each map preserves total mass separately for each sign. At least \(\eta/2\) cancels. Thus at most \(2n\) steps suffice.
+
+\paragraph{Counting repeated fibres.}
+Let \(A\subseteq X\) consist of the points with at least two preimages in \(S\) under \(z_0p\). Put \(J=\{i\in S:iz_0p\in A\}\). For every word \(b\) in the law just constructed,
+\[
+   Sbp\subseteq S,\quad |Sbp|\ge s-E,\qquad |Xbpz_0p|\ge m-F .
+\]
+Indeed the last image is \(Qz_0pbpz_0p\) and its word fits the budget \(w\). At least \(|J|-E\) origins in \(S\) arrive in \(A\) under \(bpz_0p\), since \(Sbp\) misses at most \(E\) points of \(S\). At most \(|A|+F\) origins in \(X\) do, since their total number of repetitions is at most \(F\). Test the mean row on the indicator of \(\{i:ipz_0p\in A\}\). Its positive mass bound gives
+\begin{equation}\label{fibre}
+       |J|-\rho |A|\le E+\eta+\rho F .
+\end{equation}
+We have \(|J|\ge2|A|\) and \(|J|\ge\Delta+|A|\), the latter because the other \(m-|A|\) points take at most one origin each. For \(1\le \rho\le2\), use the first estimate if \(|A|\ge\Delta\) and the second otherwise. This bounds the left of~\eqref{fibre} below by \((2-\rho)\Delta\). When \(\rho>2\) the resulting inequality \((2-\rho)\Delta\le E+\eta+\rho F\) is automatic. Hence
+\[
+ m(\Delta-E-F)\le 2\Delta(\Delta+F)+m\Delta/n
+                      \le 3(\Delta+F)^2 ,
+\]
+using \(\Delta\ge1\). Now \(R(t)+R(w)-2R(v)\le\Delta-E-F\) and \(\Delta+F=R(u)-R(w)\). If the bracket on the left of~\eqref{second} is positive, replace \(m\) by \(R(w)\le m\). A nonpositive bracket gives the result immediately.
+\end{proof}
+
+\begin{lemma}\label{window}
+Suppose \(a\le B\), \(300(R(a)-R(B))\le R(B)\), and \(n\le 2^{2^h}\) for some integer \(h\ge0\). If
+\[
+  2^{h+1}(a+2n^2)\le U+2n^2,\qquad U\le V\le B,
+\]
+then
+\begin{equation}\label{slope}
+ B\big(R(U)-R(V)\big)\le
+ 4(V+3U+2n^2)\big(R(U)-R(B)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize gaps by \(g(i,j)=3(R(i)-R(j))/R(B)\) on \(a\le i\le j\le B\). They lie in \([0,1/100]\), add across adjacent intervals, and when positive are at least \(1/n\). Put \(L_0=3U+2n^2\). Suppose \(W=2V+L_0\le B\). Define \(a_0=a\), \(a_{i+1}=2a_i+2n^2\), so \(a_{h+1}\le U\). With \(x_i=g(a_i,V)\) and \(b=g(V,W)\), Lemma~\ref{twice} gives
+\[
+          x_{i+1}\le b+(x_i+b)^2,\qquad 0\le i\le h .
+\]
+In~\eqref{second} the factor \(R(W)\) may be reduced to \(R(B)\) when the bracket is positive, and a nonpositive bracket already gives \(x_{i+1}\le b\).
+
+Let \(z_i=1/(2\cdot2^{2^i})\). We have \(x_i+b\le4b+z_i\) by induction. The initial left side is at most \(1/100\), and
+\[
+     2b+(4b+z_i)^2\le2b+32b^2+2z_i^2\le4b+z_{i+1}.
+\]
+Since \(z_h\le1/(2n)\), a final application of the recurrence gives
+\[
+                    g(U,V)\le b+34b^2 .
+\]
+Indeed \(z_h\le b\) if \(b>0\). If \(b=0\), the resulting gap is at most \(z_h^2<1/n\) and must vanish.
+
+Set \(\psi(t)=t(1+34t)\) and \(x=g(U,V)\). We have \(x\le2b\) and
+\[
+     \psi(x+b)-2\psi(x)=b-x+34b^2+34x(2b-x)\ge0 .
+\]
+Thus \(\psi(g(U,V))\) at least doubles with each replacement \(V\mapsto2V+L_0\) that stays within \(B\). The quantity \(V+L_0\) doubles exactly. If \(j\) replacements fit, taking \(j\) maximal gives \(B<2^{j+1}(V+L_0)\). Consequently
+\[
+  B\psi(g(U,V))\le 2(V+L_0)\psi(g(U,B)).
+\]
+This includes \(j=0\). Since \(t\le\psi(t)\le2t\) on the interval of normalized gaps,~\eqref{slope} follows.
+\end{proof}
+
+
+\section{From the rank profile to a word}\label{finish}
+We first prove a bound in a strongly connected component. The role of the large constants is to cover two costs at once, the length of the image-producing prefix and the cost of each test.
+
+\begin{lemma}\label{local}
+Assume strong connectivity and~\eqref{graph}. For an integer \(e\ge20\), suppose
+\begin{equation}\label{localroom}
+ n\le2^{2^e},\qquad D=k+1\le2^e,\qquad
+      2^{2500e^2}(n+L+1)\le n^2 .
+\end{equation}
+Then \(2^eT<n^3\).
+\end{lemma}
+\begin{proof}
+Put \(\lambda=2^e\) and suppose \(\lambda T\ge n^3\). For \(2\lambda t\le n^3\) we have
+\begin{equation}\label{density}
+                n\le 2\lambda\big(R(t)-r\big).
+\end{equation}
+Indeed, on an image of size greater than \(r\), two states merge under \(z\). A shortest merger of those two states uses at most \(n^2\) letters, since an unmerged pair need never repeat. Iterate from an image of size \(R(t)\) to obtain \(T\le t+n^2(R(t)-r)\), which gives~\eqref{density}.
+
+\paragraph{Finding an interval.}
+Take
+\[
+   C=4096\lambda^2D,\qquad
+   K=64C\cdot3\cdot2^{e+1},\qquad t_i=n(n+L+1)K^i.
+\]
+Here \(K\le2^{4e+21}\le2^{6e}\). Since
+\(e+1+1800e(e+1)\le2500e^2\), condition~\eqref{localroom} ensures \(2\lambda t_i\le n^3\) for \(0\le i\le300(e+1)\). Some consecutive \(a=t_i\), \(B=t_{i+1}\) satisfy
+\[
+             300\big(R(a)-R(B)\big)\le R(B).
+\]
+Otherwise each block of 300 successive drops has sum strictly larger than the rank at its end. Thus each block more than halves the rank. After \(e+1\) blocks it would be below \(n/(2\lambda)\), contradicting~\eqref{density}.
+
+\paragraph{Removing the additive cost.}
+Set \(U=3\cdot2^{e+1}a\), so \(B=64CU\), \(U\ge n(L+1)\), and \(U+2n^2\ge2^{e+1}(a+2n^2)\) since \(a\ge n^2\). Choose \(f\) with \(|f|\le U\) and \(|Qf|=R(U)\). Every \(u\) satisfies
+\begin{equation}\label{buffer}
+  |Qf|-|Qfu|\le (4n/B)(6U+|u|).
+\end{equation}
+If \(U+|u|\le B\), apply Lemma~\ref{window} with \(h=e\), \(V=U+|u|\) and \(R(U)-R(B)\le n\). Otherwise the right side already exceeds \(n\).
+
+Set \(\gamma=8n/B\) and choose \(t\) minimizing \(|Qft|+\gamma |t|\). There is a shortest witness for each attainable rank, hence a minimizer. Comparison with the empty word and~\eqref{buffer} give
+\[
+    \gamma |t|\le |Qf|-|Qft|\le (\gamma/2)(6U+|t|),
+\]
+so \(|t|\le6U\). Put \(p=ft\) and \(P=Qp\). Comparison with \(tu\) now gives the bound \(|P|-|Pu|\le\gamma |u|\) with no additive term. Since \(|p|\le7U\le B\), inequality~\eqref{density} gives \(n\le2\lambda(|P|-r)\). Finally
+\[
+ C\gamma(|p|+L+1)\le (8Cn/B)\,8U=n,\qquad
+ C\gamma(L+1)\le 8CU/B\le1 .
+\]
+This contradicts Lemma~\ref{exclude}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+We first remove the upper restriction on \(n\) in~\eqref{localroom}. Choose \(e\ge d\) maximal with \(2^{2601e^2}\le n\). For \(e\ge21\) one has \(2601(e+1)^2\le 2^e\). The inequality holds at 21 and the left side grows by a factor at most two at each step. Thus \(n<2^{2601(e+1)^2}\le 2^{2^e}\). We also have \(2^e\le n\), \(k+1\le2^e\), and
+\begin{equation}\label{outer}
+  2^{2e+2500e^2}(3n+H+1)\le n^2,
+\end{equation}
+since \(3n+H+1\le 8n\) and \(2e+2500e^2+3\le2601e^2\).
+
+Call a strongly connected component terminal when every letter maps it into itself. Each path in~\eqref{graph} remains valid on such a component because the local matrices are submatrices of the original matrices. Consider one of size \(N\), with local minimum rank \(r_N\) and minimum time \(T_N\). We claim \(2^eT_N\le Nn^2\). If \(2^e N\le n\), pair merging gives \(T_N\le N^3\), which suffices. Otherwise~\eqref{outer} gives
+\[
+   2^{2500e^2}(3N+H+1)\le n^2/2^{2e}\le N^2.
+\]
+Apply Lemma~\ref{local} with \(L=2N+H\) to get \(2^e T_N<N^3\le Nn^2\). The lemma does not require \(H\le N\).
+
+Let \(c\) count the states outside terminal components. In at most \(cn\) letters we can bring the whole image into their union. At each step choose one point still outside and route it into a terminal component by a simple path. The number of outside points decreases and none can leave the union. Now concatenate local minimum-rank words, one per component. Each works on any subset of its component, and later words cannot enlarge a set. The resulting rank is the sum of the local minima, which every word must attain or exceed by restriction. Counting each terminal component separately, we get
+\[
+       2^e T\le 2^e cn+\sum_N Nn^2\le cn^2+(n-c)n^2=n^3 .
+\]
+Since \(e\ge d\), the stated inequality follows.
+\end{proof}
+
+
+\section{Formal proofs and finite checks}\label{formal}
+The \codebase{} specify Lean 4.35.0 and an exact Mathlib revision. The \replaylog{} lists the source digests, theorem types and axiom dependencies. A word is a list of actual letters. The expression \texttt{(out \(\delta\) w).card} denotes \(|Qw|\). These are the main entry points.
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item Theorem~\ref{main} is \texttt{bounded\_bracket} in \prooflink{Operator187}{Operator187.lean}. For each integer factor \(\ell\ge1\) the conclusion holds uniformly above a size threshold, with \(\ell |u|<n^3\) and \(|Qu|\le |Qz|\) for an arbitrary comparison word \(z\).
+\item \prooflink{Trading188}{Trading188.lean} and \prooflink{UniformRate}{UniformRate.lean} give the finite quantitative bounds. The statements \texttt{graph\_minimum} and \texttt{commutator\_minimum} quantify over all competing words and have no upper restriction on \(n\). In the graph statement a low-rank edge is expressed by factorization, equivalent to the matrix condition by \texttt{by\_rank}. \prooflink{LogRate}{LogRate.lean} proves~\eqref{rate} including the rounding factor. The theorem \texttt{polylogarithmic} in \prooflink{LogLimit}{LogLimit.lean} gives the uniform limit with exponents \(p,q\).
+\item \prooflink{EditedLetters}{EditedLetters.lean} proves \texttt{controlled} and \texttt{edited\_minimum} for Corollary~\ref{edits}. In \prooflink{EditedGrid}{EditedGrid.lean}, \texttt{bracket}, \texttt{connected}, \texttt{permutation\_word} and \texttt{minimum\_rank} cover Proposition~\ref{grid}. The statements \texttt{many\_periodic} and \texttt{cycle\_cover} bound fixed points of the \(m\)-th iterate and the number of representatives needed to cover them in fewer than \(m\) steps.
+\item \prooflink{Observe188}{Observe188.lean} derives Lemma~\ref{list} via implications between images. The numerical proof allows one extra input for an auxiliary prefix and uses the looser list size \(3n\). The key estimates are \texttt{exclude} in \prooflink{AttackPrice180}{AttackPrice180.lean}, \texttt{profile} in \prooflink{Profile173}{Profile173.lean}, \texttt{slope} in \prooflink{Slope173}{Slope173.lean} and \texttt{regional} in \prooflink{AllGain188}{AllGain188.lean}.
+\end{itemize}
+
+The project contains 456 local modules. Of these, 285 are unchanged from the author's \href{https://github.com/piggy20060821/automata-rank-and-compression/tree/feb3efa52a9ddacc1f1178807299d2feaadf0b5b}{earlier repository snapshot}. A file comparison accompanies the GitHub and Zenodo sources. The Hexagon supplement groups the modules into 26 files, with ambiguous names qualified explicitly. Each layout has its own compilation and kernel replay. The imported library environment is trusted. An independent Python program tests all 66,281 ordered binary actions on two through four states. It computes commutator ranks by elimination and by counting components of the equalities defining the kernel. For \(H=2\) it computes the least \(k\) satisfying~\eqref{graph} twice, by joining components in order of rank and by testing reachability on all seven word labels. In 35,616 of the 65,536 four-state actions this \(k\) is smaller than the commutator rank. It also checks the component reduction and searches for separating continuations in the strongly connected cases. On grids of side 2 through 12 it checks the cycle count for all words of length at most eight. These computations are separate from the proofs.
+
+\paragraph{Use of AI.}
+OpenAI Codex assisted with the mathematics, generated most of the text and Lean code, and ran the checks. The author checked the problem and the statement of Theorem~\ref{main}. No human review is claimed for the additional results, the detailed proofs or the Lean code.
+
+\begin{thebibliography}{10}\small\setlength{\itemsep}{2pt}
+\bibitem{bs} M. V. Berlinkov and M. Szykuła.
+\href{https://doi.org/10.1016/j.ins.2016.07.049}{Algebraic synchronization criterion and computing reset words}.
+\emph{Information Sciences} \textbf{369} (2016), 718--730. See also \href{https://arxiv.org/abs/1412.8363}{arXiv:1412.8363v3}, \S3.
+
+\bibitem{cer} J. \Cerny.
+\href{https://dml.cz/dmlcz/126647}{Poznámka k homogénnym experimentom s konečnými automatmi}.
+\emph{Matematicko-fyzikálny časopis} \textbf{14} (1964), 208--216.
+
+\bibitem{eg} G. Elek and Ł. Grabowski.
+\href{https://doi.org/10.4171/GGD/623}{Almost commuting matrices with respect to the rank metric}.
+\emph{Groups, Geometry, and Dynamics} \textbf{15} (2021), 1059--1083.
+
+\bibitem{gu} A. Gu. Reset thresholds of synchronizing automata are at most \((1/8-\delta)n^3\).
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25196201}{doi:10.5281/zenodo.25196201}.
+
+\bibitem{krv} J. Kari, A. Ryzhikov and A. Varonka.
+\href{https://doi.org/10.1007/978-3-030-24886-4_5}{Words of minimum rank in deterministic finite automata}.
+In \emph{Developments in Language Theory}, Springer, 2019, 74--87.
+
+\bibitem{lw} K. Liu and A. Wang.
+\href{https://hexagonmath.org/2612.13017v1}{Subquadratic reset bounds for synchronizing automata with group actions}.
+Hexagon preprint 2612.13017v1, 2026.
+
+\bibitem{ryst} I. Rystsov.
+\href{https://doi.org/10.1016/S0304-3975(96)00136-3}{Reset words for commutative and solvable automata}.
+\emph{Theoretical Computer Science} \textbf{172} (1997), 273--279.
+
+\bibitem{third} X. Su. Subcubic rank reduction to one third in synchronizing automata.
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25666813}{doi:10.5281/zenodo.25666813}.
+
+\bibitem{perm} X. Su. Subcubic minimum-rank words from a transitive permutation subalphabet.
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25719788}{doi:10.5281/zenodo.25719788}.
+
+\bibitem{cycles} X. Su. Subcubic minimum-rank words from a bounded number of cycles.
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25720520}{doi:10.5281/zenodo.25720520}.
+
+\bibitem{vol} M. V. Volkov.
+\href{https://arxiv.org/abs/2508.15655v4}{List of results on the \Cerny{} conjecture and reset thresholds for synchronizing automata}. arXiv:2508.15655v4, 2026.
+
+\bibitem{wd} Q. Wang and D. Dong.
+\href{https://arxiv.org/abs/2612.32328v2}{An asymptotic bound of \(0.111n^3\) for the reset thresholds of synchronizing automata}. arXiv:2612.32328v2, 2026.
+\end{thebibliography}
+\end{document}
