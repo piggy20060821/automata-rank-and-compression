@@ -1,0 +1,538 @@
+Subcubic minimum-rank words from low-rank commutators
+Xinping Su · https://orcid.org/0009-0000-5308-3012
+
+Hexagon source edition
+
+The anc directory contains the 26 Lean files for this edition. To replay the
+proofs, install Elan, Git and Python 3.10 or newer. Change to anc and run
+
+    lake exe cache get
+    lake env python3 -B verify.py
+
+The checker compiles into a temporary directory and runs LeanChecker on each
+local module. It prints the theorem types and axiom reports for 19 results.
+Compare these with kernel.log. The platform and toolchain build identifier
+may differ. The Mathlib revision is fixed by lake-manifest.json. An optional
+independent finite computation can be run with
+
+    python3 -B audit.py
+
+Its expected output is in audit.log. The formal proofs do not use this test.
+The separate GitHub and Zenodo project uses the original 456 modules and
+provides its own verification instructions. Links in the PDF refer to the
+individual modules. The article and its original supplementary material are
+available under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+
+The grouped files retain each source unit as a marked section. Imports are
+collected at the top of each file. Where imports make a name ambiguous, an
+explicitly qualified name identifies the declaration. The table below lists
+the source units in order. The two lists of theorem types and axioms agree.
+
+LowRankRelationsBlock01.lean
+     20   Connected104.lean
+    174   ComponentCount104.lean
+    296   Exit104.lean
+    431   Joining104.lean
+    616   Physical104.lean
+    780   Payment104.lean
+    900   Bound104.lean
+   1027   Intervals104.lean
+   1182   Augmentation104.lean
+   1337   Reach105.lean
+   1540   Rows105.lean
+   1678   Minimum106.lean
+   1790   Cuts106.lean
+
+LowRankRelationsBlock02.lean
+     15   Holes106.lean
+    113   Radii110.lean
+    239   Common110.lean
+    343   Shell110.lean
+    469   Cascade110.lean
+    562   Selection110.lean
+    708   Path110.lean
+    823   Schedule110.lean
+    913   Payment110.lean
+   1014   Scale110.lean
+   1127   Finite110.lean
+   1218   Rank110.lean
+   1304   Split110.lean
+   1436   Combine110.lean
+   1518   Restrict110.lean
+   1625   Universal110.lean
+   1699   Asymptotic110.lean
+
+LowRankRelationsBlock03.lean
+     18   Suffix112.lean
+    122   Drop112.lean
+    213   Bipartite114.lean
+    370   Columns114.lean
+    489   Orders114.lean
+    609   Frankl114.lean
+    749   Trace114.lean
+    874   Inside114.lean
+   1009   Calm114.lean
+   1122   Labels114.lean
+   1255   Slack114.lean
+   1352   Count114.lean
+   1457   Singles114.lean
+
+LowRankRelationsBlock04.lean
+     17   Thresholds114.lean
+    132   Pressure116.lean
+    301   Thin116.lean
+    394   Chain116.lean
+    482   Payment116.lean
+    587   Common116.lean
+    685   Transport116.lean
+    789   Simultaneous116.lean
+    890   Pinning116.lean
+   1000   Curve123.lean
+   1093   Prior123.lean
+   1229   Frame123.lean
+   1372   Peak123.lean
+   1491   Variation123.lean
+   1563   Trials123.lean
+   1663   Separation123.lean
+
+LowRankRelationsBlock05.lean
+     15   Convert123.lean
+    125   Envelope124.lean
+    271   Contrast124.lean
+    371   Price124.lean
+    459   Cuts124.lean
+    544   Links124.lean
+    640   Transfer124.lean
+    761   Family125.lean
+    810   Signals125.lean
+    911   Bound125.lean
+    986   Motion125.lean
+   1073   Scaling125.lean
+   1182   Cancellation125.lean
+   1281   Periods125.lean
+   1356   Span133.lean
+   1445   Simplex137.lean
+   1535   Links147.lean
+   1642   Components147.lean
+   1739   Packing147.lean
+
+LowRankRelationsBlock06.lean
+     16   Escape147.lean
+    117   Average149.lean
+    193   Cancel149.lean
+    290   Mixing149.lean
+    390   Tests149.lean
+    486   Powers149.lean
+    578   Maximum149.lean
+    654   Columns149.lean
+    748   Overlap149.lean
+    837   Erasure149.lean
+    934   Omitted149.lean
+   1022   Peeling149.lean
+   1103   Cut149.lean
+   1170   Rates149.lean
+   1278   Ladder149.lean
+   1351   Whole149.lean
+   1419   All149.lean
+   1526   Degrees150.lean
+   1657   Arithmetic151.lean
+   1717   Route151.lean
+
+LowRankRelationsBlock07.lean
+     10   Traces151.lean
+    123   Access151.lean
+    252   Fork151.lean
+    357   Square151.lean
+    447   Space151.lean
+    562   Window151.lean
+    649   Kernel151.lean
+    737   Lift151.lean
+    847   Folds151.lean
+    962   Adjust151.lean
+   1073   Residual151.lean
+   1175   Paired151.lean
+   1277   Directions151.lean
+   1359   Matching151.lean
+   1438   Return151.lean
+   1522   Cyclic151.lean
+   1602   Terminal151.lean
+   1731   Last151.lean
+   1838   NoJoint151.lean
+
+LowRankRelationsBlock08.lean
+     11   Atomic151.lean
+     82   Positive151.lean
+    159   Link151.lean
+    231   Rates151.lean
+    314   Step151.lean
+    410   Small151.lean
+    495   Factor151.lean
+    599   Sizes151.lean
+    686   Pairs151.lean
+    783   Through151.lean
+    855   Connected151.lean
+    930   All151.lean
+   1009   Directions152.lean
+   1122   Game152.lean
+   1225   Quotient152.lean
+   1291   Powers152.lean
+   1377   Difference152.lean
+   1471   Sheets152.lean
+   1575   Fit152.lean
+   1667   Groups152.lean
+   1749   Bill152.lean
+   1835   Boxes152.lean
+
+LowRankRelationsBlock09.lean
+     12   Orbits152.lean
+     97   Layers152.lean
+    190   Active152.lean
+    275   Separate152.lean
+    368   Budget152.lean
+    466   Trails152.lean
+    560   Offsets152.lean
+    653   Times152.lean
+    730   Costs152.lean
+    804   Zero152.lean
+    865   Play152.lean
+    946   Physical152.lean
+   1010   Ever152.lean
+   1088   Scale152.lean
+   1175   Theorem152.lean
+   1277   Mix152.lean
+   1364   Gap152.lean
+   1461   Early152.lean
+   1559   Regions152.lean
+   1641   Terminal153.lean
+   1714   Roots153.lean
+
+LowRankRelationsBlock10.lean
+     10   Frame153.lean
+    123   Pinned153.lean
+    198   Tree153.lean
+    295   Probe153.lean
+    384   Library153.lean
+    577   Catalog153.lean
+    704   Flat153.lean
+    800   Score153.lean
+    891   Interpolation153.lean
+    978   Path153.lean
+   1063   Moving153.lean
+   1186   Propagate153.lean
+   1304   Presence153.lean
+   1367   Limits153.lean
+   1469   Forever153.lean
+   1550   Bridge153.lean
+   1662   Earlier153.lean
+
+LowRankRelationsBlock11.lean
+     13   All153.lean
+     90   Clash154.lean
+    204   Pin154.lean
+    314   Band154.lean
+    490   Propagate154.lean
+    632   Cover154.lean
+    789   Star154.lean
+    955   Third154.lean
+   1064   Redirect155.lean
+   1208   RedirectSlots155.lean
+   1368   RedirectCore155.lean
+   1485   RedirectWindow155.lean
+
+LowRankRelationsBlock12.lean
+     11   RedirectMass155.lean
+    190   RedirectPressure155.lean
+    311   RedirectSpan155.lean
+    462   RedirectDrop155.lean
+    603   RedirectBudget155.lean
+    747   RedirectScale155.lean
+    839   RedirectHole155.lean
+    957   RedirectEdge155.lean
+   1085   RedirectBill155.lean
+   1219   RedirectRoutes155.lean
+   1339   RedirectDense155.lean
+   1452   RedirectBarrier155.lean
+   1545   RedirectStep156.lean
+   1652   RedirectRows156.lean
+
+LowRankRelationsBlock13.lean
+     17   RedirectSparse156.lean
+     99   RedirectPrices156.lean
+    188   RedirectDescent156.lean
+    274   RedirectLabeled156.lean
+    428   RedirectDensity156.lean
+    517   RedirectMany156.lean
+    586   RedirectLift156.lean
+    684   RedirectThin156.lean
+    803   Guard167.lean
+    902   Batch167.lean
+   1015   Shield167.lean
+   1108   CommonMean167.lean
+   1187   CostRows167.lean
+   1276   TwoLoss169.lean
+   1358   EqualMass169.lean
+   1439   Integral169.lean
+   1534   Quarter169.lean
+   1649   Divisor169.lean
+   1716   Flux171.lean
+
+LowRankRelationsBlock14.lean
+     13   Nested173.lean
+    150   Unit173.lean
+    236   Profile173.lean
+    363   Row173.lean
+    456   Window173.lean
+    555   Step173.lean
+    611   Ramp173.lean
+    758   Slope173.lean
+    896   After174.lean
+    991   Huber175.lean
+   1091   Requests175.lean
+   1202   Jensen175.lean
+   1263   Quote175.lean
+   1367   Residual175.lean
+   1451   Watch175.lean
+   1558   GridRow175.lean
+   1658   JointBill175.lean
+
+LowRankRelationsBlock15.lean
+     16   GridPrice175.lean
+    106   GapWitness175.lean
+    185   GridGap175.lean
+    265   Anchors175.lean
+    375   GridValue175.lean
+    460   MatrixDesign176.lean
+    579   Tally176.lean
+    769   DesignLaw176.lean
+    892   Swap176.lean
+    981   DesignGap176.lean
+   1076   Half176.lean
+   1173   DesignWords176.lean
+   1269   Subsample176.lean
+   1380   Entry176.lean
+   1474   Packed176.lean
+   1602   ScalePay176.lean
+
+LowRankRelationsBlock16.lean
+     20   Central177.lean
+    108   AlmostSlope177.lean
+    187   Cyclic177.lean
+    291   Ternary177.lean
+    383   DesignRho177.lean
+    484   Shift177.lean
+    598   EarlySlope177.lean
+    674   Mixture177.lean
+    775   Recurrence177.lean
+    881   ShortCost177.lean
+    963   Account177.lean
+   1052   Payment177.lean
+   1130   Cancel177.lean
+   1242   BandChoice177.lean
+   1318   RankFloor177.lean
+   1384   Weighted177.lean
+   1465   Forecast177.lean
+   1546   CubeClock177.lean
+   1632   WindowCost177.lean
+   1714   Signals177.lean
+
+LowRankRelationsBlock17.lean
+     14   ShortBand177.lean
+     68   Discount177.lean
+    132   InputTest177.lean
+    210   Image177.lean
+    320   UniformShort177.lean
+    407   Exposure177.lean
+    509   Witnesses177.lean
+    554   GateWaves177.lean
+    668   GateScale177.lean
+    740   Block177.lean
+    868   Survivors177.lean
+    944   Columns177.lean
+   1074   QuietSet177.lean
+   1168   AllWords177.lean
+   1241   Witness177.lean
+   1326   Local177.lean
+   1421   UniformReading177.lean
+   1507   BoundedWaves177.lean
+   1595   LocalUniform177.lean
+   1698   Last177.lean
+
+LowRankRelationsBlock18.lean
+     10   BoundedTime177.lean
+    100   GapPulse177.lean
+    178   OneWave177.lean
+    295   Mixed177.lean
+    371   TailGap178.lean
+    473   TinyTail178.lean
+    597   PeakStep178.lean
+    669   PhysicalLaw178.lean
+    758   Virtual178.lean
+    852   PeakGap178.lean
+    965   PeakMenu178.lean
+   1061   SupportLaw178.lean
+   1188   VisibleSupport178.lean
+   1269   PeakIteration178.lean
+   1388   SupportMix178.lean
+   1461   FirstLoss178.lean
+   1538   SupportClip178.lean
+   1608   PeakLayer178.lean
+
+LowRankRelationsBlock19.lean
+     12   Extrapolate179.lean
+    108   MarkPerspective179.lean
+    190   PriceControl179.lean
+    262   Active179.lean
+    351   MarkPair179.lean
+    441   MarkTransport179.lean
+    498   PriceDesign179.lean
+    589   MarkLarge179.lean
+    681   PriceMix179.lean
+    771   MarkDesign179.lean
+    828   PriceLoss179.lean
+    922   MarkLaws179.lean
+   1036   AllCosts179.lean
+   1117   MarkFrame179.lean
+   1236   MarkRows179.lean
+   1363   PriceNumbers179.lean
+   1427   MarkAffine179.lean
+   1513   PriceFamily179.lean
+   1592   MarkBinary179.lean
+   1697   PriceSample179.lean
+
+LowRankRelationsBlock20.lean
+     12   MarkLinks179.lean
+     97   MarkWitness179.lean
+    176   CyclePrice179.lean
+    253   PriceApex179.lean
+    361   MarkMenu179.lean
+    454   PairResidual179.lean
+    560   PriceReserve179.lean
+    653   MarkValue179.lean
+    728   GapPair179.lean
+    806   PriceFocus179.lean
+    888   MarkLinear179.lean
+    987   MarkMass179.lean
+   1080   PairPeriod179.lean
+   1190   PriceProjection179.lean
+   1269   MarkSize179.lean
+   1373   PairBranch179.lean
+   1503   PricePeel179.lean
+   1582   MarkDeficit179.lean
+
+LowRankRelationsBlock21.lean
+     10   PairLift179.lean
+    200   MarkLifts179.lean
+    283   ColumnPull179.lean
+    415   MarkPackets179.lean
+    491   LastCut179.lean
+    587   MarkReference179.lean
+    642   MarkScalar179.lean
+    715   MarkScreen179.lean
+    779   SignedTest179.lean
+    884   MarkCalibration179.lean
+    970   CommonSet179.lean
+   1089   MarkCert179.lean
+   1177   MarkNoise179.lean
+   1247   FiniteWindow179.lean
+   1372   MarkPick179.lean
+   1457   Corrected179.lean
+   1545   MarkBudget179.lean
+   1612   FocusedLP179.lean
+
+LowRankRelationsBlock22.lean
+     11   MarkAccount179.lean
+     85   PackingLaw179.lean
+    190   MarkAll179.lean
+    271   LastMatrix179.lean
+    368   MarkFinite179.lean
+    452   AllTap179.lean
+    551   MarkSettings179.lean
+    646   Field179.lean
+    741   MarkScale179.lean
+    803   FieldPacking179.lean
+    912   MarkTotals179.lean
+    991   FieldThin179.lean
+   1093   MarkResult179.lean
+   1199   TwoLabels179.lean
+   1288   MarkPaths179.lean
+   1379   CoverPair179.lean
+   1448   Uncovered179.lean
+   1512   PowerCover179.lean
+   1609   RepeatPairs179.lean
+   1703   RepeatPrice179.lean
+
+LowRankRelationsBlock23.lean
+     13   OneSide179.lean
+    118   RentOrbit179.lean
+    218   FinalLag179.lean
+    312   NoSingle179.lean
+    408   Attack180.lean
+    444   DepthControl180.lean
+    584   TwinGeom180.lean
+    683   Frame180.lean
+    775   Hinge180.lean
+    867   ProbeBasis180.lean
+    923   DepthDesign180.lean
+   1012   TwinResidual180.lean
+   1106   Basins180.lean
+   1191   Blend180.lean
+   1264   HingeNumbers180.lean
+   1323   ProbePick180.lean
+   1390   DepthMix180.lean
+   1475   TwinMatter180.lean
+   1581   MenuBill180.lean
+   1664   HingeBill180.lean
+   1734   ProbeMerge180.lean
+
+LowRankRelationsBlock24.lean
+     13   DepthLoss180.lean
+    107   TwinFlight180.lean
+    208   Calibrate180.lean
+    269   HingeTotal180.lean
+    347   ProbeCost180.lean
+    413   DepthBill180.lean
+    498   TwinScale180.lean
+    604   AttackPrice180.lean
+    700   ProbeSupply180.lean
+    754   DepthProfile180.lean
+    930   Crossing180.lean
+    987   ProbeForward180.lean
+   1055   TwinCurve180.lean
+   1155   ProbeSpan180.lean
+   1246   TwinForecast180.lean
+   1337   PairTrace180.lean
+   1433   TwinCeiling180.lean
+   1532   TwoWords180.lean
+   1635   TwinEntry180.lean
+   1717   WindowScale182.lean
+
+LowRankRelationsBlock25.lean
+     13   WindowSlope182.lean
+     74   Swap187.lean
+    183   Factor187.lean
+    310   Slide187.lean
+    419   Chains187.lean
+    528   UniformTrade187.lean
+    614   Operator187.lean
+    726   Entry188.lean
+    805   Closure188.lean
+    898   Observe188.lean
+   1001   Supported188.lean
+   1111   Intervals188.lean
+   1198   Prepare188.lean
+   1308   Relative188.lean
+   1376   PreparedTime188.lean
+   1490   Absorb188.lean
+   1568   Family188.lean
+   1640   Rate188.lean
+   1706   Gain188.lean
+   1765   AllGain188.lean
+   1838   Trading188.lean
+
+LowRankRelationsBlock26.lean
+     14   UniformRate.lean
+    130   EditedLetters.lean
+    250   LogRate.lean
+    330   EditedGrid.lean
+    645   LogLimit.lean
+

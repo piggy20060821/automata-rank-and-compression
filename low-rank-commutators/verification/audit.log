@@ -1,0 +1,12 @@
+n 2 ordered alphabets 16 strongly connected 9 separating columns checked 12
+  commutator ranks [(0, 10), (1, 6)] max lengths [(0, 1), (1, 1)]
+  chain ranks at H=2 [(0, 10), (1, 6)] strict improvements 0
+n 3 ordered alphabets 729 strongly connected 296 separating columns checked 1500
+  commutator ranks [(0, 141), (1, 330), (2, 258)] max lengths [(0, 2), (1, 2), (2, 4)]
+  chain ranks at H=2 [(0, 153), (1, 576)] strict improvements 270
+n 4 ordered alphabets 65536 strongly connected 20958 separating columns checked 272112
+  commutator ranks [(0, 2824), (1, 16224), (2, 34056), (3, 12432)] max lengths [(0, 3), (1, 3), (2, 9), (3, 9)]
+  chain ranks at H=2 [(0, 3304), (1, 38616), (2, 23616)] strict improvements 35616
+Total ordered binary automata 66281
+Grid words checked for sides 2 through 12 5621
+All finite checks passed.
