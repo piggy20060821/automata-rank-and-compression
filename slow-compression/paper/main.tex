@@ -1,0 +1,314 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[inner=25mm,outer=25mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,56,76}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksopen=true,pdfauthor={Xinping Su},pdftitle={Counting state sets with long compression times}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cerny}{\v Cern\'y}
+\newcommand{\prooflink}[2]{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/7f6706586037427444395a9eb53d6a226c13d08d/slow-compression/code/#1.lean}{\texttt{#2}}}
+\newcommand{\codebase}{\href{https://github.com/piggy20060821/automata-rank-and-compression/tree/7f6706586037427444395a9eb53d6a226c13d08d/slow-compression/code}{proof sources}}
+\newcommand{\replaylog}{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/7f6706586037427444395a9eb53d6a226c13d08d/slow-compression/verification/lean.log}{replay log}}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9500
+\widowpenalty=9500
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Counting state sets with long compression times\par}
+\vspace{.72em}
+{\large Xinping Su}\par
+\vspace{.15em}
+Independent researcher, Wuhan, China\par
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad 31 December 2026}
+\end{center}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\tail}{\mathcal L}
+\newcommand{\sets}[2]{\binom{#1}{#2}}
+\begin{abstract}
+For a set of states in a complete deterministic automaton, the first compression time is the length of a shortest word that reduces its size. We bound the number of \(k\)-sets whose finite compression time lies above any given threshold. At most one set can attain the Frankl--Pin bound, and at most two can be within one step of it. The proof determines the largest size of a uniform family in which every sequence of sets that successively introduce new pairs is short. This extremum is sharp for every feasible sequence length. Automata impose further restrictions. For \(n\ge4\) the exact maximum number of \(k\)-sets with finite compression time at least four is \(\binom{n-3}k+3\binom{n-3}{k-1}\). The classical \Cerny{} automaton attains it for every \(2\le k\le n\). The results are formalized in Lean~4.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords.} Deterministic automata, compression time, Frankl--Pin sequences, uniform families.\\
+\textbf{2020 Mathematics Subject Classification.} 68Q45, 05D05.}
+
+\section{Introduction}
+A compression algorithm can sometimes choose among several sets of the same size. A bound for the slowest set charges the same cost even when many alternatives are available. We show that a large collection must contain a faster choice as soon as at least one member is compressible.
+
+Let \(Q\) have \(n\) states. Each letter acts by a total map \(Q\to Q\), words act from left to right and \(Sw=\{xw:x\in S\}\). Fix \(2\le k\le n\). For \(S\in\binom Qk\), define
+\[
+ h(S)=\min\{|w|:|Sw|<k\}, \qquad
+ \tail_j=\{S\in\textstyle\binom Qk:j\le h(S)<\infty\},
+\]
+with \(\min\varnothing=\infty\). No connectivity or synchronization hypothesis is imposed. The classical Frankl--Pin bound~\cite{frankl,pin,kks} gives \(h(S)\le M=\binom{n-k+2}2\) whenever \(h(S)\) is finite.
+
+Every integer \(s\ge0\) has a unique expansion \(s=\binom a2+b\) with \(0\le b<a\), including \(a=1,b=0\) for zero. Put
+\[
+ F_k(s)=\binom{a+k-2}{k}+\binom{b+k-2}{k-1}.
+\]
+A binomial coefficient vanishes when its lower index is negative or exceeds its upper index.
+
+\begin{theorem}[Compression times]\label{main}
+For \(0\le s\le M\),
+\begin{equation}\label{tail}
+                    |\tail_{M-s+1}|\le F_k(s).
+\end{equation}
+More generally, if a family of distinct \(k\)-sets has more than \(F_k(s)\) members and at least one is compressible, some member can be compressed in at most \(M-s\) letters.
+\end{theorem}
+
+For \(n=10\) and \(k=4\) there are 210 possible starts. Among those of finite cost, at most one needs 28 steps, at most two need at least 27, and at most five need at least 26. Thus six choices with one compressible member guarantee a word of length at most 25.
+
+\newpage
+\subsection{The two counting problems}
+Call a list of \(k\)-sets \(S_1,\ldots,S_\ell\) a \emph{Frankl--Pin sequence} if each \(S_i\) contains a pair \(e_i\) absent from every earlier set. Here absence means \(e_i\not\subseteq S_j\) for \(j<i\). Write \(\mu(\A)\) for the maximum length using only members of \(\A\), with \(\mu(\varnothing)=0\). The following inequalities give Theorem~\ref{main}.
+\begin{align}
+ \mu(\A)+j-1 &\le M
+   &&\text{if \(j\ge1\) and \(j\le\min_{S\in\A}h(S)<\infty\)},\label{budget}\\
+ |\A| &\le F_k(s)
+   &&\text{if \(\mu(\A)\le s\)}.\label{card}
+\end{align}
+For~\eqref{budget} we append the last stages of one shortest compression to a longest sequence from all the starting sets. For~\eqref{card} we split the family at a point and count how many extra pairs its presence introduces. The second bound admits equality for each \(s\le M\).
+
+An automaton has the additional constraint that the \emph{same} letter acts on every starting set. At the threshold \(j=4\) this changes the extremum.
+\begin{proposition}[Exact count after three steps]\label{four}
+For \(n\ge4\),
+\begin{equation}\label{fourformula}
+ \max |\tail_4|=\binom{n-3}{k}+3\binom{n-3}{k-1}.
+\end{equation}
+The maximum ranges over all complete deterministic automata on \(n\) states. The binary synchronizing automaton of \Cerny{} attains it simultaneously for all \(k\).
+\end{proposition}
+For \(3\le k\le n-2\), substituting \(s=M-3=\binom{n-k+1}2+(n-k-2)\) in~\eqref{tail} gives \(\binom{n-1}k+\binom{n-4}{k-1}\). By Pascal's identity this exceeds~\eqref{fourformula} by \(\binom{n-4}{k-3}\). For the 210 starts above the two counts are 146 and 140. Section~\ref{actual} identifies the obstruction to the larger value.
+
+\subsection{Relation to earlier work}
+Frankl's skew set-pair theorem~\cite{frankl} bounds the length of a sequence on a fixed ground set. Pin's application~\cite{pin} controls a shortest compression. Kisielewicz, Kowalski and Szykuła~\cite[Theorem~1]{kks} restrict the \emph{marked pairs} to a prescribed collection \(P\) and use its synchronization height. In~\eqref{card} the restriction falls on the \emph{rows} \(S_i\). We recover a bound on the size of the entire row family from a bound on every sequence inside it. The earlier argument in~\cite[\S2]{su} reserves a set of vertices and charges a path for the marks it uses there. Here the choice among starting sets is itself the source of the saving.
+
+Gusev, Jungers and Průša~\cite{gjp} use independence numbers of graphs to study greedy synchronization. For a threshold \(j\), join two states if a word shorter than \(j\) merges them. Then \(\tail_j\) consists of the independent \(k\)-sets of this graph that eventually compress. The independence number alone does not give this count. Hughes~\cite[Theorem~24]{hughes} gives a formula for the maximum compression time at each size in the \Cerny{} automaton. We use this classical automaton as a witness and prove the upper bound in Proposition~\ref{four} across all automata. The related rendezvous problem in~\cite{bj} asks for a word merging some \(k\) states into one. Our stopping rule requires just a single collision.
+
+\newpage
+\section{An exact bound for families with short sequences}\label{families}
+In this section the rows are arbitrary \(k\)-sets. We first recall the universal length bound. Set \(d=k-2\) and \(D=n-k+2\).
+
+\begin{lemma}[Frankl~\cite{frankl}]\label{fr}
+Every Frankl--Pin sequence on \(Q\) has length at most \(\binom D2\).
+\end{lemma}
+\begin{proof}
+The two sets in the skew set-pair formulation are \(Q\setminus S_i\) and \(e_i\). For a direct proof assign to each point a vector \((1,t,\ldots,t^{D-1})\) with the parameters \(t\) distinct rationals. Every \(D\) of the vectors form a basis by the Vandermonde determinant. For each pair \(e_i\) take the exterior product of its two vectors, in any fixed order. Wedging with the product for \(Q\setminus S_i\) gives a nonzero result on the \(i\)-th pair and zero on all later pairs, which meet that complement. The empty exterior product is 1. Applying these tests to a linear relation, starting at its first nonzero coefficient, proves independence in a space of dimension \(\binom D2\).
+\end{proof}
+
+\begin{theorem}[Size of a row family]\label{family}
+For any finite family \(\A\) of distinct \(k\)-sets, \(\mu(\A)\le s\) implies \(|\A|\le F_k(s)\). If \(k\le n\) and \(0\le s\le M\), there is such a family on \(Q\) with \(\mu(\A)=s\) and \(|\A|=F_k(s)\).
+\end{theorem}
+The number \(F_k(s)\) is the result of applying Macaulay's raising operation~\cite[\S2]{mac} to the degree-two expansion of \(s\), successively up to degree \(k\). Our proof needs only Pascal's identity and sums of increasing differences.
+
+\subsection{The link at a point}
+For rows of size \(d+1\), mark a single point in each row, subject to the same rule that later marks are absent from earlier rows. Let \(g(t)=\binom{d+t}{d+1}\).
+\begin{lemma}\label{single}
+If all such lists have length at most \(t\), the number of rows is at most \(g(t)\).
+\end{lemma}
+\begin{proof}
+Induct on the number of rows. An empty family satisfies the claim, so take \(t\ge1\). If the union has size \(N\le d+t\), count all its \((d+1)\)-sets. Otherwise, at each used point \(v\), the rows avoiding it have list length at most \(t-1\). Indeed one can append any row containing \(v\) and mark \(v\). Applying induction to these proper subfamilies and summing over \(v\) gives
+\[
+     (N-d-1)|\A|\le N g(t-1)\le (N-d-1)g(t).
+\]
+For the last step use \((d+t)g(t-1)=(t-1)g(t)\) and \(N\ge d+t\). The coefficient on the left is positive.
+\end{proof}
+
+\subsection{Proof of the upper bound in Theorem~\ref{family}}
+Induct again on the number of rows. In the nonempty case \(a\ge2\). Write \(N=|\bigcup\A|\). If \(N\le d+a\), counting all \(k\)-sets gives the first term of \(F_k(s)\). Hence assume \(N\ge d+a+1\). At every used point \(v\) form the deletion and link
+\[
+  D_v=\{S\in\A:v\notin S\},\qquad
+  B_v=\{S\setminus\{v\}:v\in S\in\A\}.
+\]
+Let \(t_v\) be the largest length of a point-marked list in \(B_v\). Append such a list to a longest pair-marked list in \(D_v\), restoring \(v\) to each appended row and replacing a mark \(z\) by \(\{v,z\}\). Earlier rows of the deletion lack \(v\), and earlier appended rows lack \(z\). Thus
+\begin{equation}\label{split}
+  \mu(D_v)+t_v\le s,\qquad |B_v|\le g(t_v).
+\end{equation}
+
+\paragraph{Some \(t=t_v<a\).}
+Induction gives \(|\A|\le F_k(s-t)+g(t)\). Since \(g(0)=0\) and
+\(g(i+1)-g(i)=\binom{d+i}d\) is nondecreasing, transferring one unit from a smaller argument to a larger one cannot decrease their sum of \(g\)-values. For \(t\le b\) this gives \(g(b-t)+g(t)\le g(b)\). For \(b<t<a\), put \(u=a-1-t+b\). Then
+\[
+ s-t=\binom{a-1}2+u,\qquad
+ g(u)+g(t)\le g(a-1)+g(b),
+\]
+because \(u,t\in[b,a-1]\) and \(u+t=a-1+b\). In this branch \(0\le u<a-1\). Using \(\binom{d+a-1}k+g(a-1)=\binom{d+a}k\) proves~\eqref{card} in both cases.
+
+\paragraph{Every \(t_v\ge a\).}
+Set \(b'=\max(0,b-1)\). By~\eqref{split}, \(\mu(D_v)\le\binom{a-1}2+b'\), so induction bounds each \(|D_v|\) by \(U=\binom{d+a-1}k+g(b')\). We claim
+\[
+ N U\le(N-k)F_k(s).
+\]
+Since \(U\le F_k(s)\), it suffices to check \(N_0=d+a+1\), for which \(N_0-k=a-1\). The first term satisfies
+\[
+ N_0\binom{d+a-1}k=(a-1)\binom{d+a}k-g(a-1).
+\]
+If \(b=0\), the second term vanishes. For \(b>0\) we have
+\[
+ \begin{aligned}
+ N_0 g(b-1)&=(b-1)g(b)+(a-b)g(b-1)+g(b-1)\\
+             &\le (a-1)g(b)+g(a-1),
+ \end{aligned}
+\]
+using \((d+b)g(b-1)=(b-1)g(b)\). Adding proves the claim. Finally
+\((N-k)|\A|=\sum_v |D_v|\le N U\), and \(N>k\). This finishes the induction.
+
+\subsection{Attainment in Theorem~\ref{family}}
+Fix any \(d\)-set \(H\subseteq Q\). Write \(E\) for all pairs appearing inside some row of \(\A\). We have
+\begin{equation}\label{off}
+              \mu(\A)\le |E\cap\textstyle\binom{Q\setminus H}2|.
+\end{equation}
+For each missing pair \(e\) disjoint from \(H\), append a row \(H\cup e\) marked by \(e\). The added marks were absent from all old rows and each added row contains only its own mark outside \(H\). Lemma~\ref{fr} bounds the enlarged length by \(M\), the total number of pairs outside \(H\). Subtract the added rows.
+
+Take \(D_0\) disjoint from \(H\) with \(|D_0|=a\), and \(B\subseteq D_0\) of size \(b\). Use all \(k\)-sets of \(H\cup D_0\). When \(b>0\), take one more point \(x\) and add each row \(\{x\}\cup T\) with \(T\in\binom{H\cup B}{k-1}\). The inequality \(s\le M\) ensures \(d+a\le n\), strictly if \(b>0\). This gives \(F_k(s)\) rows. The pairs outside \(H\) are precisely those in \(D_0\) and the \(b\) pairs from \(x\) to \(B\). Thus~\eqref{off} bounds the length by \(s\). For each of these pairs \(e\), the row \(H\cup e\) is available. In any order these \(s\) rows can be marked by the corresponding pairs. This proves equality, also for the empty family at \(s=0\).
+
+\newpage
+\subsection{Why the matrix rank is a different parameter}\label{rank}
+A length-\(\ell\) list selects a triangular submatrix with nonzero diagonal in the incidence matrix of rows against pairs. Consequently \(\mu\) is at most the rank of \emph{any} matrix with that support, over any field. Theorems bounding family size under a rank cap, such as the results of Grosu, Person and Szabó~\cite{gps} for ordinary inclusion matrices, therefore address a different hypothesis. A bound on \(\mu\) alone does not give the same cap on rank.
+
+For example, write \(ijk\) for \(\{i,j,k\}\) and take
+\[
+ 012,\quad023,\quad034,\quad045,\quad015,\quad
+ 124,\quad235,\quad134,\quad245,\quad135.
+\]
+Each pair occurs twice, so a last row in a list of all ten could introduce no pair. On the other hand put \(+1,-1,+1\) in columns \(jk,ik,ij\) of row \(ijk\) for \(i<j<k\), and zeros elsewhere. On the ten columns avoiding 0 the first five rows give unit pivots. In the remaining block the columns \(13,14,24,25,35\), with signs reversed on \(14,25\), give the unsigned incidence matrix of a five-cycle, up to permutations. Its determinant has absolute value 2 by expansion along the two cyclic choices. This matrix has rational rank ten. This example distinguishes the hypotheses even for a signed matrix with exactly the inclusion support.
+
+\section{From a family to a compression word}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose \(j\ge1\), each member of \(\A\) costs at least \(j\), and some member \(S\) has a shortest compression \(w\) of finite length \(\ell\). Trace a pair of \(S\) merged by \(w\). Let \(S_i,e_i\) be the current set and tracked pair when \(i\) letters remain, for \(1\le i\le \ell\). Both have their original sizes, since no proper prefix compresses \(S\). The suffix of length \(i\) merges \(e_i\).
+
+Append to a longest sequence in \(\A\) the rows \(S_i\) marked by \(e_i\), in the order \(i=j-1,j-2,\ldots,1\). An old row containing \(e_i\) would have cost at most \(i<j\). If an earlier appended row \(S_t\), \(t>i\), contained \(e_i\), we could follow the prefix leading to \(S_t\) by the suffix of length \(i\), compressing \(S\) in \(\ell-t+i<\ell\) steps. Both possibilities are excluded. Lemma~\ref{fr} now gives~\eqref{budget}.
+
+Taking \(j=M-s+1\) and invoking Theorem~\ref{family} proves~\eqref{tail} when the tail is nonempty. The empty case is immediate. The same argument applies to any family with at least one compressible member, allowing infinite times for all others. This proves the second assertion by contraposition.
+\end{proof}
+
+The same proof accepts any upper bound on sequence length restricted to \(k\)-sets reachable from the family. Every appended row is an actual image of one of its members.
+
+\begin{corollary}[Different prefixes for different pairs]\label{prefix}
+Suppose a word of rank less than \(k\) exists, where rank means \(|Qw|\). Let \(\A\) be a family of more than \(F_k(s)\) distinct \(k\)-sets, with \(0\le s\le M\). Suppose each pair in each member of \(\A\) is contained in \(Qu\) for some word \(u\) with \(|u|\le T\) and \(|Qu|\le k\). Then some word of length at most \(T+M-s\) has rank less than \(k\).
+\end{corollary}
+\begin{proof}
+A word of rank below \(k\) compresses every \(k\)-set. Theorem~\ref{main} supplies a word \(v\) merging two points of some member of \(\A\) with \(|v|\le M-s\). Choose \(u\) for that pair alone. The image \(Qu\) loses a point under \(v\), so \(uv\) works.
+\end{proof}
+One may thus take all \(k\)-cliques of the graph formed by pairs in eligible images. The clique itself need never occur as a full image.
+
+\newpage
+\section{The exact maximum at threshold four}\label{actual}
+Call a pair \emph{missing} if no member of \(\tail_4\) contains it. Every pair mergeable in at most three letters is missing. The reverse implication is unnecessary.
+
+\begin{lemma}\label{three}
+If \(\tail_4\ne\varnothing\), there are three distinct missing pairs with empty common intersection.
+\end{lemma}
+\begin{proof}
+Follow the last three steps of a shortest compression from any member of \(\tail_4\). The tracked pairs have exact costs 3, 2 and 1, since any shorter suffix would shorten the compression. Call them \(g,f,e\), respectively. If \(e,f\) are disjoint, these pairs suffice.
+
+Otherwise let \(e\cap f=\{z\}\) and \(U=Q\setminus\{z\}\). Suppose every pair in \(U\) occurs in some member of \(\tail_4\). Then no word of length at most three compresses \(U\), as it would merge such a pair. For any letter \(a\), \(Ua\) has size \(n-1\) and contains neither \(e\) nor \(f\), since either could be compressed in at most two more steps. The unique omitted point must be \(z\). Thus every letter permutes \(U\). Every member of \(\tail_4\) must contain \(z\), since subsets of \(U\) never compress. But then no such member can contain the two other endpoints of \(e,f\) together. This contradicts the assumed coverage of pairs in \(U\). Hence some missing pair avoids \(z\), as required.
+\end{proof}
+
+\begin{lemma}\label{countthree}
+For \(n\ge4\), three distinct pairs with empty common intersection leave at most \(\binom{n-3}k+3\binom{n-3}{k-1}\) \(k\)-sets containing none of them. A three-edge path gives equality.
+\end{lemma}
+\begin{proof}
+Put \(N_i=\binom{n-i}{n-k}\) for \(i\le n\), the number of \(k\)-sets containing \(i\) fixed points. Let \(t\) be the size of the union of the three pairs. There are \(6-t\) intersecting pairs of edges, because each repeated vertex belongs to exactly two edges. There are \(t-3\) disjoint pairs of edges. Inclusion--exclusion gives the count
+\[
+  \binom nk-3N_2+(6-t)N_3+(t-3)N_4-N_t.
+\]
+By Pascal's identity the drops \(N_i-N_{i+1}\) are nonincreasing in \(i\), including the constant case \(k=n\). Thus \(N_t\ge N_3-(t-3)(N_3-N_4)\). The count is at most \(\binom nk-3N_2+2N_3\), with equality for \(t=3,4\). The value for a triangle (\(t=3\)) counts choices of at most one of its three vertices, giving the stated formula. A three-edge path has \(t=4\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{four}]
+The lemmas give the upper bound, trivially also valid for an empty tail. Relabel the \Cerny{} automaton~\cite{cer,bj} on \(0,\ldots,n-1\) with \(xr=x-1\pmod n\) and \(1b=0\), while \(xb=x\) for \(x\ne1\). All sets of size at least two compress. Indeed \(r^{n-1}b\) fixes 0, sends \(n-1\) to 0 and increments all other positive states. Its \((n-1)\)-st power is constant.
+
+The pairs mergeable within three steps are precisely \(01,12,23\), writing \(ij\) for a pair. They merge under \(b,rb,r^2b\), respectively. Only \(01\) merges in one step. Taking its two-point preimages adds only \(12\) at step two, and pulling back \(01,12\) adds only \(23\) at step three. Indeed \(b\) omits 1 while \(r\) shifts preimages up by one. Thus \(\tail_4\) consists of the \(k\)-sets avoiding exactly the edges of the three-edge path. Lemma~\ref{countthree} proves attainment.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\) & \(k\) & All starts & Bound~\eqref{tail} at \(j=4\) & Exact maximum~\eqref{fourformula} & Difference\\
+\midrule
+6 & 3 & 20 & 11 & 10 & 1\\
+8 & 4 & 70 & 39 & 35 & 4\\
+10 & 4 & 210 & 146 & 140 & 6\\
+10 & 6 & 210 & 90 & 70 & 20\\
+12 & 5 & 792 & 532 & 504 & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The last two columns follow from the formulas. The independent enumeration in Section~\ref{verification} attains the stated maximum on each row.
+
+\newpage
+\section{Verification and scope}\label{verification}
+The \codebase{} and \replaylog{} use Lean 4.35.0 and a pinned Mathlib. In Lean an uncompressible set has cost zero. Positive thresholds exclude these zeros. The family version explicitly requires one compressible member.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \prooflink{WideOrder204}{WideOrder204.lean} proves Theorem~\ref{family} in \texttt{fresh\_pair\_bound} and \texttt{fresh\_pair\_sharp}. The parameters \(q,a,b\) there equal \(k-2,a,b\) here.
+\item \prooflink{WideLoss204}{WideLoss204.lean} proves Theorem~\ref{main} in \texttt{tail\_bound} and \texttt{small\_loss}, and Corollary~\ref{prefix} in \texttt{paid\_word}. The extension argument is \texttt{loss\_extend} in \prooflink{WideRows204}{WideRows204.lean}.
+\item \prooflink{EarlyLoss}{EarlyLoss.lean} and \prooflink{EarlyCycle}{EarlyCycle.lean} prove \texttt{four\_upper} and \texttt{four\_exact}. The formal count uses \(\binom nk-3N_2+2N_3\) from Lemma~\ref{countthree}. In \texttt{four\_exact} the state count is \(m+4\).
+\end{itemize}
+
+A Python check enumerates all 33,856 families for \((n,k)=(4,2),(5,3),(6,4)\). It removes each possible last row in turn, scoring one if the row has a pair absent from the remainder and zero otherwise. It takes the maximum total recursively. It also checks the determinant in Section~\ref{rank}, every ordered binary action on two through four labelled states and the circular example up to twelve states. None of the Lean proofs uses this enumeration.
+
+The counts do not guarantee enough choices at each rank along a reset word.
+
+\paragraph{Use of AI.}
+OpenAI Codex assisted with the mathematics, generated most of the exposition and Lean code, and ran the checks. The author checked the problem and the statement of Theorem~\ref{main}. The additional threshold-four result, the detailed proofs and the Lean code have not been reviewed by a human.
+
+\begin{thebibliography}{10}\small\setlength{\itemsep}{2pt}
+\bibitem{bj} N. C. Behague and R. Johnson.
+\href{https://arxiv.org/abs/2008.12166}{Synchronizing times for \(k\)-sets in automata}.
+arXiv:2008.12166v2, 2022, pp.~2--3.
+
+\bibitem{cer} J. \Cerny.
+\href{https://dml.cz/dmlcz/126647}{Poznámka k homogénnym experimentom s konečnými automatmi}.
+\emph{Matematicko-fyzikálny časopis} \textbf{14} (1964), 208--216.
+
+\bibitem{frankl} P. Frankl.
+\href{https://doi.org/10.1016/S0195-6698(82)80025-5}{An extremal problem for two families of sets}.
+\emph{European Journal of Combinatorics} \textbf{3} (1982), 125--127.
+
+\bibitem{gps} C. Grosu, Y. Person and T. Szabó.
+\href{https://doi.org/10.1112/jlms/jdu029}{On the rank of higher inclusion matrices}.
+\emph{Journal of the London Mathematical Society} \textbf{90} (2014), 333--349.
+
+\bibitem{gjp} V. V. Gusev, R. M. Jungers and D. Průša.
+\href{https://doi.org/10.1007/978-3-319-98654-8_31}{Dynamics of the independence number and automata synchronization}.
+In \emph{Developments in Language Theory}, Springer, 2018, 379--391.
+
+\bibitem{hughes} T. B. Hughes.
+\href{https://doi.org/10.5281/zenodo.25832965}{Cerny automata: \(+1/5\,n^2\) 3-regime bound, \(n=6\) census \& \(W_8\) corank}.
+Zenodo preprint, 2026, Theorem~24. \href{https://doi.org/10.5281/zenodo.25832965}{doi:10.5281/zenodo.25832965}.
+
+\bibitem{kks} A. Kisielewicz, J. Kowalski and M. Szykuła.
+\href{https://doi.org/10.1007/978-3-319-40946-7_15}{Experiments with synchronizing automata}.
+In \emph{CIAA 2016}, LNCS \textbf{9705}, 176--188. See \href{https://arxiv.org/abs/1607.04025}{arXiv:1607.04025}, p.~3.
+
+\bibitem{mac} O. León Sánchez.
+\href{https://doi.org/10.1090/mcom/3429}{Estimates for the coefficients of differential dimension polynomials}.
+See \href{https://arxiv.org/abs/1703.00509}{arXiv:1703.00509v2}, 2018, \S2.
+
+\bibitem{pin} J.-E. Pin.
+\href{https://doi.org/10.1016/S0304-0208(08)73432-7}{On two combinatorial problems arising from automata theory}.
+In \emph{Combinatorial Mathematics}, North-Holland Mathematics Studies \textbf{75} (1983), 535--548.
+
+\bibitem{su} X. Su. Ordered pairs and a uniform cubic bound for minimum-rank words.
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25242615}{doi:10.5281/zenodo.25242615}.
+\end{thebibliography}
+\end{document}
