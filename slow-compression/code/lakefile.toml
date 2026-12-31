@@ -1,0 +1,13 @@
+name = "CompressionTails"
+version = "1.0.0"
+defaultTargets = ["CompressionTails"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "CompressionTails"
+roots = ["Bipartite114", "Chains202", "Columns114", "Connected104", "Cuts203", "EarlyCount", "EarlyCycle", "EarlyLoss", "Exit104", "Frankl114", "Orders114", "Radii110", "Reach105", "Repeat202", "Route203", "Rows105", "Sample203", "Splice203", "Triangle203", "WideCounts204", "WideFamily204", "WideLoss204", "WideMarks204", "WideOff204", "WideOrder204", "WideRows204", "WideSharp204", "WordBill202"]
+moreLeanArgs = ["-DwarningAsError=true"]

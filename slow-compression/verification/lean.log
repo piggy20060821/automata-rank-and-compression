@@ -1,0 +1,96 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+e57efeb9c36502455aec87798b065d8e7b830ca9a4b05e0caa5b11f84b17295c Chains202.lean
+db6e31fbf25706b9a45a090ee9d3156b08670f2a0a6d6bec30fa55c9bd8966ff Connected104.lean
+3069deeaac600e60018f8b4d4f120a31af95d913a56a33b70fbc95f5bbc470bb WideCounts204.lean
+9199507a0c9ed26a6c35cf718f858e93d5364b04f7af25f2cba31c9cc6073d2e WideMarks204.lean
+863fccd29a0e1ae2e4e3520938ed1e8499e3f6bff34909c37f4ac55529b1e395 Repeat202.lean
+7ceebc7ad040ec88a6572cccc49869a850249515ec24dadf949bbf6ee0e0ba99 Exit104.lean
+33e57bd8d5d70c0904131f60457e7f429b79eca71b769e395397dc1cd8ad247d WideFamily204.lean
+ec836e95114ffc5112e38c68b64b6c8ca569858965910a4dc42e666c4d6b3b76 WordBill202.lean
+d34979aad0266539822fec200116a666f38d5ff89562d586352739b5d64fc999 Reach105.lean
+ff0fd98e70e9eebb97cc72e4862cb9e5ad41e72273b3dd4240ced32b84c34729 Route203.lean
+8a8d4dc2c073640c7772ca412e48b72d7ac0799ee24a96826cec52731a61bcb9 Radii110.lean
+705d1052880c26d7f8754a9aed30668621a563861618b6f148be78edafa48ab5 Rows105.lean
+6f03ec791f6a8b3b4fef0f6d07bd77fbc005a1dbbb3fddcc669ee71514951cdb Cuts203.lean
+bf4cd00bf4e5c62b7268a83a3e0a6f0c3e4a6b1207f1de25c7c138b92e630c05 Sample203.lean
+ee8ea74fd7e3c97434506321aa87bf5559807d04a07050eacdc234c712e2009b Splice203.lean
+711522227d9dcd242752853c4b9932dc59118d060886dfc4ee7a8188a6263fe2 Bipartite114.lean
+188e61ac1dfb5316201464dd25c31e7ec2b0906cc01d789cfd0ad525f3117274 Columns114.lean
+861cbd00d479e68ffb2054ec423d458255177a8f0676e6c78ab1178f7235e8e0 Triangle203.lean
+220f842b5fe43abf35f99bb62a6b1c4e0eaabc0f9bd5734ff4b690afc2d18731 Orders114.lean
+d39d95b3545110bda3736e4b0c32d5495f84fbfcf63c851a9322a335759b9b25 Frankl114.lean
+222921ff9f0c283bbb15ab7ac051e2b19e975c28c98555f6eee4730aa692cacc WideRows204.lean
+444081443d12e44e57c105728405b8e77fd415ae6a404869e5027d71086b4868 WideLoss204.lean
+8f9a422a444d10cfe04dd5a60ebac41123373cb7ffa3a2bf24da031fcfe9bce2 EarlyCount.lean
+a3921eb050e82cf066cb37476734946ff06ed510f3dbae70f8866e29c52ffe8d WideOff204.lean
+32245304ed386ab91f0a51e298a150d16e45849aabf46f0869a9ab2e77b0b57d EarlyLoss.lean
+169448963c0d1f89be78980688f130fbf9257ac143019cfdfc4f8ed1c8ca743b WideSharp204.lean
+38f5ed59e554c2a2e4ab59c48958bbe9cf27acdd9500c863bedf79d336f30d66 EarlyCycle.lean
+6fdece0f1cedd4e3fcb13fcfc0d1e79f81ca31252df6f5806abd5e21397b9ef8 WideOrder204.lean
+Cerny204.Wide.fresh_pair_bound.{u_3} {Q : Type u_3} [DecidableEq Q] {A : Finset (Finset Q)} {q a b : ℕ}
+  (shape : Cerny204.Wide.Uniform A (q + 2)) (residue : b < a)
+  (short : ∀ (l : List (Finset Q × Finset Q)), Cerny204.Wide.FreshPairs A l → l.length ≤ a.choose 2 + b) :
+  A.card ≤ (q + a).choose (q + 2) + (q + b).choose (q + 1)
+'Cerny204.Wide.fresh_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny204.Wide.fresh_pair_sharp.{u_4} {q a b : ℕ} (Q : Type u_4) [DecidableEq Q] [Fintype Q]
+  (enough : q + 2 ≤ Fintype.card Q) (residue : b < a) (feasible : a.choose 2 + b ≤ (Fintype.card Q - q).choose 2) :
+  ∃ A,
+    Cerny204.Wide.Uniform A (q + 2) ∧
+      (∀ (l : List (Finset Q × Finset Q)), Cerny204.Wide.FreshPairs A l → l.length ≤ a.choose 2 + b) ∧
+        (∃ l, Cerny204.Wide.FreshPairs A l ∧ l.length = a.choose 2 + b) ∧
+          A.card = (q + a).choose (q + 2) + (q + b).choose (q + 1)
+'Cerny204.Wide.fresh_pair_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny204.Wide.tail_bound.{u_1, u_2} {Q : Type u_1} {L : Type u_2} [DecidableEq Q] {m a b : ℕ} [Fintype Q]
+  (F : L → Q → Q) (size : 2 ≤ m) (residue : b < a) :
+  (Cerny204.Wide.late F m (Cerny204.Wide.room Q m - (a.choose 2 + b) + 1)).card ≤
+    (m - 2 + a).choose m + (m - 2 + b).choose (m - 1)
+'Cerny204.Wide.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny204.Wide.small_loss.{u_1, u_2} {Q : Type u_1} {L : Type u_2} [DecidableEq Q] {F : L → Q → Q}
+  {A : Finset (Finset Q)} {m a b M : ℕ} (size : 2 ≤ m) (shape : Cerny204.Wide.Uniform A m)
+  (active : Cerny204.Wide.SomeLoss F A) (available : Cerny204.Wide.Capacity (Cerny204.Wide.From F A) m M)
+  (residue : b < a) (large : Cerny204.Wide.pairCap (m - 2) a b < A.card) :
+  ∃ S ∈ A, ∃ w, Cerny203.Wide.Short F S w ∧ w.length + (a.choose 2 + b) ≤ M
+'Cerny204.Wide.small_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny204.Wide.paid_word.{u_1, u_2} {Q : Type u_1} {L : Type u_2} [DecidableEq Q] {F : L → Q → Q} {A : Finset (Finset Q)}
+  {m a b T : ℕ} [Fintype Q] (size : 2 ≤ m) (shape : Cerny204.Wide.Uniform A m)
+  (low : ∃ w, (Cerny203.Wide.move F Finset.univ w).card < m) (paid : Cerny204.Wide.Covered F Finset.univ A m T)
+  (residue : b < a) (large : Cerny204.Wide.pairCap (m - 2) a b < A.card) :
+  ∃ w, w.length + (a.choose 2 + b) ≤ T + Cerny204.Wide.room Q m ∧ (Cerny203.Wide.move F Finset.univ w).card < m
+'Cerny204.Wide.paid_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny204.ThreeSteps.four_upper.{u_1, u_2} {Q : Type u_1} {L : Type u_2} [DecidableEq Q] [Fintype Q] {k : ℕ}
+  (F : L → Q → Q) (h : k ≤ Fintype.card Q) :
+  (Cerny204.Wide.late F k 4).card ≤ Cerny204.ThreeSteps.bound (Fintype.card Q) k
+'Cerny204.ThreeSteps.four_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny204.ThreeSteps.four_exact (m k : ℕ) (hk : 2 ≤ k) (small : k ≤ m + 4) :
+  (Cerny204.Wide.late (Cerny204.ThreeSteps.cycle m) k 4).card = Cerny204.ThreeSteps.bound (m + 4) k
+'Cerny204.ThreeSteps.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replayed Chains202
+replayed Connected104
+replayed WideCounts204
+replayed WideMarks204
+replayed Repeat202
+replayed Exit104
+replayed WideFamily204
+replayed WordBill202
+replayed Reach105
+replayed Route203
+replayed Radii110
+replayed Rows105
+replayed Cuts203
+replayed Sample203
+replayed Splice203
+replayed Bipartite114
+replayed Columns114
+replayed Triangle203
+replayed Orders114
+replayed Frankl114
+replayed WideRows204
+replayed WideLoss204
+replayed EarlyCount
+replayed WideOff204
+replayed EarlyLoss
+replayed WideSharp204
+replayed EarlyCycle
+replayed WideOrder204
+Kernel replay complete for 28 local modules.
