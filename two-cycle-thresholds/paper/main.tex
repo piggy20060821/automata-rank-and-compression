@@ -1,0 +1,276 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[inner=25mm,outer=25mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,56,76}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksopen=true,pdfauthor={Xinping Su},pdftitle={Exact reset and extension lengths for the two-cycle automata of Kisielewicz and Szykuła}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cerny}{\v Cern\'y}
+\newcommand{\prooflink}[2]{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/f18de7f46124437f1e4e37869aff8f489be50564/two-cycle-thresholds/code/#1.lean}{\texttt{#2}}}
+\newcommand{\codebase}{\href{https://github.com/piggy20060821/automata-rank-and-compression/tree/f18de7f46124437f1e4e37869aff8f489be50564/two-cycle-thresholds/code}{proof sources}}
+\newcommand{\replaylog}{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/f18de7f46124437f1e4e37869aff8f489be50564/two-cycle-thresholds/verification/lean.log}{replay log}}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9500
+\widowpenalty=9500
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+\newcommand{\bit}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\ks}{Kisielewicz and Szykuła}
+\newcommand{\Aut}{\mathcal A_{2m-1}}
+\newcommand{\eB}{\operatorname{ext}(B)}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\mg}{\operatorname{mg}}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Exact reset and extension lengths for the\\[3pt] two-cycle automata of Kisielewicz and Szykuła\par}
+\vspace{.72em}
+{\large Xinping Su}\par
+\vspace{.15em}
+Independent researcher, Wuhan, China\par
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad 31 December 2026}
+\end{center}
+
+\begin{abstract}
+Kisielewicz and Szykuła constructed a binary automaton on \(2m-1\) states to show that extending a subset can take quadratically many letters. They gave two parity-dependent lengths for extending the shorter cycle and left open the possibility of shorter words. For every \(m\ge3\) we prove optimality of both values. For odd \(m\) the minimum equals \(m^2-m+2\), while for even \(m\) it equals \(m^2-3m/2+4\). The reset threshold is \(2m^2-3m+4\), saving \(m-2\) letters over their displayed reset word. We also determine how many letters suffice to merge some \(j\) states on either cycle, for every feasible \(j\). Reading a word backwards reduces each update to one column and one bit. A potential accounts for the rotations needed both to create a column and to place it. The exact lengths are formalized in Lean 4.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Synchronizing automata, reset threshold, inverse images, extension method.\\
+\textbf{2020 Mathematics Subject Classification.} 68Q45, 20M35.}
+
+\section{Introduction}
+A reset word sends all states of a deterministic automaton to one state. A way to build such a word is to start with one destination and enlarge its inverse image repeatedly. The example of \ks~\cite[Fig.~1]{KS} shows why one cannot hope to perform each enlargement in linear time. They proved that one particular set needs \(m^2+O(m)\) letters on \(2m-1\) states, and explicitly left open a possible saving in the linear term.
+
+Write \(Sw=\{xw:x\in S\}\) and \(w^*S=\{x:xw\in S\}\), reading words from left to right. A word \emph{extends} \(S\) if \(|w^*S|>|S|\). Write \(\operatorname{ext}(S)\) for its minimum length, \(\mg(S)\) for the shortest length with \(|Sw|=1\), and \(\rt=\mg(Q)\) for the reset threshold on the full state set \(Q\).
+
+For \(m\ge3\), let \(Q\) consist of the two cycles of \(a\) in \(\Aut\),
+\[
+ T=(T_0,\ldots,T_{m-1}),\qquad B=(B_0,\ldots,B_{m-2}).
+\]
+Use \(T,B\) also for their state sets and write \(z=B_{m-2}\). The second letter \(b\) interchanges \(T_{m-1}\) and \(z\), fixes the remaining \(T_i\), and sends \(B_i\) to \(T_i\) for \(0\le i\le m-3\). Thus \(T_i=q_{i+1}\), \(B_i=q_{m+1+i}\), and \(B=Q_U\) in~\cite{KS}.
+
+\begin{theorem}\label{main}
+For the automaton \(\Aut\) just defined,
+\[
+\rt=2m^2-3m+4,\qquad
+\eB=\begin{cases}
+m^2-m+2&\text{if \(m\) is odd},\\
+m^2-3m/2+4&\text{if \(m\) is even}.
+\end{cases}
+\]
+\end{theorem}
+
+\paragraph{What is new.}
+The reset word in~\cite[Prop.~1]{KS} has length \(2m^2-2m+2\). We give a shorter one and a matching lower bound. For extension, both lengths in Theorem~\ref{main} already occur in the discussion after~\cite[Thm.~2]{KS}. We prove the matching lower bounds against all words. For example, on thirteen states the displayed reset length drops from 86 to 81, whereas the proposed extension length of 44 is optimal.
+
+\begin{theorem}\label{rows}
+Let \(g_R(j)=\min\{\mg(S):S\subseteq R,\ |S|=j\}\). Then
+\[
+\begin{aligned}
+g_T(j)&=2mj-3m+2 &&(2\le j\le m),\\
+g_B(j)&=2mj-3m+3 &&(2\le j\le m-1).
+\end{aligned}
+\]
+In particular \(\mg(B)=2m^2-5m+3\).
+\end{theorem}
+
+
+\paragraph{Prior work and scope.}
+For the inverse-image problems in general see Berlinkov, Ferens and Szykuła~\cite{BFS}. Miccinesi~\cite[Table E.1]{Mic} computed the maximum of the minimum extension lengths over subsets of sizes \(2,\ldots,2m-2\) for \(m=3,\ldots,8\). His six values agree with Theorem~\ref{main}. The theorem treats \(B\) for every \(m\) and makes no claim that it always maximizes the length over all subsets.
+
+The distinction between an arbitrary subset and a reachable image \(Qv\) matters here. Wu and Peng~\cite[\S5.1]{WP} point out that \(B\) is unreachable. Indeed \(Qb=T\cup\{z\}\), so \(|Quba^t\cap B|\le1\) for every \(u,t\), whereas \(Qa^t=Q\). They give a linear bound for extension from larger reachable images into proper images of this very automaton. Their separate constructions, and those of Douglas and Mghirbi~\cite{DM}, concern reachable targets. Theorem~\ref{main} does not address the general image-extension problem or give a universal bound for synchronizing automata.
+
+\paragraph{Proof idea.}
+Consecutive cycle lengths already underlie the greedy construction in~\cite{KS}. Wu and Peng~\cite[\S2]{WP} also compare two cycles on a common circle of labels in a different construction. Here the transposition at the end of the cycles requires a separate bit. We record the furthest label ever occupied, even if it is later vacated. The resulting estimate charges a rotation both for growth and for the final alignment. The alignment term determines the answer when \(m\) is even.
+
+\section{One column changes at a time}\label{state}
+Fix a destination \(y\). Read a word from right to left, taking inverse images starting with \(\{y\}\). We may restrict to nonempty final fibres, since an empty inverse image stays empty. A word containing \(N\ge1\) copies of \(b\) has the form
+\[
+ a^t(ba^{k_{N-1}})\cdots(ba^{k_1})ba^s,\qquad t,s,k_i\ge0 .
+\]
+The leftmost \(a^t\) preserves both row counts. We omit it in the calculation. We inspect a set immediately after each reverse \(b\). At that time \(B_i\) has the same membership as \(T_i\) for \(i\le m-3\), since they have the same image under \(b\). Only the bit \(w\) recording membership of \(z\) needs to be stored separately.
+
+Give \(T_i\) the label \(p+m-1-i\) modulo \(m\), so \(p\) is the label of \(T_{m-1}\). Let \(X\) consist of the occupied labels on the longer cycle, put \(X_j=\bit{j\in X}\), and define
+\[
+ H=X\cup\{p:w=1\},\qquad M=|H|.
+\]
+Subscripts and labels are read modulo \(m\), using representatives \(0,\ldots,m-1\) when comparing their sizes. After the first reverse \(b\) there is only one occupied label in \(H\). Indeed the inverse image of a singleton under \(b\) is empty, a singleton, or \(\{T_i,B_i\}\). Choose the label origin so that \(H=\{0\}\). At this stage \(w=1\) and \(X_p=1\) cannot both hold.
+
+\begin{lemma}\label{update}
+Prepend \(ba^k\), where \(k=d(m-1)+r\), \(0\le r<m-1\). With \(q=p-k\bmod m\), the new pointer is \(p'=q\). Membership in \(X\) can change only at \(q\), and
+\begin{equation}\label{eq:update}
+ w'=X_q,\qquad X'_q=
+ \begin{cases}
+ w & r=0,\\
+ X_{q-d}& r>0 .
+ \end{cases}
+\end{equation}
+The current number of origins in the two rows together is
+\begin{equation}\label{eq:size}
+ 2M-|X_p-w|-X_{p+1}.
+\end{equation}
+Each row has at most \(M\) origins.
+\end{lemma}
+\begin{proof}
+For \(i\ne m-1\), the image \(T_i ba^k=T_{i+k\bmod m}\) has old label \(q+m-1-i\). This accounts for all positions except \(q\). Since \(zb=T_{m-1}\), the new bit is \(X_q\). The image \(T_{m-1}ba^k=za^k\) is \(z\) for \(r=0\), and \(B_{r-1}\) otherwise. In the latter case \(B_{r-1}\) has the bit of \(T_{r-1}\), whose old label \(p-r\) equals \(q-d\) modulo \(m\). Finally the row counts are \(|X|\) and \(|X|-X_p-X_{p+1}+w\). Substitution of \(M=|X|+(1-X_p)w\) gives the assertions.
+\end{proof}
+
+\section{A lower bound valid for every word}\label{potential}
+Let \(D\) be the greatest representative ever to occur in \(H\) up to the current step. Initially \(D=0\), and always \(D\ge M-1\). Define the phase \(C\) and the potential \(\Phi\) by
+\[
+ C=\begin{cases}
+ m& p=D,\ X_p=w=1,\\
+ (D-p)\bmod m&\text{otherwise},
+ \end{cases}
+ \qquad
+ \Phi=(m-1)D+m(M-1)+C.
+\]
+The exceptional value assigns a full turn when both copies at the endpoint are occupied. In particular \(0\le C\le m\) and initially \(C_0\le m-1\).
+
+\begin{lemma}\label{pay}
+The update in Lemma~\ref{update} satisfies \(\Phi'-\Phi\le k\). If \(M\) increases, then it increases by one and the new pointer has \(X'_q=1,\ w'=0\).
+\end{lemma}
+\begin{proof}
+Put \(A=D'-D\) and \(e=M'-M\). Only \(q\) can be new in \(H\). If it is new, \eqref{eq:update} gives \(w'=0\) and \(X'_q=1\). Its source \(q-d\bmod m\) was in \(H\), since for \(r=0\) that source is \(p\). Hence \(e\le1\) and \(0\le A\le d\). For the last inequality, adding \(d\) to an old representative and reducing modulo \(m\) cannot produce a representative larger than \(D+d\).
+
+By the pointer rule, \(C+k+A\equiv C'\pmod m\). The assertion is equivalent to
+\begin{equation}\label{eq:turns}
+ C+k+A\ \ge\ C'+m(A+e).
+\end{equation}
+If \(e\le0\) and \(A>0\), the new pointer equals \(D'\) and has \(w'=0\), so \(C'=0\). Now \(k\ge(m-1)A\) suffices. If \(e\le0\) and \(A=0\), the congruence gives \(C+k\ge C'\) unless \(C=k=0\) and \(C'=m\). This exception cannot occur, since \(k=0\) simply interchanges the two bits at the pointer.
+
+Suppose \(e=1\). Then \(C'<m\) and \(C+r>0\). To see the latter, if \(r=0\), growth requires \(w=1\) and \(X_p=1\). Otherwise copying \(w\) to a new \(q\) would lose the old label \(p\), or create no new label at all. With both bits occupied the phase is positive.
+
+If \(A=d\), then \(A>0\), since \(d=0\) forces the source to be \(q\) itself. Thus \(C'=0\) and \(C+k+A=mA+C+r>mA\). Congruence gives \eqref{eq:turns}. If \(A<d\), then
+\[
+ C+k+A\ge 1+(m-1)(A+1)+A=m(A+1).
+\]
+Its residue is \(C^\prime<m\), so \eqref{eq:turns} again follows.
+\end{proof}
+
+\begin{corollary}\label{bill}
+With the final values of the parameters, the length \(L\) of the word satisfies
+\begin{equation}\label{eq:bill}
+ L\ \ge\ 2m(M-1)+1+s-C_0
+       +(m-1)(D-M+1)+C+(N-M).
+\end{equation}
+The last three summands are nonnegative. If \(M\ge2\) and the final update did not increase \(M\), then \(N-M\ge1\).
+\end{corollary}
+\begin{proof}
+Sum Lemma~\ref{pay} over the \(N-1\) updates. Since initially \(\Phi=C_0\), we get \(L\ge N+s+\Phi-C_0\), which rearranges to \eqref{eq:bill}. Starting at \(M=1\), each update adds at most one. A final update without growth therefore forces \(M\le N-1\).
+\end{proof}
+
+\paragraph{Why the exceptional phase is needed.}
+Start from \(T_0\). The suffix \(ba^mb\) gives \(p=D=1\), \(X=\{0,1\}\), \(w=0\), so \(M=2\), \(C=0\) and there are three origins. Prepending \(ba^m\) leaves the pointer at 1 and copies label 0. Now \(X\) and \(D\) are unchanged, but \(w=1\). There are four origins. The \(m\) rotations have bought an extra origin without a new label. With \(C=m\) the potential records the full cost of this change. In the reset lower bound below even the weaker fact that the final phase is positive will matter.
+
+\newpage
+\section{Merging within a cycle and resetting}\label{merge}
+Any word merging at least two states contains \(b\). To merge \(j\) states in either row, a fibre must have \(M\ge j\). Equation~\eqref{eq:bill} and \(C_0\le m-1\) give \(L\ge2mj-3m+2\). If equality holds, then \(M=j\) and \(N=M\). As \(j\ge2\), the final update increased \(M\), so \(X_p=1\), \(w=0\). The shorter row then contains at most \(j-1\) origins. This proves the extra unit in the bound for \(g_B(j)\).
+
+For a reset we have \(M=m\), \(X_p=w=1\). Hence \(C\ge1\), and the final update could not have increased \(M\). We gain two units in~\eqref{eq:bill}, giving \(L\ge2m^2-3m+4\).
+
+\begin{lemma}\label{witness}
+For \(2\le j\le m\), set
+\[
+ U_j=(ba^{2m-1})^{j-2}ba^m b,\qquad |U_j|=2mj-3m+2.
+\]
+For \(U_j^*\{T_0\}\) we have \(X=\{0,\ldots,j-1\}\), \(p=j-1\), \(w=0\).
+\end{lemma}
+\begin{proof}
+The first reverse \(b\) gives \(X=\{0\}\), \(p=1\), \(w=0\). The first gap \(k=m\) gives \(d=r=1\) and adds label 1. For the next gap \(2m-1\), one has \(d=2,\ r=1\), so the pointer advances by one and copies the occupied label two places behind it. This proves the formula by induction. The length follows by counting letters.
+\end{proof}
+
+\begin{proof}[Completion of the merging and reset proofs]
+The word \(U_j\) has \(j\) origins in \(T\) mapping to \(T_0\). For \(j<m\), prepend \(b\). This interchanges the bits at \(p\), and \(p+1\) is unoccupied. The count in \(B\) is now \(j\). Thus \(bU_{m-1}\) merges all of \(B\), proving Theorem~\ref{rows}. For \(j=m\), prepend \(ba\) to \(U_m\). Equation~\eqref{eq:update} with \(k=1\) leaves all top labels occupied and sets \(w'=1\), so \(baU_m\) resets \(Q\) to \(T_0\). Its length meets the lower bound.
+\end{proof}
+
+\section{Extending the shorter cycle}
+Write an extending word as \(u b a^t\) using its rightmost \(b\). Such a letter is necessary since rotations preserve \(B\). As \(b^*B=\{T_{m-1}\}\), the fibre \(u^*\{T_{m-1}\}\) must have at least \(m\) origins. In particular \(u\) itself must contain a \(b\).
+
+Apply~\eqref{eq:bill} to \(u\), writing \(s\) for its trailing rotations. For this destination the initial phase is \(C_0=s\bmod m\). Indeed the rotations first give \(T_{m-1-(s\bmod m)}\). If \(s\bmod m=0\), the reverse \(b\) leaves just \(z\) and \(p=0\). Otherwise its unique occupied top label is zero, so \(p=-s\bmod m\). Either way \(s-C_0\ge0\). With the final \(b\) restored, we have
+\begin{equation}\label{eq:ext}
+ |u b a^t|\ \ge\ 2m(M-1)+2+(m-1)(D-M+1)+C+(N-M)
+\end{equation}
+and \(M\ge\lceil m/2\rceil\) by~\eqref{eq:size}.
+
+\paragraph{Odd \(m\).}
+Put \(j=(m+1)/2\). The bound is at least \(m^2-m+2\). The word \(U_j a^{m-1}b\) attains it. Its inverse image of \(B\) is \(U_j^*\{T_0\}\), which by Lemma~\ref{witness} has \(2j-1=m\) origins.
+
+\paragraph{Even \(m\).}
+Put \(j=m/2\), so \(j\ge2\). If \(M\ge j+1\), \eqref{eq:ext} gives at least \(2mj+2\), enough for the claim. Suppose \(M=j\). Both losses in~\eqref{eq:size} must vanish, so \(X_p=w\) and \(X_{p+1}=0\). The last update could not have increased \(M\). Thus \(N-M\ge1\), and we claim that
+\begin{equation}\label{eq:align}
+ (m-1)(D-M+1)+C\ge j+1 .
+\end{equation}
+If \(D\ge j\), use \(m-1\ge j+1\). Otherwise \(D=j-1\), and \(H=\{0,\ldots,j-1\}\). When \(p\in H\), both bits there equal one. Since \(p+1\notin H\), we have \(p=D\) and hence \(C=m\). When \(p\notin H\), the exclusion of \(p+1\) gives \(j\le p\le m-2\), whence \(C=m+j-1-p\ge j+1\). This proves~\eqref{eq:align}. The resulting bound is \(2m(j-1)+j+4=m^2-3m/2+4\).
+
+For equality use \(ba^{j+1}U_j a^{m-1}b\). In the reverse computation after \(U_j\), the next gap \(j+1\) moves the pointer from \(j-1\) to \(m-2\). Both \(m-2\) and \(m-1\) are unoccupied. In~\eqref{eq:update}, \(d=0\) when \(m>4\), and \(r=0\) when \(m=4\). In either case both bits at the new pointer are zero, so \eqref{eq:size} gives \(2j=m\) origins. Counting the letters proves equality and completes Theorem~\ref{main}.\hfill\(\square\)
+
+\section{Proof verification and reproducibility}
+The \codebase{} and \replaylog{} are pinned to the same revision. In \prooflink{Rings202}{Rings202.lean}, the state \(T_i\) is represented by \(m-1-i\) on the first summand and \(B_i\) by \(m-2-i\) on the second. The Boolean values false and true denote \(a\) and \(b\), respectively. Rotation subtracts one in these coordinates. A nonzero second-row coordinate \(h\) moves to the first row at \(h+1\) under \(b\). These are exactly the transitions in Section~1.
+
+Each result listed below from \prooflink{Sharp202}{Sharp202.lean} asserts existence at the stated length together with a lower bound for every word meeting the same goal. The following map uses the names in the namespace \texttt{Cerny202.Copies.Rings}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+Reset and merging all of \(B\) & \texttt{exact\_reset}, \texttt{exact\_bottom}\\
+Extension of \(B\) by parity & \texttt{exact\_even}, \texttt{exact\_odd}\\
+The two row profiles & \texttt{exact\_top}, \texttt{exact\_bot}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 17 local modules were compiled from source in Lean 4.35.0 and replayed with \texttt{LeanChecker}. The external libraries were loaded from cache. The accompanying Python check uses the original \(q_i\) numbering and breadth-first search on inverse images for \(3\le m\le12\). It is independent of the lower-bound argument.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+States & Original word~\cite{KS} & \(\rt\) & \(\mg(B)\) & \(\eB\) & Maximum in~\cite{Mic}\\
+\midrule
+5 & 14 & 13 & 6 & 8 & 8\\
+7 & 26 & 24 & 15 & 14 & 14\\
+9 & 42 & 39 & 28 & 22 & 22\\
+11 & 62 & 58 & 45 & 31 & 31\\
+13 & 86 & 81 & 66 & 44 & 44\\
+15 & 114 & 108 & 91 & 56 & 56\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The last column concerns all nontrivial proper subsets tested in~\cite{Mic}. The adjacent column is for the particular set \(B\).
+
+\paragraph{Use of AI.}
+OpenAI Codex assisted with the mathematics, generated most of the exposition and Lean code, and ran the checks. The author checked the problem and main theorem statements. The detailed proofs and Lean code have not been reviewed by a human.
+
+\begin{thebibliography}{9}\small
+\bibitem{BFS} M. V. Berlinkov, R. Ferens and M. Szykuła.
+\href{https://doi.org/10.1016/j.jcss.2020.08.002}{Preimage problems for deterministic finite automata}.
+\emph{Journal of Computer and System Sciences} \textbf{115} (2021), 214--234.
+
+\bibitem{DM} S. Douglas and N. Mghirbi.
+\href{https://doi.org/10.5281/zenodo.25461657}{Quadratic extension of reachable images and superlinear merging of a prescribed state}.
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25461657}{doi:10.5281/zenodo.25461657}.
+
+\bibitem{KS} A. Kisielewicz and M. Szykuła.
+\href{https://doi.org/10.1007/978-3-662-48057-1_26}{Synchronizing automata with extremal properties}.
+In \emph{MFCS 2015}, LNCS \textbf{9234}, 331--343, Springer, 2015. Numbering follows \href{https://arxiv.org/abs/1608.01268}{arXiv:1608.01268}, pp.~3--5.
+
+\bibitem{Mic} M. Miccinesi. Certificates for short extending words in a finite automaton.
+\href{https://arxiv.org/abs/2609.21603}{arXiv:2609.21603}, 2026, Appendix~E.
+
+\bibitem{WP} P. Wu and Q. Peng. A disproof of the image-extension conjecture for synchronizing automata.
+Zenodo preprint, 2026. \href{https://doi.org/10.5281/zenodo.25436465}{doi:10.5281/zenodo.25436465}.
+\end{thebibliography}
+\end{document}
