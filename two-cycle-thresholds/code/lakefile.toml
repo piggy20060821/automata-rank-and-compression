@@ -1,0 +1,13 @@
+name = "DoubleCycles"
+version = "1.0.0"
+defaultTargets = ["DoubleCycles"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "DoubleCycles"
+roots = ["Attain202", "Board202", "Carriers202", "Connected104", "Enlarge202", "Even202", "Exit104", "Height202", "Laws202", "Phase202", "Read202", "Rings202", "Rows202", "Sharp202", "Sweep202", "Tick202", "Visit202"]
+moreLeanArgs = ["-DwarningAsError=true"]

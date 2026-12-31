@@ -1,0 +1,57 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+db6e31fbf25706b9a45a090ee9d3156b08670f2a0a6d6bec30fa55c9bd8966ff Connected104.lean
+7ceebc7ad040ec88a6572cccc49869a850249515ec24dadf949bbf6ee0e0ba99 Exit104.lean
+42bf00b0f5fe10282cc13c2ed216ab1bf68e79921a53b2f708130a2f731b031c Tick202.lean
+3c6623c28805c042732044ebe36c61c78550ad78e7b3ba9c9527b12328d79a10 Board202.lean
+0f82ac20511c5322b063ad361c2485d8b7811766cdf08cbe51ded56064d4156b Phase202.lean
+438b42dddb09d2a2b859fa7a7748c42ec73d98ec3f7d3d437c72760a35160cbe Height202.lean
+4018f14d9755aae001e90796850265767e75f2e18bc7af3a8436f5b7f53ecd12 Rings202.lean
+fbff20bef82b72411f096b82e29ff385bf4fcb50b166497ba6cb5dba93b8015a Read202.lean
+ae9af679ab8d23dac6cc816df011d22068f5d9e46cc3883bb607dc6a72e5a180 Sweep202.lean
+19067d87b519e8df47f6149a3c55b63232d7aa80c7f8ac98308933d1e886d325 Rows202.lean
+a9a5a3bcd31854f30bb6c033db99f72df21d8e605118f1a88a23138dc94f41bf Laws202.lean
+00a77805de4a507d51537368f0e2db039e689b11b085582180fce8ca3d3a7c13 Even202.lean
+244d44aedd91e1957fcabf2fb113e4472465e3a9c306a31ddad11ac4e21e1203 Enlarge202.lean
+017a40d67ad2907aa10cde240dc70b19fc67820a287e4e1c48386d6c152f7d60 Visit202.lean
+8a278908c5d8b46dc0bbffe8d6814a1d59ca44a3578184c1763e62843fb4e378 Carriers202.lean
+95b4827a4a6f2df40518d4c5e549eb50e640079e2b60ed2c9a408621eabe0ca0 Attain202.lean
+6d8487d82f7667785153d32c39b22f0d1db9a43b0abea44935df4a285d5eece9 Sharp202.lean
+Cerny202.Copies.Rings.exact_reset {m : ℕ} [NeZero m] [NeZero (m - 1)] (hm : 3 ≤ m) :
+  Cerny202.Copies.Rings.Sharp (Cerny202.Copies.Rings.reset m) (2 * m * m + 4 - 3 * m)
+'Cerny202.Copies.Rings.exact_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny202.Copies.Rings.exact_bottom {m : ℕ} [NeZero m] [NeZero (m - 1)] (hm : 3 ≤ m) :
+  Cerny202.Copies.Rings.Sharp
+    (fun v => ∃ y, ∀ (i : Fin (m - 1)), Cerny104.run (Cerny202.Copies.Rings.act m) v (Sum.inr i) = y)
+    (2 * m * m + 3 - 5 * m)
+'Cerny202.Copies.Rings.exact_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny202.Copies.Rings.exact_even {m l : ℕ} [NeZero m] [NeZero (m - 1)] (hl : 2 ≤ l) (hm : m = l + l) :
+  Cerny202.Copies.Rings.Sharp (Cerny202.Copies.Rings.expands m) (m * m + 4 - 3 * l)
+'Cerny202.Copies.Rings.exact_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny202.Copies.Rings.exact_odd {m l : ℕ} [NeZero m] [NeZero (m - 1)] (hl : 2 ≤ l) (hm : m + 1 = l + l) :
+  Cerny202.Copies.Rings.Sharp (Cerny202.Copies.Rings.expands m) (m * m + 2 - m)
+'Cerny202.Copies.Rings.exact_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny202.Copies.Rings.exact_top {m l : ℕ} [NeZero m] [NeZero (m - 1)] (hm : 3 ≤ m) (hl : 2 ≤ l) (e : l ≤ m) :
+  Cerny202.Copies.Rings.Sharp (Cerny202.Copies.Rings.topGoal m l) (2 * m * l + 2 - 3 * m)
+'Cerny202.Copies.Rings.exact_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny202.Copies.Rings.exact_bot {m l : ℕ} [NeZero m] [NeZero (m - 1)] (hm : 3 ≤ m) (hl : 2 ≤ l) (e : l < m) :
+  Cerny202.Copies.Rings.Sharp (Cerny202.Copies.Rings.botGoal m l) (2 * m * l + 3 - 3 * m)
+'Cerny202.Copies.Rings.exact_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replayed Connected104
+replayed Exit104
+replayed Tick202
+replayed Board202
+replayed Phase202
+replayed Height202
+replayed Rings202
+replayed Read202
+replayed Sweep202
+replayed Rows202
+replayed Laws202
+replayed Even202
+replayed Enlarge202
+replayed Visit202
+replayed Carriers202
+replayed Attain202
+replayed Sharp202
+Kernel replay complete for 17 local modules.
