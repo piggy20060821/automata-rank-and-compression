@@ -6,8 +6,9 @@ The papers here concern finite automata and locally decodable codes. Earlier not
 
 The general quadratic Černý conjecture remains open in this work. Each article has a separate [BibTeX entry](preprints.bib). The links below identify each paper and the precise scope of its Lean proofs.
 
-## Reading guide · 31 December 2026
+## Reading guide · 1 January 2027
 
+- **Maximum pair distance.** The [binary classification](extremal-pairs/) determines the whole automaton from the merging time of one pair at the upper bound, for five or more states.
 - **Prescribed-state merging.** Read the [joint treatment](prescribed-state-merging/paper/prescribed-state-merging.pdf). It corrects the status of the linear conjecture, incorporates the earlier note and improves the finite bound. The binary lower bound is due to [Douglas and Mghirbi](https://doi.org/10.5281/zenodo.25461657).
 - **Reaching minimum rank.** The [one-third paper](one-third-rank-reduction/) gives a subcubic bound for reaching one third of the states in a large synchronizing automaton. Its revision also gives a cubic bound for arbitrary attainable targets. The [low-rank commutator theorem](low-rank-commutators/) gives a subcubic bound all the way to minimum rank under a hypothesis on the letters. For a single set, see the [missing-distance theorem](ordered-pairs-rank-bounds/). For counts of slow sets, see the [compression distribution](slow-compression/).
 - **Two cycles.** The [exact-length formulas](two-cycle-thresholds/) distinguish synchronization of the whole automaton from extension of a specified subset.
@@ -15,6 +16,18 @@ The general quadratic Černý conjecture remains open in this work. Each article
 - **Invariant spaces and rank obstructions.** The [extended treatment](monolith-ranks-and-radicals/) develops the six-state example from the [early collection](https://doi.org/10.5281/zenodo.24707138). The [matrix mortality revision](https://doi.org/10.5281/zenodo.24784251) concerns a separate question.
 
 The archive links below identify the specific deposited versions. The revised PDFs and verification logs are available here alongside the earlier references.
+
+## Preprint of 1 January 2027
+
+### [Binary automata with a maximally distant pair of states](extremal-pairs/)
+
+[Casas and Montoya, p. 964](https://www.m-hikari.com/ams/ams-2018/ams-17-20-2018/p/montoyaAMS17-20-2018.pdf#page=6) found a four-state exception and asked whether there could be infinitely many. In a complete deterministic two-letter automaton with at least five states, a single pair requiring $n(n-1)/2$ letters to merge forces the entire Černý transition table up to relabelling. The reset threshold is then $(n-1)^2$. At four states, two exceptional tables with pair distance six have reset thresholds nine and eight.
+
+The proof uses the distance ordering of Casas and Montoya and the cycle lemma of [Gonze](https://hdl.handle.net/2078.5/169526). A relative map has exactly one incoming pair from outside each nonempty proper union of final orbit blocks. Applying this fact to the last block and the last two blocks together forces the cyclic order.
+
+[PDF · 9 pages](extremal-pairs/paper/extremal-pairs.pdf) · [LaTeX](extremal-pairs/paper/main.tex) · [Zenodo · 10.5281/zenodo.25865952](https://doi.org/10.5281/zenodo.25865952) · [Source archive](https://zenodo.org/records/25865952/files/extremal-pairs-sources.zip?download=1) · [Hexagon 2701.00521v1](https://hexagonmath.org/2701.00521v1)
+
+[28 Lean modules](extremal-pairs/code/) · [Unique entry](extremal-pairs/code/WideEntry206.lean#L68) · [Classification](extremal-pairs/code/WideClassify206.lean#L113) · [Equivalence](extremal-pairs/code/WideConverse206.lean#L77) · [Reset threshold](extremal-pairs/code/WideCost206.lean#L121) · [Four states](extremal-pairs/code/BoundaryFour.lean#L73) · [Kernel replay](extremal-pairs/verification/lean.log) · [All five-state tables](extremal-pairs/verification/all5.cpp)
 
 ## Three preprints of 31 December 2026
 
@@ -166,7 +179,7 @@ The [consolidated paper](prescribed-state-merging/) incorporates this argument, 
 
 ## Checking a theorem
 
-Use [elan](https://github.com/leanprover/elan) and Python 3.10 or later. From the directory of any of the eleven preprints of 27, 28 or 31 December, run
+Use [elan](https://github.com/leanprover/elan) and Python 3.10 or later. From the paper directory of the 1 January 2027 preprint or any of the eleven preprints of 27, 28 or 31 December 2026, run
 
 ~~~sh
 cd code
@@ -174,7 +187,7 @@ lake exe cache get
 sh check.sh
 ~~~
 
-These projects use Lean 4.35.0. The verifier rebuilds the dependency graph locally in an empty directory, checks the listed theorem types and their axiom dependencies, and calls LeanChecker’s `replayFromImports` for each module. Some earlier build logs reuse identical modules across projects. Each 31 December archive was rebuilt and replayed separately. To reproduce the independent finite tests for the five preprints of 28 December and the three preprints of 31 December, run `python3 -B verification/audit.py` from its paper directory. The GitHub and Zenodo archives preserve the individual Lean files. For the low-rank commutator paper of 31 December and the three largest submissions of 28 December, the Hexagon source packages group the proofs into fewer Lean files under `anc/`. Each grouped project was separately compiled and checked. For the binary avoidance construction, run `python3 -B verification/audit.py` from the paper directory to reproduce the 103 finite tests.
+These projects use Lean 4.35.0. The verifier rebuilds the dependency graph locally in an empty directory, checks the listed theorem types and their axiom dependencies, and calls LeanChecker’s `replayFromImports` for each module. Some earlier build logs reuse identical modules across projects. The Zenodo archives of 31 December 2026 and 1 January 2027 were rebuilt and replayed separately. To reproduce the independent finite tests for the five preprints of 28 December, the three of 31 December and the paper of 1 January, run `python3 -B verification/audit.py` from its paper directory. The GitHub and Zenodo archives preserve the individual Lean files. For the low-rank commutator paper of 31 December and the three largest submissions of 28 December, the Hexagon source packages group the proofs into fewer Lean files under `anc/`. Each grouped project was separately compiled and checked. For the binary avoidance construction, run `python3 -B verification/audit.py` from the paper directory to reproduce the 103 finite tests.
 
 For the six earlier preprints, run the following from the selected paper directory.
 
@@ -187,9 +200,11 @@ python3 -B verify.py
 
 For those six projects the verifier compiles the local modules into an empty temporary directory with warnings treated as errors. It checks the axiom reports for the indicated theorems and replays each local module with `leanchecker`. External packages use their pinned caches. Numerical suffixes in module and namespace names are internal proof identifiers.
 
-Across all seventeen projects, 2,361 Lean module files represent 992 distinct sources after exact duplicates are removed. The three preprints of 31 December use 501 module files, of which 490 are distinct. The five preprints of 28 December use 1,144 module files, of which 539 are distinct. The three preprints of 27 December use 495 module files, of which 306 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
+Across all eighteen projects, 2,389 Lean module files represent 1,020 distinct sources after exact duplicates are removed. The three preprints of 31 December use 501 module files, of which 490 are distinct. The five preprints of 28 December use 1,144 module files, of which 539 are distinct. The three preprints of 27 December use 495 module files, of which 306 are distinct. For a map of the formalized statements, open the relevant article directory. Corollary 8 of the one-cluster paper is proved in the text. The monolith paper also contains classifications and equality constructions proved in the text, and the avoiding-word paper gives the running-time analysis in the text.
 
 ## Rebuilding the PDFs
+
+For the 1 January 2027 preprint, use the same three-pass pdfLaTeX procedure as for the 31 December preprints with `SOURCE_DATE_EPOCH=1798804800`. Rebuilding the archived source reproduced the text, links and page images of all nine pages.
 
 For each preprint of 31 December, run pdfLaTeX on `paper/main.tex` from its own paper folder three times with shell escapes disabled and `TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=1798725600`. The PDFs rebuilt from the public archives had identical text, links and page images under pdfTeX 1.40.29. The internal PDF file identifier can depend on the output directory.
 
@@ -226,7 +241,7 @@ Other TeX distributions can produce a different file hash. Hexagon recompiles th
 
 ## Provenance
 
-OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. The review statements below concern the original manuscripts. No human review is claimed for additions made on 29 December. For the three preprints of 31 December and the five of 28 December 2026 the author checked and understood the questions and main theorem statements. No human review is claimed for the detailed proofs or for secondary results added during preparation of the latest three preprints. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
+OpenAI Codex assisted with the research, proof development, formalization, computations and writing. The text was primarily AI-generated. For the 1 January 2027 preprint the author checked the problem and main theorem statement. The detailed proofs and Lean code for this paper have not been reviewed by a human. The following review statements concern the original December manuscripts. No human review is claimed for additions made on 29 December. For the three preprints of 31 December and the five of 28 December 2026 the author checked and understood the questions and main theorem statements. No human review is claimed for the detailed proofs or for secondary results added during preparation of the three preprints of 31 December. For the three preprints of 27 December 2026 the author reviewed the manuscripts, including their mathematical proofs. For the six earlier preprints the author reviewed the problems and main theorem statements. The Lean files have been checked by machine and have not been reviewed by a human. The repository includes kernel replay logs and separate finite checks.
 
 ## License
 
