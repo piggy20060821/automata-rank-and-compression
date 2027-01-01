@@ -1,0 +1,394 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[inner=25mm,outer=25mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{25,56,76}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksopen=true,pdfauthor={Xinping Su},pdftitle={Binary automata with a maximally distant pair of states}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cerny}{\v Cern\'y}
+\newcommand{\prooflink}[2]{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/a2e5edfe3874fadd636122256ee76d3ffa3546e1/extremal-pairs/code/#1.lean}{\texttt{#2}}}
+\newcommand{\codebase}{\href{https://github.com/piggy20060821/automata-rank-and-compression/tree/a2e5edfe3874fadd636122256ee76d3ffa3546e1/extremal-pairs/code}{proof sources}}
+\newcommand{\replaylog}{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/a2e5edfe3874fadd636122256ee76d3ffa3546e1/extremal-pairs/verification/lean.log}{replay log}}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9500
+\widowpenalty=9500
+\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}}
+\newcommand{\rt}{\operatorname{rt}}
+\newcommand{\binQ}{\binom{Q}{2}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pn}{\operatorname{pos}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cn}{\mathcal C_n}
+\newcommand{\auditlink}{\href{https://github.com/piggy20060821/automata-rank-and-compression/blob/a2e5edfe3874fadd636122256ee76d3ffa3546e1/extremal-pairs/verification/audit.py}{enumeration script}}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Binary automata with a maximally\\[3pt] distant pair of states\par}
+\vspace{.72em}
+{\large Xinping Su}\par
+\vspace{.15em}
+Independent researcher, Wuhan, China\par
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\quad
+\href{mailto:13124268021@163.com}{13124268021@163.com}\quad 1 January 2027}
+\end{center}
+
+\begin{abstract}
+The shortest merging word for a pair of states in an \(n\)-state deterministic automaton has length at most \(\binom n2\) if such a word exists. Casas and Montoya exhibited a binary automaton on four states that attains this bound without being isomorphic to the \Cerny{} automaton. We prove that for every \(n\ge5\) equality for a single pair determines both letters up to relabelling. One letter rotates the states and the other moves just one state to its successor. The reset threshold is therefore \((n-1)^2\). The proof orders the orbits of the permutation letter along a shortest merging path. A relative map admits exactly one incoming pair from outside each union of final orbits. Applying this restriction to the last orbit and to the last two together forces the cyclic order. A second four-state table has pair distance six and reset threshold eight. The classification and both boundary examples are formalized in Lean~4.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Synchronizing automata, merging words, reset threshold, pair graph.\\
+\textbf{2020 Mathematics Subject Classification.} 68Q45, 20M35.}
+
+\section{Introduction}
+A word that merges two states erases the distinction between them. A reset word erases all distinctions at once. At the largest possible finite pair distance, a shortest merging word visits \emph{every} pair. For two letters and at least five states, this one path determines the entire automaton.
+
+Fix a complete deterministic automaton \(\A\) with state set \(Q\) of size \(n\). Each letter is a map \(Q\to Q\). We read words from left to right and write \(w(x)\) for the image of \(x\). Put \(N=\binom n2\). For distinct \(x,y\), write \(xy=\{x,y\}\) and let \(d(xy)\) be the least \(|w|\) such that \(w(x)=w(y)\), taking \(d(xy)=\infty\) if no such word exists. The reset threshold \(\rt(\A)\) is the shortest length taking \(Q\) to a singleton, with the same convention. No shortest merging path repeats a pair, so every finite \(d(xy)\) is at most \(N\).
+
+\begin{theorem}\label{thm:main}
+Let \(\A\) have two letters and \(n\ge5\) states. Some pair has distance \(N\) if and only if the states and letters can be named so that \(Q=\{0,\ldots,n-1\}\) and
+\begin{equation}\label{eq:table}
+ u(i)=i+1\pmod n,\qquad
+ f(i)=\begin{cases}i&0\le i<n-1,\\0&i=n-1.\end{cases}
+\end{equation}
+In this case \(d(\{0,\lfloor n/2\rfloor\})=N\) and \(\rt(\A)=(n-1)^2\).
+\end{theorem}
+
+Write \(\cn\) for~\eqref{eq:table}. The theorem assumes neither synchronization nor a full-cycle letter.
+
+\subsection{Prior results and the boundary at four states}
+\Cerny{} introduced the family \(\cn\) and established its reset threshold~\cite{cerny}. Montoya and Nolasco~\cite[Theorem~1]{mn} treated the pair bound at even orders. Casas and Montoya~\cite[pp.~961--964]{cm} described the extremal pairs in the family and proposed the converse for binary automata in their Conjecture~3.1. In the same paper they refuted it at order four, using the automaton of \Cerny{}, Pirick\'a and Rosenauerov\'a~\cite[Remark~1, Fig.~9]{cpr}. They then asked whether infinitely many exceptions exist and whether attaining the pair bound forces the square reset threshold~\cite[p.~964, item~3.3]{cm}.
+
+Theorem~\ref{thm:main} confines binary exceptions to at most four states. Hence there are only finitely many exceptional isomorphism classes.
+
+The reset threshold distinguishes the two exceptions at order four. The example in~\cite{cm} needs nine letters to reset. A different table in Section~\ref{sec:boundary} needs only eight, although a pair still needs six. This disproves the unrestricted implication about the reset threshold even over two letters.
+
+He, Chen, Li and Sun~\cite{he} classify circular automata with an extremal reset threshold. Their hypotheses concern a full cycle and the time to reset \emph{all} states. Here both facts follow from a condition on one pair. The general \Cerny{} conjecture concerns \(\rt(\A)\le (n-1)^2\) for all synchronizing automata~\cite{survey}. We treat binary automata attaining the pair bound.
+
+\subsection{The proof in outline}
+Casas and Montoya ordered the pairs by distance and obtained the two letter types. Gonze's cycle lemma~\cite[Lemma~3.3.4]{gonze} puts the orbits of the permutation letter into consecutive blocks in this order. We study inverse images of \emph{unions of consecutive blocks at the end of the path}. Undoing one permutation step before applying the singular letter defines a single map on states. Across each cut in the list of blocks, exactly one outside pair maps into the final blocks. This makes it possible to test an entire candidate orbit by lifting its edges.
+
+The map has a tail entering either a fixed point or a two-cycle. In the first case the last block recovers the cyclic order of the states. In the second case the last block alone allows several possible graphs. The additional restriction on the last two blocks eliminates the remaining possibilities. The binary hypothesis makes the same singular letter responsible for every change of block.
+
+\section{The order of the pairs}\label{sec:order}
+Suppose from now through Section~\ref{sec:swap} that \(d(xy)=N\) for some \(xy\) and \(n\ge5\). Identify all singleton images with a terminal symbol \(\bot\), and set \(d(\bot)=0\). Write the pairs along a shortest merging path in positions \(1,\ldots,N\), with \(\pn(\bot)=N+1\). Each suffix is shortest for the pair at its start. Thus
+\begin{equation}\label{eq:path}
+ d(A)=N+1-\pn(A),\qquad \pn(g(A))\le\pn(A)+1
+\end{equation}
+for every pair \(A\) and every letter \(g\). Here and below a map acts on both endpoints of a pair. All pairs occur, each with a different distance.
+
+\begin{lemma}\label{lem:letters}
+There is one permutation letter \(u\) and one letter \(f\) of rank \(n-1\). Each orbit of \(u\) on unordered pairs is a consecutive block in the path, traversed in \(u\)-order.
+\end{lemma}
+\begin{proof}
+Only the pair at position \(N\) can collapse under a letter, and some letter must collapse it. Every singular letter therefore has a single double fibre and rank \(n-1\). If both letters collapsed the same pair \(rs\), the pairs \(rz,sz\) for a third state \(z\) would have identical images under each letter and hence equal distances. This proves the first assertion as in~\cite[Section~3.1]{cm}.
+
+For the second assertion, apply the cycle observation of~\cite[Lemma~3.3.4]{gonze}. Starting at the earliest pair of one orbit, follow \(u\). Until the first return, each new image has to be the next position. Indeed, it cannot skip a position by~\eqref{eq:path}, and every position visited except the first already has its predecessor under \(u\). A return closes the orbit.
+\end{proof}
+
+Number the blocks \(B_1,\ldots,B_L\) from the easy end. The path runs through \(B_L,\ldots,B_1\) in that order. Write \(P_j\) for the first pair encountered in \(B_j\), and put \(U_k=B_1\cup\cdots\cup B_k\). Use ordinary function composition to define
+\[
+                         F=f\circ u^{-1}.
+\]
+This auxiliary map is used only to compare positions. Lengths always count letters from \(\{u,f\}\).
+
+\newpage
+\begin{lemma}[One incoming pair]\label{lem:cut}
+The block starts satisfy
+\begin{equation}\label{eq:start}
+ F(P_1)=\bot,\qquad F(P_j)=P_{j-1}\quad(2\le j\le L).
+\end{equation}
+For any other pair \(A\),
+\begin{equation}\label{eq:non}
+                          \pn(F(A))\le\pn(A).
+\end{equation}
+Consequently, for \(1\le k<L\),
+\begin{equation}\label{eq:cut}
+                  F^{-1}(U_k)\setminus U_k=\{P_{k+1}\}.
+\end{equation}
+Preimages in~\eqref{eq:cut} are taken among unordered pairs of distinct states.
+\end{lemma}
+\begin{proof}
+The last pair of \(B_j\) is \(u^{-1}(P_j)\). Applying \(u\) would return it to its own block, so the path must use \(f\) to leave. This gives~\eqref{eq:start}, including for one-pair blocks. For a nonstart \(A\), the preceding position is \(u^{-1}(A)\). Apply~\eqref{eq:path} there with \(g=f\) to obtain~\eqref{eq:non}. In particular no nonstart collapses under \(F\). A pair outside \(U_k\) lies earlier than every member of \(U_k\). Only a start can move across this cut, and~\eqref{eq:start} identifies exactly one.
+\end{proof}
+
+For example, in \(\mathcal C_5\) the path has two blocks. Digits in each pair denote the two state labels.
+\[
+ \underbrace{02,\ 13,\ 24,\ 03,\ 14}_{B_2}
+ \ \xrightarrow{\ f\ }\ {}
+ \underbrace{01,\ 12,\ 23,\ 34,\ 04}_{B_1}
+ \ \xrightarrow{\ f\ }\ \bot .
+\]
+The steps inside either block use \(u\). The transition into \(B_1\) is \(f(14)=01\), while the corresponding preimage under \(F\) is \(02\). Keeping these two pairs distinct is essential for counting word lengths.
+
+\subsection{Graphs of the blocks}
+Regard a block as an undirected graph on \(Q\), with one edge per pair. Put \(T=B_1\) and \(S=B_2\). A \emph{lift} of an edge is a pair mapping to that edge under \(F\). By~\eqref{eq:cut} every lift of an edge of \(T\) lies in \(T\) except for \(P_2\). When \(L\ge3\), the only lift into \(T\cup S\) from outside \(T\cup S\) is \(P_3\).
+
+The point cycles of \(u\) determine all possible block graphs. Within one cycle of length \(s\), edges in an orbit have a fixed cyclic gap \(j\), where \(1\le j\le\lfloor s/2\rfloor\). They form a matching if \(2j=s\), and otherwise a union of cycles of equal length. For two different point cycles of lengths \(r,s\), put \(g=\gcd(r,s)\). On indexing each cycle in rotation order, the difference of the two indices modulo \(g\) is invariant and determines the orbit by the Chinese remainder theorem. There are \(g\) such orbits. Each is a union of \(g\) disjoint copies of \(K_{r/g,s/g}\). Points outside the participating cycles are isolated.
+
+In particular, if the point cycle lengths are \(s_1,\ldots,s_m\), then
+\begin{equation}\label{eq:count}
+ L=\sum_{i=1}^m\lfloor s_i/2\rfloor+
+       \sum_{1\le i<j\le m}\gcd(s_i,s_j)\ \ge\ \lfloor n/2\rfloor.
+\end{equation}
+For \(m=1\) equality holds. For \(m\ge2\) the right side of the counting formula is at least \((n-m)/2+\binom m2\ge n/2\). Thus \(L\ge2\), and \(L=2\) is possible here only for a five-cycle.
+
+\subsection{The functional graph of the relative map}
+\begin{lemma}\label{lem:tail}
+The nonperiodic states of \(F\) form a single tail
+\[
+            p_t\longmapsto p_{t-1}\longmapsto\cdots
+            \longmapsto p_1\longmapsto p_0 ,
+\]
+where \(p_0\) is periodic. The unique state without a preimage is \(p_t\). Either every periodic state is fixed or the entire periodic part is a two-cycle. Moreover \(L\le t\) and \(p_j\in P_j\) for \(1\le j\le L\).
+\end{lemma}
+\begin{proof}
+Since \(F\) has rank \(n-1\), its indegrees are one zero, one two and otherwise ones. Following the orbit from the omitted state to its first cycle uses both incoming edges of the entry point. The remaining states form disjoint cycles.
+
+A pair of distinct periodic points is periodic as a pair. It cannot be a start, since every start eventually collapses by~\eqref{eq:start}. Along its orbit positions cannot increase by~\eqref{eq:non}. Periodicity makes them constant, so each periodic pair is fixed as a set. With at least three periodic points, intersecting two such pairs fixes every point individually. This leaves only the stated alternatives.
+
+Give \(p_i\) depth \(i\) and the other periodic points depth zero. Two distinct states cannot first coalesce while the state of greater depth is still on the tail. After both enter the periodic part, the restriction of \(F\) is a permutation. Thus for any pair that coalesces, its first collision time is the larger of the two depths. The collision time of \(P_j\) is exactly \(j\) by~\eqref{eq:start}. There is just one state of depth \(j\).
+\end{proof}
+
+\section{A tail entering a fixed point}\label{sec:fixed}
+Suppose all periodic points are fixed. A fixed point other than \(p_0\) has no preimage except itself, so cannot occur in a start. Consider the two lists
+\[
+               A_i=p_{i-1}p_i,\qquad D_i=p_0p_i
+                     \qquad (1\le i\le t).
+\]
+Both begin with \(P_1\), and \(F\) decreases the index by one above index one. Since \(A_2\ne D_2\), at least one list contains no start of index greater than one. Otherwise~\eqref{eq:start} and Lemma~\ref{lem:tail} would force both \(A_2\) and \(D_2\) to equal \(P_2\). By~\eqref{eq:non} the list with no further start lies entirely in \(T\). Indeed every successive member comes later in the path, and \(T\) is the final block.
+
+In either list the edges connect all of \(p_0,\ldots,p_t\). Thus both endpoints of every start lie in a single connected component of \(T\). The permutation \(u\) permutes the components of \(T\), including isolated vertices. A pair joining two components could never lie in the orbit of any start. Since the starts represent all orbits, \(T\) is connected and spanning.
+
+\begin{lemma}\label{lem:trans}
+In the fixed-point case \(u\) is a full cycle.
+\end{lemma}
+\begin{proof}
+Otherwise the description of block graphs forces \(T\) to be a complete bipartite graph on two point cycles \(X,Y\), with \(p_0\in X\) and \(p_1\in Y\). For each \(y\in Y\setminus\{p_t\}\) choose a preimage \(z\) under \(F\). Then \(p_0z,p_1z\) both lift \(p_0y\), and exactly one is outside \(T\). Distinct \(y\)'s give different outside lifts. The unique exception \(P_2\) implies \(|Y|\le2\), with \(p_t\in Y\) if equality holds.
+
+If all \(D_i\) lie in \(T\), then \(p_1,\ldots,p_t\in Y\), so \(t=2\) since \(2\le L\le t\). The only lift of \(P_1\) outside \(T\) is \(A_2=P_2\). Neither start lies within \(X\), so \(|X|=1\), contradicting \(n\ge5\).
+
+If all \(A_i\) lie in \(T\), the tail alternates sides. We have \(t\le2\) if \(|Y|=1\), and \(t\le3\) if \(|Y|=2\) because the final index \(t\) must then be odd. Here \(P_2=D_2\). Any \(w\in X\) off the list \(p_0,\ldots,p_t\) is fixed. Then \(wp_2\) lies outside \(T\) and lifts \(wp_1\in T\), but differs from \(P_2\). This is impossible, so \(X\subseteq\{p_0,p_2\}\), again giving at most four states.
+\end{proof}
+
+It follows that \(T\) is a spanning cycle. If all \(D_i\) lie in \(T\), the degree of \(p_0\) gives \(t=2\) and \(P_2=A_2\). Let \(w\) be the neighbour of \(p_1\) other than \(p_0\). It differs from \(p_2\), since the spanning cycle has no triangle. Thus \(w\) is fixed. The lift \(wp_2\) of \(wp_1\) differs from \(P_2\) and belongs to \(T\). This closes the four-cycle \(p_0,p_1,w,p_2,p_0\), impossible in a cycle of length \(n\ge5\).
+
+Hence all \(A_i\) belong to \(T\), and \(P_2=D_2\). If \(t<n-1\), the neighbour \(w\) of \(p_0\) other than \(p_1\) lies outside the path \(p_0,\ldots,p_t\). Otherwise a shorter cycle would close. Again \(w\) is fixed. Now \(wp_1\) lifts \(wp_0\) and is different from \(P_2\), so \(wp_1\in T\), creating a triangle. Thus \(t=n-1\).
+
+In the cyclic order \(p_0,p_1,\ldots,p_{n-1}\) of \(T\), the automorphism \(u\) must be a rotation. A reflection has order at most two. By~\eqref{eq:non}, \(A_1,\ldots,A_{n-1}\) occur in this order in \(T\), with only the closing edge \(p_{n-1}p_0\) left to insert. Some \(A_i,A_{i+1}\) are consecutive and \(u(A_i)=A_{i+1}\). The unique rotation doing this is the forward step of size one. Since \(f=F\circ u\), labelling \(p_i\) by \(i\) gives~\eqref{eq:table}.
+
+\newpage
+\section{Excluding a tail entering a two-cycle}\label{sec:swap}
+Suppose the periodic part consists of two points. Name the states so that
+\[
+  e=p_3\longmapsto
+  d=p_2\longmapsto c=p_1\longmapsto b=p_0
+  \ \rightleftarrows\ a .
+\]
+Write \(h=p_t\) for the top of the tail. Here \(t=n-2\ge3\), the states \(a,b,c,d,e\) are distinct and \(h=e\) precisely when \(t=3\). The map \(F\) omits \(h\), and its only repeated value is \(F(a)=F(c)=b\). Let \(V\) be the vertices of positive degree in \(T\). Both \(V\) and its complement are invariant under \(u\).
+
+The only collapsing pair is \(ac\), whose only lift is \(bd\). There are exactly two lifts of \(bd\), namely \(ae,ce\). Therefore
+\begin{equation}\label{eq:three}
+ P_1=ac,\qquad P_2=bd,\qquad P_3\in\{ae,ce\}\quad\text{if }L\ge3.
+\end{equation}
+When \(L\ge3\), the second cut in Lemma~\ref{lem:cut} gives the decisive extra condition
+\begin{equation}\label{eq:one}
+                     |\{ae,ce\}\cap(T\cup S)|=1.
+\end{equation}
+Indeed, one lift of \(bd\) is the outside start \(P_3\), leaving the other inside. We first record consequences of the two cuts that hold across the different graph types.
+
+\begin{lemma}\label{lem:lifts}
+The following restrictions hold.
+\begin{enumerate}
+\item If \(b\in V\), any neighbour \(w\ne h\) of \(b\) in \(T\) lifts to a common neighbour of \(a,c\). In particular, if \(T\) is triangle-free, \(b\in V\) forces \(h\) to be its sole neighbour.
+\item If \(b\notin V\), the only possible neighbour of \(a\) other than \(c\) is \(h\). If \(d\notin V\), the only possible neighbour of \(c\) other than \(a\) is \(h\).
+\item At least one of \(b,d\) lies in \(V\).
+\item For \(2\le i<t\), if \(p_i\) has a neighbour in \(T\) different from \(h\), then \(p_{i+1}\in V\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion choose \(z\) with \(F(z)=w\). Both \(az\) and \(cz\) lift \(bw\) and neither is the exception \(bd\). Together with \(ac\) they form a triangle. For the second assertion, an edge \(aw\) with \(w\ne c,h\) lifts to an edge incident with \(b\) other than \(bd\). An edge \(cw\) with \(w\ne a,h\) lifts to one incident with \(d\) other than \(bd\).
+
+If both \(b,d\) were outside \(V\), then \(u\) would be intransitive and \(L\ge3\) by~\eqref{eq:count}. The whole orbit \(S\) would be outside \(V\). By~\eqref{eq:one}, one of \(ae,ce\) would belong to \(T\), forcing \(e=h\) by the second assertion. Then \(3\le L\le t=3\). Each of the three starts has both endpoints in \(V\) or both outside it. No start can represent an orbit crossing between the two sets, a contradiction. Finally, lifting an edge from \(p_i\) to a neighbour different from \(h\) gives an edge at \(p_{i+1}\). For \(i\ge2\) this lift cannot be \(bd\).
+\end{proof}
+
+\begin{lemma}\label{lem:allbut}
+The support \(V\) cannot equal \(Q\setminus\{b\}\).
+\end{lemma}
+\begin{proof}
+Otherwise \(u\) fixes \(b\), and \(S\) joins \(b\) to every point of the point cycle of \(d\). As \(u\) is intransitive, \(P_3\) exists. If \(V\) is one point cycle, then \(bc\in S\). Its lift \(ad\) is neither in \(S\) nor equal to \(P_3\), so belongs to \(T\). This contradicts Lemma~\ref{lem:lifts}(2), since \(d\ne h\).
+
+Otherwise \(T\) joins two point cycles, those of \(a\) and \(c\). If \(d\) is on the cycle of \(a\), then \(ba\in S\), but its lift \(bc\) is outside \(T\cup S\). If \(d\) is on the cycle of \(c\), then \(bc\in S\), but its lift \(dc\) is outside \(T\cup S\). Neither lift is \(P_3\), contradicting the second cut.
+\end{proof}
+
+\subsection{Blocks of minimum positive degree at least two}
+Suppose every vertex in \(V\) has degree at least two in \(T\). If \(b\notin V\), Lemma~\ref{lem:lifts}(3)--(4) puts \(d,p_3,\ldots,p_t\) in \(V\), so Lemma~\ref{lem:allbut} applies. Thus \(b\in V\) and Lemma~\ref{lem:lifts}(1) gives a triangle. This rules out every graph between different point cycles. In the remaining case \(T\) is a union of cycles, each of degree two.
+
+The adjacent vertices \(a,c\) have just one common neighbour \(z\). Each neighbour of \(b\) other than \(h\) must be \(F(z)\). Consequently \(b\) is adjacent to \(h\), and \(z\ne h\) because \(z\) already has neighbours \(a,c\). Choose \(z'\) with \(F(z')=z\). The edges \(az,cz\) lift to \(bz',dz'\), respectively. Neither lift is \(bd\), since \(z\ne a,c\). Both belong to \(T\). As the edges of \(T\) form one orbit and \(acz\) is a triangle, every component on \(V\) is a triangle. The common neighbour \(z'\) of \(b,d\) now forces \(bd\in T\), contradicting \(P_2=bd\in S\).
+
+\subsection{A matching}
+Suppose \(T\) is a matching. A five-cycle has no matching orbit, so \(L\ge3\). Neither \(ae\) nor \(ce\) belongs to \(T\). By~\eqref{eq:one} exactly one belongs to \(S\).
+
+If \(b\in V\), its partner is \(h\). No edge beyond \(ac,bh\) is possible. Both indices of any further edge would be at least two. Increasing both by one at a time lifts the edge in \(T\) until it reaches \(h\) with a partner other than \(b\). If \(b\notin V\), then \(d\in V\), and the orbit \(S\) of \(bd\) crosses between \(V\) and its complement. The edge in \(S\) from \(e\) to \(a\) or \(c\) gives \(e\notin V\). The partner of \(d\) must be \(h\), by Lemma~\ref{lem:lifts}(4). The same repeated lift of any further edge would reach \(h\) with a partner other than \(d\). Thus in both cases
+\begin{equation}\label{eq:match}
+                T=\{ac,sh\},\qquad \{s,r\}=\{b,d\},\qquad r\notin V .
+\end{equation}
+
+It follows that \(S\) crosses \(V\) and \(e\notin V\) in both cases, excluding \(t=3\). If \(t=4\), every start meets \(V\) by~\eqref{eq:three} and the fact that \(P_4\), when present, contains \(h\). Then the outside pair \(re\) has no start in its orbit. We may assume \(t\ge5\) and put \(v=p_4\notin V\).
+
+The action of \(u\) on \(V\) interchanges the edges \(ac,sh\), so it consists of two transpositions or a four-cycle. This has two consequences for \(S\). Each outside vertex has at most one \(S\)-neighbour among \(a,c\), and any outside vertex adjacent in \(S\) to one of \(a,c\) cannot be adjacent in \(S\) to \(h\). Indeed, in the first case the point cycle of \(s\) contains just \(s\) and one of \(a,c\). It is the only point cycle in \(V\) meeting \(S\). In the second case \(a,c\) are opposite in the four-cycle. The \(S\)-neighbours in \(V\) of any vertex of the cycle of \(r\) form a residue class modulo a fixed divisor of four. Since \(e\) is adjacent to exactly one of \(a,c\), this divisor is four. Such a neighbour is then unique.
+
+Write \(\alpha e\in S\) with \(\alpha\in\{a,c\}\). A lift of \(\alpha e\) is \(bv\) if \(\alpha=a\), or \(dv\) if \(\alpha=c\). Neither lift can be \(P_3\), so it lies in \(T\cup S\).
+
+\paragraph{Case \(s=b\).}
+The sole \(S\)-neighbour of \(b\) is \(d\). Indeed, a second neighbour \(z\ne d\) would lie outside \(V\), so \(z\ne h\) and it has a preimage \(z'\ne e\). Both \(az'\) and \(cz'\) lift \(bz\), neither is \(P_3\), and neither is a matching edge since \(z\ne b\). They would both have to lie in \(S\), which is impossible. Now \(bv\) is excluded by the sole neighbour just established, and \(dv\) has both endpoints outside \(V\). There is no possible lift of \(\alpha e\).
+
+\paragraph{Case \(s=d\).}
+The pair \(bv\) has neither endpoint in \(V\), so \(dv\in S\). Lifting once more gives \(ep_5\), which differs from \(P_3\) and must lie in \(T\cup S\). Since \(e\notin V\), this forces \(p_5\in V\), whence \(p_5=h\) by~\eqref{eq:match}. But \(e\) already has an \(S\)-neighbour in \(ac\), ruling out \(h\).
+
+\subsection{A union of stars}
+It remains to consider a block between two point cycles with degree one on one side and degree \(R\ge2\) on the other. The graph on \(V\) is a union of disjoint stars with \(R\) leaves each. Their centres form one point cycle \(C\), the leaves another. Exactly one of \(a,c\) is a centre.
+
+\begin{lemma}\label{lem:stars}
+The state \(h\) is a centre. Moreover \(R=2\), and \(C\) is either \(\{a,h\}\) or \(\{c,h\}\).
+\end{lemma}
+\begin{proof}
+If \(b\in V\), its sole neighbour is \(h\), proving \(h\in C\). Suppose \(b\notin V\) and \(h\notin C\). Then each leaf has a neighbour different from \(h\), and the same holds for each centre since \(R\ge2\). Starting at \(d\in V\), Lemma~\ref{lem:lifts}(4) would put all of \(p_2,\ldots,p_t\) in \(V\), against Lemma~\ref{lem:allbut}.
+
+If \(p_i\) is a centre with \(2\le i<t\), all its leaves have preimages since none is \(h\). Lifting one edge for each of the \(R\) leaves gives \(R\) different neighbours of \(p_{i+1}\) in \(T\). No lift can equal \(bd\). Thus \(p_{i+1}\) is a centre and its leaves map bijectively to those of \(p_i\). In particular the centres among \(p_2,\ldots,p_t\) form a final interval ending at \(h\).
+
+\smallskip\noindent\emph{First suppose \(a\) is a centre.}
+Its leaves other than \(c\) differ from \(h\), so \(b\in V\) by Lemma~\ref{lem:lifts}(2). Lifts of those \(R-1\) edges must all be at \(b\), whose sole neighbour is \(h\). Therefore \(R=2\) and the other leaf of \(a\) is \(F(h)=p_{t-1}\). The final interval contains only \(h\). Since \(b,c\) are leaves, \(C=\{a,h\}\).
+
+\smallskip\noindent\emph{Now suppose \(c\) is a centre.}
+The other \(R-1\) leaves besides \(a\) lift to neighbours of \(d\). If \(d\) were a centre, every \(p_1,\ldots,p_t\) would be a centre, leaving only \(a,b\) as possible leaves. Thus \(d\) is a leaf and \(R=2\). If \(b\in V\), it is a leaf of \(h\). Were \(p_{t-1}\) a centre, the bijection of leaves would make \(F(b)=a\) a leaf of \(p_{t-1}\). But \(a\) is already a leaf of \(c\), and \(t-1\ge2\). This proves \(C=\{c,h\}\) when \(b\in V\).
+
+Finally let \(b\notin V\). The orbit \(S\) of \(bd\) crosses \(V\). If \(e\in V\), neither \(ae\) nor \(ce\) lies in \(S\). By~\eqref{eq:one} one is in \(T\), necessarily \(ce\) since \(a\) is a leaf of \(c\). Then \(e\ne h\), and lifting \(ce\) gives \(dp_4\in T\). The neighbour \(p_4\) of the leaf \(d\) is a centre. All \(p_i\) for \(4\le i\le t\) would be centres, leaving only \(a,d,e\) as possible leaves for at least two centres. Hence \(e\notin V\). By Lemma~\ref{lem:lifts}(4) the only possible neighbour of \(d\) is now \(h\). If \(p_{t-1}\) were a centre the leaf \(d\) of \(h\) would map to a leaf of \(p_{t-1}\), whereas \(F(d)=c\) is a centre. Once again \(C=\{c,h\}\).
+\end{proof}
+
+There are now six points in \(V\). Since \(C\) is a point cycle of length two, its two elements form a one-pair block. Its start contains \(h=p_t\), hence is \(P_t\), and \(L=t\). By~\eqref{eq:start}, each \(P_j\) for \(j<t\) has an endpoint in \(\{a,b\}\), as \(F(a)=F(c)=b\) and \(F(b)=a\).
+
+If \(b\notin V\), we have \(C=\{c,h\}\). No start can represent an orbit between \(C\) and the point cycle of \(b\). Indeed \(P_t=C\), \(P_1=ac\) lies inside \(V\), and for \(2\le j<t\) the endpoints are \(p_j\) and one of \(a,b\), both outside \(C\). If \(b\in V\), every start meets \(V\), so at most one state lies outside \(V\). The point cycle lengths are \(2,4\) or \(2,4,1\). Formula~\eqref{eq:count} gives \(L=5\) or \(7\), respectively, in each case larger than \(t=n-2\). This last contradiction eliminates the two-cycle case and proves the necessity in Theorem~\ref{thm:main}.
+
+\section{Exact lengths on the resulting automaton}\label{sec:converse}
+\begin{proof}[Proof of Theorem~\ref{thm:main}, continued]
+For~\eqref{eq:table} the relative map is \(F(i)=\max\{0,i-1\}\). List the pair orbits by decreasing cyclic gap \(j=\lfloor n/2\rfloor,\ldots,1\). In each orbit begin at \(\{0,j\}\) and follow \(u\) up to the step before returning. These lists partition the unordered pairs. From the last pair of a block, \(f\) takes us to the next start or, at gap one, to the diagonal. Within a block \(u\) advances one place. This gives a path of length \(N\).
+
+To see that there is no shortcut, \(u\) can only advance one place or return to a start. For \(f\) at the predecessor of a nonstart \(A\), it suffices to check \(\pn(F(A))\le\pn(A)\). If \(0\notin A\), then \(F(A)=u^{-1}(A)\). Any nonstart containing zero has the form \(\{0,n-j\}\) with \(j<n/2\). Its image \(\{0,n-j-1\}\) lies in the earlier block of gap \(j+1\) when \(n\ge2j+2\), and is the current start when \(n=2j+1\). Thus each letter advances at most one place, proving \(d(\{0,\lfloor n/2\rfloor\})=N\).
+
+The word \(f(u^{n-1}f)^{n-2}\) resets \(\cn\). After the initial \(f\) the image is \(\{0,\ldots,n-2\}\), and each parenthesis acts as \(F\). Conversely, take any reset word containing \(r\) rotations, with common destination \(y\). Choose the unique initial state \(x\) for which \(y-x-r\equiv n-1\pmod n\). Each occurrence of \(f\) that moves this trajectory advances it by one modulo \(n\). Hence at least \(n-1\) such moves occur. Between successive moves the trajectory needs at least \(n-1\) rotations to get from \(0\) to \(n-1\). The resulting lower bound \((n-1)+(n-2)(n-1)=(n-1)^2\) matches the length of the displayed word.
+\end{proof}
+
+\newpage
+\section{Complete numberings and the four-state boundary}\label{sec:boundary}
+\subsection{Positive labels on pairs}
+In the terminology of Gonze~\cite[Definition~3.3.1]{gonze}, use positive integers for a complete numbering of the unordered pairs. More precisely, let \(\lambda\) be injective and positive on \(\binQ\), extend it by \(\lambda(\bot)=0\), and require
+\[
+                \lambda(A)\le 1+\lambda(g(A))
+               \quad\text{for each letter \(g\) and pair \(A\)}.
+\]
+In particular a pair merged by a single letter must receive label one.
+
+\begin{proposition}\label{prop:labels}
+Over any alphabet, suppose \(n\ge2\) and every pair can be merged. A positive complete numbering exists if and only if some pair has distance \(N\). For a synchronizing binary automaton with \(n\ge5\), this is equivalent to~\eqref{eq:table} up to relabelling.
+\end{proposition}
+\begin{proof}
+Along any merging word the label can drop by at most one per step, so \(\lambda(A)\le d(A)\). Among \(N\) distinct positive integers some label is at least \(N\). Its distance is finite by hypothesis and at most \(N\) by the pair bound. Conversely a path of length \(N\) that is shortest for its initial pair gives distinct finite distances to all pairs as in~\eqref{eq:path}. These distances are a complete numbering. Apply Theorem~\ref{thm:main} for the last assertion.
+\end{proof}
+
+Thus in the binary case of Gonze's Problem~3.3.16~\cite[p.~77]{gonze}, the absence of a full-cycle letter rules out a positive complete numbering for \(n\ge5\). For a larger alphabet different singular letters could realize different block exits. The single map \(F\) used in Lemma~\ref{lem:cut} would then no longer be available by this argument.
+
+\subsection{Two distinct failures at order four}
+On states \(0,1,2,3\) write a map as the string of its four images in this order. Let \(X\) have letters \(u=1320,\ f=0232\), and let \(Y\) have \(u=1230,\ f=0210\). The first is the example in~\cite[pp.~963--964]{cm} with labels decreased by one. It is also Fig.~9 of~\cite[p.~296]{cpr} under the relabelling \(1,2,3,4\mapsto0,2,3,1\), respectively. The permutation in \(X\) has a fixed point. In \(Y\) the singular letter interchanges two states, whereas the singular letter of \(\mathcal C_4\) is idempotent. Neither table is isomorphic to \(\mathcal C_4\).
+
+\begin{proposition}\label{prop:four}
+In \(X\) the pair \(12\) has distance six and \(\rt(X)=9\). In \(Y\) the pair \(13\) has distance six and \(\rt(Y)=8\).
+\end{proposition}
+\begin{proof}
+For a nonempty subset \(D\) let \(\ell(D)\) be zero on singletons and otherwise take the value in the following table. Column labels list the members of \(D\).
+\[
+\begin{array}{c@{\qquad}rrrrrr@{\quad}rrrr@{\quad}r}
+\toprule
+ D&01&02&03&12&13&23&012&013&023&123&Q\\
+\midrule
+ X&2&4&3&6&1&5&7&5&8&6&9\\
+ Y&4&5&1&3&6&2&7&6&5&6&8\\
+\bottomrule
+\end{array}
+\]
+Direct substitution of the two image strings in each row gives
+\[
+               \ell(D)=1+\min\{\ell(u(D)),\ell(f(D))\}
+                      \quad\text{for } |D|\ge2 .
+\]
+For instance, \(u(13)=02\) and \(f(13)=02\) in \(Y\), so \(\ell(13)=1+5\). Every step lowers the label by at most one, and a minimizing letter lowers it by exactly one until a singleton is reached. Thus all entries are exact.
+\end{proof}
+
+\newpage
+\section{Verification and scope}\label{sec:checks}
+The general proof uses no finite enumeration. A separate \auditlink{} checks the preceding table by forward searches on subsets and checks pair distances by reverse search from the diagonal. For orders three and four it tests every ordered pair of maps. For orders five and six it uses only the letter reduction of Lemma~\ref{lem:letters}. It fixes one permutation for each cycle type and tries every map of rank \(n-1\) for the other letter. For each successful table, minimizing the two image strings over state labellings, with the permutation first, gives a canonical representative.
+\[
+\begin{array}{crrr}
+\toprule
+ n&\text{Tables tested}&\text{Tables attaining }N&\text{Isomorphism classes}\\
+\midrule
+ 3&729&72&6\\
+ 4&65\,536&144&3\\
+ 5&8\,400&5&1\\
+ 6&118\,800&6&1\\
+\bottomrule
+\end{array}
+\]
+At order four the classes are \(\mathcal C_4,X,Y\). As a separate check on the reduction, a second program tests all \(5^{10}=9\,765\,625\) ordered tables at order five. It grows the set of pairs that can merge in at most \(k\) letters, starting at the diagonal. Distance ten requires exactly one new pair at each of ten steps. The resulting 240 labelled tables agree as a set with the state and letter relabellings of \(\mathcal C_5\).
+
+\paragraph{Formal proof.}
+The \codebase{} comprise 28 local modules. The \replaylog{} records their hashes and axiom dependencies. The formalization uses lists of the two original letters and quantifies over all shorter words. The principal declarations are
+\prooflink{WideClassify206}{binary\_classification} for the necessary form of the table,
+\prooflink{WideConverse206}{binary\_iff} for the equivalence, and
+\prooflink{WideCost206}{binary\_exact} for the exact reset threshold. The files \prooflink{PositiveNumbering}{PositiveNumbering} and \prooflink{BoundaryFour}{BoundaryFour} prove Propositions~\ref{prop:labels} and~\ref{prop:four}. Lean~4.35.0 with Mathlib checks these results independently of the enumeration programs. The class counts in the table are computational checks.
+
+\paragraph{Use of AI.}
+OpenAI Codex assisted with the mathematical development, generated most of the text and Lean code, and ran the verification. The author checked the problem and the statement that an extremal pair forces~\eqref{eq:table} and the square reset threshold in Theorem~\ref{thm:main}. The detailed proofs and the Lean code have not been reviewed by a human.
+
+\begin{thebibliography}{9}
+\bibitem{cm}
+D.~Casas and J.~Andr\'es Montoya.
+\href{https://www.m-hikari.com/ams/ams-2018/ams-17-20-2018/p/montoyaAMS17-20-2018.pdf}{Automata specialities: \Cerny{} automata}.
+\emph{Applied Mathematical Sciences} \textbf{12} (2018), 959--974.
+\bibitem{cerny}
+J.~\Cerny.
+\href{https://dml.cz/handle/10338.dmlcz/126647}{Pozn\'amka k homog\'ennym experimentom s kone\v cn\'ymi automatmi}.
+\emph{Matematicko-fyzik\'alny \v casopis} \textbf{14} (1964), 208--216.
+\bibitem{cpr}
+J.~\Cerny, A.~Pirick\'a and B.~Rosenauerov\'a.
+\href{https://dml.cz/handle/10338.dmlcz/125229}{On directable automata}.
+\emph{Kybernetika} \textbf{7} (1971), 289--298.
+\bibitem{gonze}
+F.~Gonze.
+\href{https://hdl.handle.net/2078.5/169526}{\emph{Subset Properties and Synchronization of Finite State Automata}}.
+PhD thesis, Universit\'e catholique de Louvain, 2019.
+\bibitem{he}
+Y.~He, X.~Chen, G.~Li and S.~Sun.
+\href{https://doi.org/10.1016/j.ic.2021.104817}{Extremal synchronizing circular automata}.
+\emph{Information and Computation} \textbf{281} (2021), 104817.
+\bibitem{mn}
+J.~Andres Montoya and C.~Nolasco.
+\href{https://www.m-hikari.com/ams/ams-2017/ams-41-44-2017/p/montoyaAMS41-44-2017.pdf}{On the synchronization of small sets of states}.
+\emph{Applied Mathematical Sciences} \textbf{11} (2017), 2151--2173.
+\bibitem{survey}
+M.~Szyku{\l}a.
+\href{https://arxiv.org/abs/2608.24245}{Synchronizing automata: open problems}.
+\emph{Electronic Proceedings in Theoretical Computer Science} \textbf{451} (2026), 33--47.
+\end{thebibliography}
+\end{document}
