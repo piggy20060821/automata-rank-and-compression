@@ -1,0 +1,13 @@
+name = "ExtremalPairs"
+version = "1.0.0"
+defaultTargets = ["ExtremalPairs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ExtremalPairs"
+roots = ["BoundaryFour", "PairBasics", "PositiveNumbering", "WideClassify206", "WideClose206", "WideConverse206", "WideCost206", "WideCycle206", "WideDial206", "WideDuo206", "WideEntry206", "WideFrame206", "WideLeaf206", "WideLine206", "WideMatching206", "WideNumber206", "WideOrbit206", "WideParts206", "WideRadial206", "WideRotate206", "WideSpine206", "WideStars206", "WideStart206", "WideSupport206", "WideSwap206", "WideTail206", "WideThin206", "WideTurn206"]
+moreLeanArgs = ["-DwarningAsError=true"]

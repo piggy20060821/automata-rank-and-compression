@@ -1,0 +1,18 @@
+Pairs 01 02 03 12 13 23. Triples 012 013 023 123. Then Q.
+1320 0232 2 4 3 6 1 5 7 5 8 6 9
+1230 0210 4 5 1 3 6 2 7 6 5 6 8
+n 3 tested 729 hits 72 classes 6
+  021 002 reset 3 exception
+  021 101 reset 3 exception
+  120 002 reset 3 exception
+  120 010 reset 4 C
+  120 100 reset 3 exception
+  120 101 reset 4 exception
+n 4 tested 65536 hits 144 classes 3
+  0231 1020 reset 9 exception
+  1230 0120 reset 9 C
+  1230 0210 reset 8 exception
+n 5 tested 8400 hits 5 classes 1
+  12340 01230 reset 16 C
+n 6 tested 118800 hits 6 classes 1
+  123450 012340 reset 25 C

@@ -1,0 +1,89 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ef3e57d317e72817185351664f4fd706c75d7dbb2a9ffd00b038afbe1b68036c PairBasics.lean
+0df8bda1fbd3e776dde0897e1b4f82b4ec1897db79668673aa52eb6ac87bc62f WideNumber206.lean
+0fc93102ff04a190e3a72f223891b34ea09584559a82b7d18b87c4ed7602757b WideDial206.lean
+7982a8dfa9ddc7b2d21cbc95df3d8ed0fb1774fdadae922af4177dbcdc70d74d WideTurn206.lean
+7d908426ec0eadd1cb4a2a6aed9d7d61971731ef8e48d19641a2186675a4d537 WideStart206.lean
+3d8b279d879ecafbeec0513d3553becb0b879d0fc2ac9aec9f0fe6d8ffa82a76 WideEntry206.lean
+8537908f52fb38e6d0e6fc4c9acb655cecda259772a23085093a6502529bdc92 WideTail206.lean
+96c218133d7ffef8fec5e42bc014703afcdfd46d131635edaefaf152e3abeb69 WideOrbit206.lean
+5d254a39792fc133f794bf55c3f1e9f14f8f0350f2ad6ee1d34d3f64433aaa15 WideSpine206.lean
+1217b1f6b206cf155fe39bd8578b09f89ffce5e2fe6b5c92b49a9185beff1545 WideLine206.lean
+5a5799ff160f2b3408286cf7621fc032a56f0181a0c22c2ed9580412b37d731d WideParts206.lean
+83b8b9cba1b8560d34c09fd75e405f9c2aff433945444581bc9c6af7cbae802c WideClose206.lean
+864007b4b50d5f0a0335f723e2302b1d072dc185ade485111dfafa3b8c0f3521 WideRotate206.lean
+893ae4fc6d5b4125378e4a7cf05052a367ae39c3c1b66960067b79f12643120a WideSwap206.lean
+c1f9af485e9b68416ff1eee772d43325654bb099fbc6c7c7351208f74677c5f9 WideSupport206.lean
+da54584b36a7f41ae19096621ea91f4b279ed019d57b42870f0aa0753e3c09f2 WideLeaf206.lean
+e54e51e0f8bc225228a99b239e706c72f7b879897e5e90cccd48c475ac9aa5f2 WideThin206.lean
+2be59390801ed56fa0a294351626682a036fb4e2162cfdef22abc88d7c65ba6d WideFrame206.lean
+1c14cb73320e4e2c5acea7b4030cb861c6921f909ab22a87feffa8ec5f6b3f1d WideMatching206.lean
+a46d78eb5acccfd3da2a221082d4889256b0f5e50a3ab09f8094737379c0f503 WideStars206.lean
+1df366d1fe1c9d921a9c5b872b077ce483186cf8b621e3b238301b38e7d1614b WideDuo206.lean
+70310d8fe9abcc270434289fad2c1aacb40e1d677cdda731b33343b1504ec29a WideRadial206.lean
+6079d5798877142966abf64adc3068b8684d131df99d11dec00ad435dc07e8f0 WideClassify206.lean
+dc1cf1241fc2b3dd00b9c3b7c52598685f8ee71de76486bc96a3b9158f0b860c WideCycle206.lean
+0c5301331d67b77c1f179f3b7f8b0f24f743e70bed3f2a95f81b8d2327a768f0 WideCost206.lean
+32229cfb4cfa1e4e0913a54e9bcc52b55ade9a670390101bdd5c63daff30bc97 WideConverse206.lean
+5b1e964218b84d710f5abf828d26db833780c472cd5e2817d7ab88a991e8ea85 BoundaryFour.lean
+9488f44293553cd59278d2ab5d75bfeebc373d57de1d94837295af4762a7eeb4 PositiveNumbering.lean
+Cerny206.Wide.physical_pair_bound.{u_1, u_2} {Q : Type u_1} {A : Type u_2} {G : A → Q → Q} [Fintype Q] {x y : Q} {l : ℕ}
+  (g : Cerny202.Pressure.ExactPair G x y l) : l ≤ (Fintype.card Q).choose 2
+'Cerny206.Wide.physical_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Wide.binary_classification.{u_1} {Q : Type u_1} [Fintype Q] {x y : Q} {δ : Bool → Q → Q}
+  (n : 5 ≤ Fintype.card Q) (h : Cerny202.Pressure.ExactPair δ x y ((Fintype.card Q).choose 2)) :
+  ∃ s, Cerny206.Wide.CernyTable (δ s) (δ !s)
+'Cerny206.Wide.binary_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Wide.Polygon.pair.{u_1} {Q : Type u_1} {δ : Bool → Q → Q} {s : Bool} (P : Cerny206.Wide.Polygon δ s)
+  [Fintype Q] : Cerny202.Pressure.ExactPair δ (P.p 0) (P.p ((P.t + 1) / 2)) ((Fintype.card Q).choose 2)
+'Cerny206.Wide.Polygon.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Wide.binary_iff.{u_1} {Q : Type u_1} [Fintype Q] (δ : Bool → Q → Q) (n : 5 ≤ Fintype.card Q) :
+  (∃ x y, Cerny202.Pressure.ExactPair δ x y ((Fintype.card Q).choose 2)) ↔ ∃ s, Cerny206.Wide.CernyTable (δ s) (δ !s)
+'Cerny206.Wide.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Wide.binary_exact.{u_1} {Q : Type u_1} {δ : Bool → Q → Q} [Fintype Q] {x y : Q} (n : 5 ≤ Fintype.card Q)
+  (h : Cerny202.Pressure.ExactPair δ x y ((Fintype.card Q).choose 2)) :
+  Cerny206.Wide.Threshold δ ((Fintype.card Q - 1) ^ 2)
+'Cerny206.Wide.binary_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Labels.equivalent.{u_1, u_2} {Q : Type u_1} {A : Type u_2} [Fintype Q] (δ : A → Q → Q) (n : 2 ≤ Fintype.card Q)
+  (merges : ∀ (x y : Q), ∃ w, Cerny104.run δ w x = Cerny104.run δ w y) :
+  (∃ d, Cerny206.Labels.Positive δ d) ↔ ∃ x y, Cerny202.Pressure.ExactPair δ x y ((Fintype.card Q).choose 2)
+'Cerny206.Labels.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Labels.binary.{u_1} {Q : Type u_1} [Fintype Q] (δ : Bool → Q → Q) (n : 5 ≤ Fintype.card Q)
+  (s : ∃ w, Cerny206.Wide.Resets δ w) : (∃ d, Cerny206.Labels.Positive δ d) ↔ ∃ i, Cerny206.Wide.CernyTable (δ i) (δ !i)
+'Cerny206.Labels.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny206.Four.first_result :
+  Cerny202.Pressure.ExactPair Cerny206.Four.first 1 2 6 ∧ Cerny206.Wide.Threshold Cerny206.Four.first 9
+'Cerny206.Four.first_result' depends on axioms: [propext]
+Cerny206.Four.second_result :
+  Cerny202.Pressure.ExactPair Cerny206.Four.second 1 3 6 ∧ Cerny206.Wide.Threshold Cerny206.Four.second 8
+'Cerny206.Four.second_result' depends on axioms: [propext]
+
+replayed PairBasics
+replayed WideNumber206
+replayed WideDial206
+replayed WideTurn206
+replayed WideStart206
+replayed WideEntry206
+replayed WideTail206
+replayed WideOrbit206
+replayed WideSpine206
+replayed WideLine206
+replayed WideParts206
+replayed WideClose206
+replayed WideRotate206
+replayed WideSwap206
+replayed WideSupport206
+replayed WideLeaf206
+replayed WideThin206
+replayed WideFrame206
+replayed WideMatching206
+replayed WideStars206
+replayed WideDuo206
+replayed WideRadial206
+replayed WideClassify206
+replayed WideCycle206
+replayed WideCost206
+replayed WideConverse206
+replayed BoundaryFour
+replayed PositiveNumbering
+Kernel replay complete for 28 local modules.
